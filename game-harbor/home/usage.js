@@ -94,25 +94,24 @@
     t.right&&'答对 '+t.right+' 次',t.wrong&&'再试 '+t.wrong+' 次',t.hint&&'提示 '+t.hint+' 次',
     t.demo&&'示范 '+t.demo+' 次',t.finish&&'完成 '+t.finish+' 局'
   ].filter(Boolean).join(' · ');
-  const source = () => data.member?'账号记录 · 云端同步':data.temporary?'临时记录 · 关闭后可能丢失':'游客记录 · 仅本机';
-  const disclosure = () => `<details class="us-info"><summary>记录了什么？</summary>
-    <div>进入科目后，前台游玩和选关都计时。选科首页、暂停期间和后台不计时。连续 90 秒无操作，计时会暂停。</div>
-    <div>只记录游玩时间和游戏事件，包括科目、关卡和操作结果。不收集按键、输入内容或页面录像。</div>
-    <div>按北京时间保留近 30 个自然日的成长记录。游客的个人记录保存在本机，登录后账号记录同步到云端，最多 4 万条。网站汇总统计可在首页「隐私」关闭。</div>
-    <div>答对和再试按提交次数计算。示范后验证正确也计为答对，不代表独立掌握。提示和示范分开统计。</div>
-    <div>最长连续时长按当前的 ${Number(data.rest)||5} 分钟休息间隔估算，只累计所选日期内的实际游玩时长。中途短暂停留在后台的时间不累加。清除历史不会重置限时。</div>
+  const source = () => data.member?'账号记录':data.temporary?'本次游玩':'本机记录';
+  const recordGuide = () => `<details class="us-info"><summary>怎么看成长记录？</summary>
+    <div>这里能回看近 30 天的游戏记录。游客记录存在本机，账号记录会在登录后同步。</div>
+    <div>进入科目就开始计时，选关也算。暂停、切到后台或 90 秒没操作时，计时暂停。</div>
+    <div>每次作答都算一次，看过示范再答对也算。点开“每日轨迹”，能看到哪一步用了提示。</div>
+    <div>我们根据访问量、游玩时长和答题情况调整关卡，也会汇总设备和加载情况，帮助排查卡顿。</div>
   </details>`;
   function insights({total,games},rows) {
-    if (!rows.length) return '这段时间还没有游玩记录。选个喜欢的科目，玩过后就能在这里回顾。';
-    if (!games.length) return '这段时间只浏览了科目首页和选关页，还没有小游戏记录。';
+    if (!rows.length) return '这段时间还没玩过。选个喜欢的科目，出发吧！';
+    if (!games.length) return '已经逛过小岛了，选个游戏试试吧！';
     const focus=games.reduce((best,g)=>g.wrong>best.wrong?g:best);
-    if (focus.wrong>=2) return `「${title(focus)}」有 ${focus.wrong} 次再试。下次可以问问孩子，哪一步最容易卡住？`;
+    if (focus.wrong>=2) return `玩「${title(focus)}」时重试了 ${focus.wrong} 次。哪一步最费脑筋？`;
     if (total.hint+total.demo) {
       const guided=games.find(g=>g.hint+g.demo>0);
-      return `在「${title(guided)}」用过${guided.demo?'示范':'提示'}。下次再玩时，可以先让孩子说说准备怎么做。`;
+      return `在「${title(guided)}」用过${guided.demo?'示范':'提示'}。下次先说说自己的办法，再试一轮吧！`;
     }
-    if (games[0].time>0) return `这段时间在「${title(games[0])}」玩得最久，共 ${duration(games[0].time)}。可以请孩子当一次小老师，教你怎么玩。`;
-    return '游戏刚开始，先和孩子聊聊最喜欢的玩法吧。';
+    if (games[0].time>0) return `「${title(games[0])}」玩得最久，共 ${duration(games[0].time)}。你有什么小窍门？`;
+    return '刚刚出发，最想玩哪个游戏？';
   }
   function trend(){
     const span=range===30?30:7;
@@ -157,13 +156,13 @@
         <div>最长连续游玩<strong>${duration(longest)}</strong></div>
         <div>到点休息<strong>${pauses.length} 次</strong></div>
       </div>
-      <div class="us-caption">按当前休息间隔估算，停玩满 ${gap/60000} 分钟或到点休息后重新计。暂停和后台时间不累加。</div>
+      <div class="us-caption">中途歇满 ${gap/60000} 分钟，或到点休息后，连续时长从头算。</div>
     </section>`;
   }
   function overview(){
     const rows=days.slice(-range).flatMap(d=>d.rows);
     const stats=summarize(rows),{total,bySubject,games}=stats;
-    return `<div class="us-switch" role="group" aria-label="统计范围">${[1,7,30].map(n=>button('range',n===1?'今天':'近 '+n+' 天','','data-days="'+n+'" aria-pressed="'+(range===n)+'"')).join('')}</div>
+    return `<div class="us-switch" role="group" aria-label="查看日期范围">${[1,7,30].map(n=>button('range',n===1?'今天':'近 '+n+' 天','','data-days="'+n+'" aria-pressed="'+(range===n)+'"')).join('')}</div>
       <section class="us-hero">
         <div class="us-line"><span>总游玩时长</span><span>${range===1?dateText(data.now):dateText(days[30-range].date)+' – '+dateText(data.now)}</span></div>
         <div class="us-total">${duration(total.time)}</div>
@@ -177,7 +176,7 @@
       ${habits(rows,total)}
       ${games.length?`<section class="us-card"><h3>玩了什么</h3>${games.map(g=>`<div class="us-game"><div class="us-line"><strong><span class="us-${g.subject} us-dot">${subjects[g.subject]}</span>${title(g)}</strong><span>${duration(g.time)}</span></div>${outcome(g)?`<div>${outcome(g)}</div>`:''}</div>`).join('')}</section>`:''}
       ${button('details','查看每日轨迹 ›','us-alt')}
-      ${disclosure()}`;
+      ${recordGuide()}`;
   }
   // Show adjacent heartbeat slices as visits. Never count gaps as time played.
   function visits(rows) {
@@ -213,7 +212,7 @@
       const r=v.record;
       const end=v.end===date+DAY?'24:00:00':clock(v.end);
       const times=clock(v.at)+(v.end-v.at>=1000?' – '+end:'');
-      const details=v.events.length?`<details><summary>查看 ${v.events.length} 条事件</summary><ol>${v.events.map(e=>`<li><time>${clock(e.at)}</time>${kinds[e.kind]}</li>`).join('')}</ol></details>`:'';
+      const details=v.events.length?`<details><summary>查看过程（${v.events.length} 条）</summary><ol>${v.events.map(e=>`<li><time>${clock(e.at)}</time>${kinds[e.kind]}</li>`).join('')}</ol></details>`:'';
       return `<div class="us-entry us-${r.subject}">
         <div class="us-time">${times}</div>
         <section class="us-card">
@@ -223,7 +222,7 @@
           ${details}
         </section>
       </div>`;
-    }).join('')}</div>`:`<div class="us-card us-empty">这一天没有游玩记录。<br>可以换个日期看看。</div>`);
+    }).join('')}</div>`:`<div class="us-card us-empty">这天没玩过，换个日期看看吧。</div>`);
   }
   const password = () => data.member?`<label class="us-pass">当前账号密码
     <input type="password" name="password" autocomplete="current-password" placeholder="请输入当前账号密码" required>
@@ -236,12 +235,12 @@
     if(controls){
       if(!controls.enabled.checked&&data.limit) return '保存后将关闭连续游玩限时。';
       if(controls.enabled.checked&&(+controls.limit.value!==data.limit||+controls.rest.value!==data.rest))
-        return '设置尚未保存，点下方“保存设置”后生效。';
+        return '点“保存设置”就能生效。';
     }
     const left=data.until-data.now-(Date.now()-readAt);
     if (left>0) return '休息中，还剩 '+duration(Math.ceil(left/1000)*1000);
     if (data.until>data.now) return '休息结束，可以继续游戏了';
-    if (!data.limit) return '连续游玩限时已关闭';
+    if (!data.limit) return '目前不限时';
     return '已连续玩 '+duration(data.used)+'，满 '+data.limit+' 分钟休息 '+data.rest+' 分钟';
   }
   function settings(){
@@ -255,23 +254,22 @@
           ${minutes('limit','连续玩',120,data.limit||20)}
           ${minutes('rest','休息',60,data.rest||5)}
         </fieldset>
-        <div class="us-caption">四科共用连续游玩时间。到时会暂停游戏，休息结束才能继续。中途停玩达到设定的休息时长，连续时间也会重新计算。</div>
+        <div class="us-caption">四科一起计时。到点自动暂停，休息够了再接着玩。</div>
         ${password()}
         <div class="us-error" role="alert" hidden></div>
         <button type="submit" class="us-save" data-usage="save">保存设置</button>
       </section>
     </form>
-    ${disclosure()}
     ${button('clear','清除游玩历史','us-danger')}`;
   }
   function confirmClear(){
     return `<form id="usage-clear" novalidate><section class="us-card">
       <h3>确定清除游玩历史吗？</h3>
-      <div>清除后，${data.member?'此账号':'本机游客'}的游玩时长、答题统计和每日轨迹都无法找回。</div>
-      <div>游戏进度、收集的物品和已通关记录不受影响。清除历史不会重置限时或跳过休息。</div>
+      <div>${data.member?'这个账号':'本机游客'}的游玩时长、答题记录和每日轨迹将永久清除。</div>
+      <div>游戏进度、收藏和休息计时都会保留。</div>
       ${password()}
       <div class="us-error" role="alert" hidden></div>
-      ${button('cancel','取消，保留历史','us-alt')}
+      ${button('cancel','保留历史','us-alt')}
       <button type="submit" class="us-danger" data-usage="confirm-clear">确认清除</button>
     </section></form>`;
   }
@@ -284,7 +282,7 @@
       btn.disabled=!data;
     });
     body.innerHTML=`<div class="us-source">${source()} · 北京时间</div>`+
-      (data.temporary?'<div class="us-warning">浏览器存储不可用，本次的修改可能无法保留。</div>':'')+
+      (data.temporary?'<div class="us-warning">这台设备暂时存不了记录和设置。</div>':'')+
       (notice?`<div role="status" class="us-notice">${safe(notice)}</div>`:'')+
       ({overview,timeline,settings,clear:confirmClear})[page]();
     body.scrollTop=0;

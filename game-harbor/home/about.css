@@ -19,7 +19,7 @@
 .about-letter strong{color:#00766b}
 .about-source{display:inline-block;white-space:nowrap;color:#00645d;font-weight:850;text-underline-offset:3px}
 .about-source:after{content:"↗";font-size:.86em;margin-left:.14em}
-.about-letter blockquote{margin:.75em 0;text-align:center;font-size:.98em;font-weight:850;color:#985413}
+.about-letter blockquote{margin:.05em 0 .6em;text-align:center;font-size:1.05em;font-weight:850;color:#985413}
 .about-author{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;column-gap:.7em;margin:.9em 0;padding:9px 4px 6px;border-radius:15px;background:#e1f6ef;box-shadow:inset 0 0 0 1px #b3e8da;font-style:normal;line-height:1.5;color:#175e62;font-size:.9em}
 .about-author b{font-size:1.12em;color:#034d63}
 .about-author a{flex-basis:100%;text-align:center;overflow-wrap:anywhere;text-underline-offset:3px;color:#005d7e;padding:3px 0 5px;font-size:1.03em}

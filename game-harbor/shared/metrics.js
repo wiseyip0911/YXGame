@@ -7,15 +7,17 @@
   const day=t=>Math.floor((t+ZONE)/DAY);
   const id=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
   const site=/^\/(math|english|science|code)\//.exec(location.pathname)?.[1]||'home';
-  const pref='island_metrics_off',key='island_visit_dates_v1',pending='island_send_v1';
+  const key='island_visit_dates_v1',pending='island_send_v1';
+  // Earlier releases stored a browser's explicit opt-out. Only read that choice.
+  const legacyOptOut='island_metrics_off';
   const restricted=navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||window.doNotTrack==='1';
   function available(which){
     try{const store=window[which],test='island_stats_probe';store.setItem(test,'1');store.removeItem(test);return true}catch{return false}
   }
   const local=!restricted&&available('localStorage'),sessionOnly=!local&&!restricted&&available('sessionStorage');
   const system=restricted||(!local&&!sessionOnly&&!navigator.cookieEnabled);
-  const cookieOff=()=>{try{return document.cookie.split(/;\s*/).includes(pref+'=1')}catch{return false}};
-  let memory={},yesterday,paused=false,queue=[],timer,request,delay=2000,errors=0;
+  const cookieOff=()=>{try{return document.cookie.split(/;\s*/).includes(legacyOptOut+'=1')}catch{return false}};
+  let memory={},yesterday,queue=[],timer,request,delay=2000,errors=0;
   // Use a wall-clock estimate independent of any in-game time adjustments.
   const now=()=>new Date().getTime();
   function read(k,fallback,session=sessionOnly){
@@ -27,7 +29,7 @@
       if(v==null)store.removeItem(k);else store.setItem(k,JSON.stringify(v));
     }catch{}
   }
-  function enabled(){return !system&&!paused&&!read(pref,false)&&!cookieOff()}
+  function enabled(){return !system&&!read(legacyOptOut,false)&&!cookieOff()}
   function forget(){
     queue=[];memory={};yesterday=null;clearTimeout(timer);save(key,null);save(pending,null,true);
     request?.abort();
@@ -151,20 +153,13 @@
       push(entry,k==='finish'||k==='start');
     }catch{}
   }
-  function set(value){
-    paused=!value;
-    save(pref,!value||null);
-    try{document.cookie=pref+'='+(value?'':'1')+'; Path=/; SameSite=Lax; Max-Age='+(value?0:31536000)+(location.protocol==='https:'?'; Secure':'')}catch{}
-    if(!enabled())forget();
-    else point('view',{meta:environment()});
-  }
-  window.IslandMetrics=Object.freeze({enabled,set,profile,game,point,system});
+  window.IslandMetrics=Object.freeze({profile,game,point});
   addEventListener('storage',e=>{
-    if(e.key===pref||!e.key){paused=false;if(!enabled())forget()}
+    if((e.key===legacyOptOut||!e.key)&&!enabled())forget();
   });
   addEventListener('online',()=>flush());
   addEventListener('pagehide',()=>flush(true));
-  addEventListener('pageshow',e=>{if(e.persisted){paused=false;if(!enabled())forget();else point('view',{meta:environment()})}});
+  addEventListener('pageshow',e=>{if(e.persisted){if(!enabled())forget();else point('view',{meta:environment()})}});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)flush(true);else flush()});
   addEventListener('error',e=>{
     if(errors++>=8)return;

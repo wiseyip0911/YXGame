@@ -78,7 +78,7 @@
     }catch{effects=null;message('音效暂时无法播放，请再试一次')}
   }
   function message(text) {
-    find('.mix-info').textContent=text || (stored?'三个科目共用本机的声音设置':'浏览器无法保存声音设置');
+    find('.mix-info').textContent=text || (stored?'四科共用这套声音设置':'声音设置只在这次游玩时生效');
   }
   function stop(){
     loading?.abort();loading=null;

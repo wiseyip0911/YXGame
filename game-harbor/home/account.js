@@ -41,10 +41,11 @@
     `<button type="button" data-account="${id}" class="${style}" ${attr}>${label}</button>`;
   const password = (caption,newPass=false) => {
     const name = newPass ? 'newPassword' : 'password';
+    const creating = newPass || panel.dataset.mode==='register';
     return `<div class="ac-field">
       <label for="ac-${name}">${caption}</label>
-      <input type="password" name="${name}" id="ac-${name}" autocomplete="${newPass || panel.dataset.mode==='register' ? 'new-password':'current-password'}"
-        required spellcheck="false" autocapitalize="off" placeholder="至少 6 个字符">
+      <input type="password" name="${name}" id="ac-${name}" autocomplete="${creating ? 'new-password':'current-password'}"
+        required spellcheck="false" autocapitalize="off" placeholder="${creating ? '至少 6 位' : '输入'+caption}">
       <button type="button" class="ac-eye" data-account="reveal" aria-controls="ac-${name}" aria-label="显示${caption}" aria-pressed="false">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="ac-slash" d="M3 3l18 18"/>
@@ -88,27 +89,27 @@
       content = `<div class="ac-tabs">${button('login','登录','',`aria-pressed="${!join}"`)}${button('register','注册','',`aria-pressed="${join}"`)}</div>`
         + form(`<div class="ac-field"><label for="ac-phone">手机号</label>
           <input name="phone" id="ac-phone" type="tel" inputmode="tel" autocomplete="username" required enterkeyhint="next" placeholder="11 位手机号"></div>`
-          + password('密码')
-          + (join ? '<label class="ac-copy"><input type="checkbox" name="copyGuest">带上本机游客进度</label>' : ''))
-        + `<div class="ac-note">${join ? '请家长使用自己的手机号。无需验证码，不能仅凭号码找回密码。登录后同步四科进度、游玩记录和休息设置。' : '登录后同步四科进度、游玩记录和休息设置。游客成长记录保存在本机。'}首页「隐私」可关闭网站统计。</div>`;
-      actions = submit(join?'注册并登录':'登录') + button('guest','先以游客身份玩');
+          + password(join?'设置密码':'密码')
+          + (join ? '<label class="ac-copy"><input type="checkbox" name="copyGuest">带上本机的游戏进度</label>' : ''))
+        + `<div class="ac-note">${join ? '手机号就是账号，无需验证码。' : '登录后，换台设备也能接着玩。'}</div>`;
+      actions = submit(join?'注册并登录':'登录') + button('guest','先去玩');
     } else if (mode==='profile') {
-      content = `<div class="ac-id"></div><div class="ac-note">四科共用这个账号。用完共用设备，请记得退出登录。</div>`;
+      content = `<div class="ac-id"></div><div class="ac-note">四科进度、成长记录和休息设置都会跟着这个账号走。</div>`;
       actions = button('password','修改密码','ac-key') + button('logout','退出登录','ac-key ac-light') + button('remove','注销账号','ac-link ac-caution');
     } else if (mode==='password') {
       content = form(password('原密码')+password('新密码',true));
       actions = submit('保存新密码') + button('back','返回');
     } else if (mode==='remove' || mode==='confirm') {
-      content = '<div class="ac-id"></div><div class="ac-warning">注销后，账号、四科的云端进度和游玩记录都会被删除，无法恢复。</div>';
+      content = '<div class="ac-id"></div><div class="ac-warning">注销会永久删除账号、四科云端进度和成长记录。</div>';
       if (mode==='remove') {
         content += form(password('原密码'));
         actions = submit('下一步','ac-light') + button('back','取消');
       } else {
-        content += '<strong>确定永久注销这个账号吗？</strong>';
+        content += '<strong>确定注销这个账号吗？</strong>';
         actions = button('cancel','保留账号','ac-key ac-light') + button('confirm','确认注销','ac-key ac-red');
       }
     } else {
-      content = `<div class="ac-note">${mode==='waiting'?'正在查看登录状态…':'暂时连不上账号服务，你仍然可以玩游戏。'}</div>`;
+      content = `<div class="ac-note">${mode==='waiting'?'正在读取账号…':'暂时连不上账号服务，请稍后重试。'}</div>`;
       actions = (mode==='offline'?button('retry','重试','ac-key'):'') + button('guest','返回选科');
     }
     find('.ac-content').innerHTML = content;
@@ -138,7 +139,7 @@
       await request();
       if (panel.dataset.mode==='password') {
         render(initial());
-        if (A.user) find('.ac-note').textContent = '密码已修改。下次登录请使用新密码。';
+        if (A.user) find('.ac-note').textContent = '密码已更新，下次用新密码登录。';
         else close('密码已修改，请重新登录');
       } else if (panel.dataset.mode==='offline') render(initial());
       else close(message);
@@ -162,7 +163,7 @@
     const number = phone?.value.replace(/[\s-]/g,'').replace(/^\+86/,'');
     if (phone && !/^1[3-9][0-9]{9}$/.test(number)) return error('请填写 11 位手机号',phone);
     for (const input of [pass,newPassword]) {
-      if (input && [...input.value].length<6) return error('密码至少需要 6 个字符',input);
+      if (input && [...input.value].length<6) return error('密码至少填 6 位',input);
     }
     switch(panel.dataset.mode) {
       case 'register':return run(()=>A.register(number,pass.value,copyGuest.checked),'已注册并登录');

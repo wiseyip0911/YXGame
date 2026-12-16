@@ -65,7 +65,11 @@ async function checkFallback(){
 }
 async function run(width,height){
  const p=await browser.newPage({baseURL,viewport:{width,height},hasTouch:true,isMobile:width<700,locale:'zh-CN',reducedMotion:'reduce'});
- if(live)await p.addInitScript(()=>localStorage.setItem('island_metrics_off','true'));
+ // The production service excludes WebDriver traffic. Check the real response.
+ const observed=[];
+ if(live)p.on('response',r=>{
+   if(new URL(r.url()).pathname==='/api/metrics')observed.push(r.json().catch(()=>null));
+ });
  p.setDefaultTimeout(live?23000:8000);
  p.on('pageerror',e=>errors.push(e.message));
  p.on('response',r=>{if(r.status()>=400)errors.push([r.status(),new URL(r.url()).pathname])});
@@ -79,7 +83,7 @@ async function run(width,height){
  assert((await p.title()).includes(brand));
  assert((await p.locator('meta[name=description]').getAttribute('content')).includes(brand));
  assert((await p.locator('link[rel=icon]').getAttribute('href')).endsWith('explorer.png'));
- if(live)assert.equal(await p.locator('meta[property="og:image"]').getAttribute('content'),baseURL+'shared/explorer.png');
+ if(live)assert.equal(await p.locator('meta[property="og:image"]').getAttribute('content'),new URL('/shared/explorer.png',process.env.ISLAND_SHARE_ORIGIN||baseURL).href);
  await p.evaluate(async()=>{const bg=new Image();bg.src='welcome.webp';await bg.decode()});
  await shot('home');
  const dims=await p.evaluate(()=>{
@@ -102,7 +106,10 @@ async function run(width,height){
    });
    return [el.length,fail];
  });
- assert.equal(dims[0],10);assert.deepEqual(dims[1],[]);
+ assert.equal(dims[0],9);assert.deepEqual(dims[1],[]);
+ assert.deepEqual(await p.locator('main > button').evaluateAll(buttons=>buttons.map(b=>b.id).sort()),['account-toggle','sound-toggle','usage-toggle']);
+ assert.equal(await p.locator('#privacy,#privacy-toggle,#privacy-action').count(),0);
+ assert.deepEqual(await p.evaluate(()=>Object.keys(IslandMetrics).sort()),['game','point','profile']);
  await tap('#about-toggle');
  await p.waitForSelector('#about-panel[open]');
  assert.equal(await p.locator('#about-title').textContent(),'关于'+brand);
@@ -131,10 +138,25 @@ async function run(width,height){
  await tap('#about-toggle');await tap('.about-close');await closed();
  await p.goto('/?utm_source=share#about');await p.waitForSelector('#about-panel[open]');
  await p.keyboard.press('Escape');await p.waitForFunction(()=>location.hash===''&&location.search==='?utm_source=share');await closed();
- await tap('#privacy-toggle');await p.waitForSelector('#privacy[open]');await tap('.privacy-done');
- await tap('#sound-toggle .tool-icon');await p.waitForSelector('#sound-settings[open]');await tap('[data-mix=close]');
- await tap('#usage-toggle .tool-icon');await p.waitForSelector('#usage-panel[open]');await tap('[data-usage=close]');
- await tap('#account-toggle');await tap('#account [data-account=register]');
+ await tap('#sound-toggle .tool-icon');await p.waitForSelector('#sound-settings[open]');
+ assert.match(await p.locator('.mix-info').innerText(),/四科/);await tap('[data-mix=close]');
+ await tap('#usage-toggle .tool-icon');await p.waitForSelector('#usage-panel[open] .us-info');
+ assert.equal(await p.locator('.us-info').evaluate(d=>d.open),false);
+ await tap('.us-info summary');
+ assert.match(await p.locator('.us-info').innerText(),/30 天[\s\S]*90 秒[\s\S]*汇总/);
+ assert.equal(await p.locator('.us-info input,.us-info button').count(),0);
+ await tap('[data-usage=settings]');assert.equal(await p.locator('#usage-settings [role=switch]').count(),1);
+ await tap('[data-usage=close]');
+ await tap('#account-toggle');
+ const checkAccount=async()=>{
+   assert.doesNotMatch(await p.locator('#account').innerText(),/统计|隐私|上报|无法找回|不能仅凭/);
+   assert(await p.locator('#account .ac-note').evaluate(e=>e.innerText.length<=22));
+   assert(await p.locator('#account').evaluate(e=>e.scrollWidth<=e.clientWidth+1&&e.scrollHeight<=e.clientHeight+1),'Account overflow at '+width+'x'+height);
+ };
+ await checkAccount();await shot('login');
+ await tap('#account [data-account=register]');await checkAccount();
+ assert.equal(await p.locator('#ac-password').getAttribute('placeholder'),'至少 6 位');
+ assert.match(await p.locator('#account .ac-note').innerText(),/手机号就是账号，无需验证码/);
  assert.equal(await p.locator('#account-title').textContent(),'加入'+brand);
  assert(await p.locator('#account .ac-mast').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
  await shot('register');await tap('#account [data-account=close]');
@@ -149,6 +171,10 @@ async function run(width,height){
    if(width===390||height===480)await shot(subject);
    await link.tap();await p.waitForSelector('#usage-toggle');
    await checkMark(p);
+ }
+ if(live){
+   const receipts=(await Promise.all(observed)).filter(Boolean);
+   assert(receipts.length>0&&receipts.every(x=>x.excluded===true&&x.accepted===0),'Expected excluded automation receipts');
  }
  checks.push([width,height,check[4]]);console.log('passed',width,height,'scroll',check[4]);
  await p.close();

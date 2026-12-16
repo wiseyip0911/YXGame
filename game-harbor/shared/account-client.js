@@ -5,7 +5,7 @@
   const subject=/^\/(math|english|science|code)\//.exec(location.pathname)?.[1];
   const writer=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');
   const errors={
-    phone:'请填写 11 位手机号',short:'密码至少 6 个字符',registered:'该手机号已注册，请直接登录',
+    phone:'请填写 11 位手机号',short:'密码至少填 6 位',registered:'这个手机号已注册，直接登录就好',
     credentials:'手机号或密码不对，请再试一次',wait:'尝试次数较多，请稍后再试',
     expired:'登录状态已变化，请重新进入',conflict:'另一个窗口已更新进度，请重新进入',
     records:'有一份进度暂时无法同步',size:'本次进度太大，请稍后重试',cookie:'请允许本站使用 Cookie 后再登录',

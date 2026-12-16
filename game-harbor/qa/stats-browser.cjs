@@ -36,11 +36,19 @@ const post=async(p,body)=>p.evaluate(async body=>{
 },body);
 async function play(){
  const p=await page(390,844),tap=sel=>p.locator(sel).first().tap(),hit=(k,v)=>tap(tapKey(k,v));
- const go=async s=>{await p.goto(s?'/'+s+'/':'/?utm_source=school');await p.evaluate(()=>HarborAccount.ready);await p.waitForSelector(s?'[data-act]':'#privacy-toggle')};
- await go();await shot(p,'home');await tap('#privacy-toggle');await shot(p,'privacy');await tap('#privacy-action');await tap('.privacy-done');
- const n=telemetry.length;
- await go('math');assert.equal(await p.evaluate(()=>IslandMetrics.enabled()),false);await go();await wait(300);
- assert.equal(telemetry.length,n);await tap('#privacy-toggle');await tap('#privacy-action');await tap('.privacy-done');
+ const go=async s=>{await p.goto(s?'/'+s+'/':'/?utm_source=school');await p.evaluate(()=>HarborAccount.ready);await p.waitForSelector(s?'[data-act]':'#usage-toggle')};
+ const prior=await page(320,568);
+ await prior.addInitScript(()=>localStorage.setItem('island_metrics_off','true'));
+ for(const url of ['/','/math/']){
+   await prior.goto(url);await prior.evaluate(()=>HarborAccount.ready);
+   assert.equal(await prior.evaluate(()=>IslandMetrics.profile()),undefined);
+ }
+ await prior.close();assert.equal(telemetry.length,0);
+ const view=p.waitForResponse(r=>r.url().endsWith('/api/metrics')&&r.ok());
+ await go();await view;await shot(p,'home');
+ assert.equal(await p.locator('#privacy-toggle,#privacy,#privacy-action').count(),0);
+ assert.deepEqual(await p.evaluate(()=>Object.keys(IslandMetrics).sort()),['game','point','profile']);
+ assert(telemetry.some(r=>r.k==='view'&&r.s==='home'&&r.meta[0]==='school'));
  await tap('nav .math');await hit('grade',3);await hit('tier',2);await tap('.island-card[data-mode=fish]');
  await p.waitForSelector('[data-pick]');await wait(600);await p.keyboard.press('1');await wait(650);
  await go('english');await hit('grade',3);await hit('level',1);await hit('start','spell');
@@ -79,7 +87,7 @@ async function play(){
  console.log([...new Set(kinds)]);
  for(const s of ['math','english','science','code'])assert(telemetry.some(x=>x.s===s&&x.k==='start'),s);
  for(const s of ['math','science','code','english'])assert(telemetry.some(x=>x.s===s&&['right','wrong'].includes(x.k)&&x.topic>0),'missing topic '+s);
- check('Guest opt-out, four game controllers, real registration, login, account deletion and separation');
+ check('Automatic aggregate metrics, legacy choice, four games, real registration, login, deletion and separation');
  await p.close();
 }
 async function login(p){
@@ -138,7 +146,7 @@ async function main(){
  const v=await report(a);console.log('Totals:',JSON.stringify(v.totals));
  assert.equal(v.live.accounts,0);
  for(const k of ['signups','converted','logins','deletions'])assert.equal(v.totals[k],1,k);
- assert.equal(v.totals.uv,2);
+ assert.equal(v.totals.uv,1,'One browser keeps a single daily visitor marker across all four subjects');
  assert(v.totals.time>0&&v.totals.start>=5);
  assert.equal(v.groups.games['english/spell'].right,5);
  assert.equal(v.groups.games['english/spell'].helped,1);

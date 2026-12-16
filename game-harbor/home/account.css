@@ -65,6 +65,7 @@
 }
 #account .ac-copy input{margin:0;width:21px;height:21px;accent-color:#007779}
 #account .ac-note,#account .ac-warning,#account-error{font-size:14px;line-height:1.55;color:#345460}
+#account .ac-note{text-align:center;text-wrap:balance}
 #account-error,#account .ac-warning{color:#9a2717;background:#ffe3cd;border-radius:12px;padding:6px 10px;font-weight:700}
 #account .ac-id{font-size:24px;font-weight:900;text-align:center;letter-spacing:.06em;color:#005c72}
 #account .ac-actions{gap:10px}

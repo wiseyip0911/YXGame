@@ -54,9 +54,21 @@ function session({local=true,temporary=store(),dnt=false,gpc=false}={}){
  for(const opts of [{dnt:true},{gpc:true}]){
    const off=session(opts);off.m.point('view');await wait();assert.equal(off.calls.length,0);
  }
- const x=session({local:false});await wait();x.m.set(false);
- const y=session({local:false});await wait();assert.equal(y.calls.length,0);
- assert(!y.m.enabled());y.m.set(true);await wait();assert.equal(y.calls.length,1);
- console.log('Daily rotation, split spans, 7/30-day ages, privacy, opt-out without storage, retry identity OK');
+ assert.deepEqual(Object.keys(a.m).sort(),['game','point','profile']);
+ const x=session({local:false});await wait();assert.equal(x.calls.length,1);
+ assert.equal(cookie,'');
+ cookie='island_metrics_off=1';
+ const y=session({local:false});await wait();assert.equal(y.calls.length,0);assert.equal(y.m.profile(),undefined);
+ assert.equal(cookie,'island_metrics_off=1');
+ cookie='';
+ const tab=store(),old=session({temporary:tab});await wait();
+ old.m.point('record');assert(tab.getItem('island_send_v1'));
+ storage.setItem('island_metrics_off','true');
+ old.hooks.storage({key:'island_metrics_off'});old.hooks.pagehide();await wait();
+ assert.equal(tab.getItem('island_send_v1'),null);assert.equal(old.calls.length,1);
+ const prior=session();prior.m.point('join');await wait();
+ assert.equal(prior.calls.length,0);assert.equal(prior.m.profile(),undefined);
+ assert.equal(storage.getItem('island_metrics_off'),'true');
+ console.log('Daily rotation, split spans, return ages, DNT/GPC, previous preferences, no game toggle and retry identity OK');
 })().catch(err=>{console.error(err);process.exitCode=1});
 

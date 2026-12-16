@@ -15,6 +15,7 @@ node('game-harbor','build.cjs');
 node('game-harbor','qa/voice-index.cjs');
 node('game-harbor','qa/time-model.cjs');
 node('game-harbor','qa/session-read.cjs');
+node('game-harbor','qa/stats-clock.cjs');
 run('game-harbor',python,['-B','-X','utf8','-m','unittest','discover','-s','qa','-p','test_*.py']);
 if(full){
   node('marble-island','qa/fish-rules.cjs');

@@ -22,6 +22,11 @@ function tree(src,dst){
     copy(source,path.join(dst,name));
   }
 }
+// These two generated files existed in older builds. Keep the strict output
+// check below for every other file, including files added by local deployments.
+for(const file of ['site/privacy.js','site/privacy.css']){
+  if(fs.existsSync(file)&&fs.lstatSync(file).isFile())fs.unlinkSync(file);
+}
 tree('home','site');tree('shared','site/shared');
 // Public link previews use the deployment's own host. Offline builds stay portable.
 const brand=fs.readFileSync('home/index.html','utf8').match(/<meta name="application-name" content="([^"]+)">/)[1];
