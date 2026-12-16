@@ -65,18 +65,33 @@ async function checkFallback(){
 }
 async function run(width,height){
  const p=await browser.newPage({baseURL,viewport:{width,height},hasTouch:true,isMobile:width<700,locale:'zh-CN',reducedMotion:'reduce'});
- // The production service excludes WebDriver traffic. Check the real response.
- const observed=[];
- if(live)p.on('response',r=>{
-   if(new URL(r.url()).pathname==='/api/metrics')observed.push(r.json().catch(()=>null));
- });
  p.setDefaultTimeout(live?23000:8000);
  p.on('pageerror',e=>errors.push(e.message));
  p.on('response',r=>{if(r.status()>=400)errors.push([r.status(),new URL(r.url()).pathname])});
  const shot=async id=>p.screenshot({path:path.join(out,width+'x'+height+'-'+id+'.png')});
  const tap=async s=>p.locator(s).tap();
  const closed=async()=>assert.equal(await p.locator('dialog[open]').count(),0);
+ // Read a clone in the document that sent the request. Do not wait on
+ // response bodies belonging to a page that has already been replaced.
+ if(live)await p.addInitScript(()=>{
+   const send=window.fetch;
+   window.fetch=async function(...args){
+     const res=await send.apply(this,args);
+     if(args[0]==='/api/metrics'&&JSON.parse(args[1].body).rows.some(r=>r.k==='view')){
+       res.clone().json().then(value=>{
+         window.viewReceipt=[res.status,value.excluded,value.accepted];
+       }).catch(()=>{window.viewReceipt=['invalid']});
+     }
+     return res;
+   };
+ });
+ async function verifyView(){
+   if(!live)return;
+   await p.waitForFunction(()=>Array.isArray(window.viewReceipt));
+   assert.deepEqual(await p.evaluate(()=>window.viewReceipt),[200,true,0]);
+ }
  await p.goto('/');
+ await verifyView();
  await p.waitForSelector('#usage-toggle');await p.evaluate(()=>HarborAccount.ready);await closed();
  await checkMark(p);
  assert.equal(await p.locator('meta[name=application-name]').getAttribute('content'),brand);
@@ -162,6 +177,7 @@ async function run(width,height){
  await shot('register');await tap('#account [data-account=close]');
  for(const subject of (width===390||height===480?['math','english','science','code']:['math'])){
    await tap('nav .'+subject);await p.waitForSelector('[data-hub-switch]');
+   await verifyView();
    assert((await p.title()).includes(brand));
    const link=p.locator('header [data-hub-switch]').first();
    assert((await link.getAttribute('title')).includes(brand));
@@ -171,10 +187,6 @@ async function run(width,height){
    if(width===390||height===480)await shot(subject);
    await link.tap();await p.waitForSelector('#usage-toggle');
    await checkMark(p);
- }
- if(live){
-   const receipts=(await Promise.all(observed)).filter(Boolean);
-   assert(receipts.length>0&&receipts.every(x=>x.excluded===true&&x.accepted===0),'Expected excluded automation receipts');
  }
  checks.push([width,height,check[4]]);console.log('passed',width,height,'scroll',check[4]);
  await p.close();
