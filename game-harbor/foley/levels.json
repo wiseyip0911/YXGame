@@ -1,0 +1,252 @@
+{
+  "cast": {
+    "loudness": -16.17,
+    "truePeak": -8.41,
+    "above6kPct": 3.29,
+    "onsetMs": 3.3,
+    "oldLoudness": -16.34
+  },
+  "catch-1": {
+    "loudness": -16.48,
+    "truePeak": -9.11,
+    "above6kPct": 0.18,
+    "onsetMs": 0.6,
+    "oldLoudness": -17.85
+  },
+  "catch-2": {
+    "loudness": -16.47,
+    "truePeak": -10.59,
+    "above6kPct": 0.39,
+    "onsetMs": 0.8,
+    "oldLoudness": -17.14
+  },
+  "catch-3": {
+    "loudness": -16.48,
+    "truePeak": -10.7,
+    "above6kPct": 0.11,
+    "onsetMs": 1.0,
+    "oldLoudness": -16.96
+  },
+  "fish-miss": {
+    "loudness": -17.17,
+    "truePeak": -10.28,
+    "above6kPct": 1.06,
+    "onsetMs": 6.1,
+    "oldLoudness": -22.81
+  },
+  "streak": {
+    "loudness": -15.68,
+    "truePeak": -10.3,
+    "above6kPct": 0.07,
+    "onsetMs": 1.2,
+    "oldLoudness": -12.03
+  },
+  "retry": {
+    "loudness": -17.18,
+    "truePeak": -10.16,
+    "above6kPct": 0.05,
+    "onsetMs": 0.8,
+    "oldLoudness": -18.59
+  },
+  "hint": {
+    "loudness": -16.67,
+    "truePeak": -11.79,
+    "above6kPct": 0.11,
+    "onsetMs": 9.0,
+    "oldLoudness": -16.93
+  },
+  "preview": {
+    "loudness": -17.68,
+    "truePeak": -8.51,
+    "above6kPct": 0.56,
+    "onsetMs": 8.7,
+    "oldLoudness": -16.46
+  },
+  "buoy-move-1": {
+    "loudness": -18.17,
+    "truePeak": -8.9,
+    "above6kPct": 0.46,
+    "onsetMs": 0.9,
+    "oldLoudness": -24.93
+  },
+  "reef-move-1": {
+    "loudness": -18.17,
+    "truePeak": -10.13,
+    "above6kPct": 0.07,
+    "onsetMs": 3.3,
+    "oldLoudness": -20.27
+  },
+  "dock-move-1": {
+    "loudness": -18.18,
+    "truePeak": -6.91,
+    "above6kPct": 0.26,
+    "onsetMs": 1.2,
+    "oldLoudness": -23.94
+  },
+  "radio-move-1": {
+    "loudness": -18.17,
+    "truePeak": -9.27,
+    "above6kPct": 0.84,
+    "onsetMs": 0.6,
+    "oldLoudness": -25.48
+  },
+  "buoy-move-2": {
+    "loudness": -18.18,
+    "truePeak": -10.21,
+    "above6kPct": 0.02,
+    "onsetMs": 1.1,
+    "oldLoudness": -23.17
+  },
+  "reef-move-2": {
+    "loudness": -18.17,
+    "truePeak": -8.32,
+    "above6kPct": 0.3,
+    "onsetMs": 2.2,
+    "oldLoudness": -19.5
+  },
+  "dock-move-2": {
+    "loudness": -18.17,
+    "truePeak": -6.69,
+    "above6kPct": 1.29,
+    "onsetMs": 1.2,
+    "oldLoudness": -24.1
+  },
+  "radio-move-2": {
+    "loudness": -18.17,
+    "truePeak": -10.68,
+    "above6kPct": 0.79,
+    "onsetMs": 0.5,
+    "oldLoudness": -23.46
+  },
+  "buoy-win": {
+    "loudness": -15.97,
+    "truePeak": -9.43,
+    "above6kPct": 0.37,
+    "onsetMs": 0.6,
+    "oldLoudness": -11.34
+  },
+  "reef-win": {
+    "loudness": -15.98,
+    "truePeak": -10.61,
+    "above6kPct": 0.07,
+    "onsetMs": 6.4,
+    "oldLoudness": -11.24
+  },
+  "dock-win": {
+    "loudness": -15.98,
+    "truePeak": -9.18,
+    "above6kPct": 0.05,
+    "onsetMs": 0.5,
+    "oldLoudness": -10.49
+  },
+  "radio-win": {
+    "loudness": -15.98,
+    "truePeak": -9.25,
+    "above6kPct": 0.04,
+    "onsetMs": 0.6,
+    "oldLoudness": -10.81
+  },
+  "finish": {
+    "loudness": -15.37,
+    "truePeak": -8.59,
+    "above6kPct": 0.07,
+    "onsetMs": 3.7,
+    "oldLoudness": -9.4
+  },
+  "camera": {
+    "loudness": -17.17,
+    "truePeak": -5.53,
+    "above6kPct": 5.36,
+    "onsetMs": 1.1
+  },
+  "sail": {
+    "loudness": -16.96,
+    "truePeak": -9.5,
+    "above6kPct": 2.68,
+    "onsetMs": 7.3
+  },
+  "roll": {
+    "loudness": -16.77,
+    "truePeak": -5.33,
+    "above6kPct": 3.08,
+    "onsetMs": 6.2
+  },
+  "bubble": {
+    "loudness": -17.68,
+    "truePeak": -8.38,
+    "above6kPct": 0.34,
+    "onsetMs": 0.9
+  },
+  "pearl": {
+    "loudness": -17.18,
+    "truePeak": -10.89,
+    "above6kPct": 0.07,
+    "onsetMs": 4.9
+  },
+  "flip": {
+    "loudness": -17.88,
+    "truePeak": -6.7,
+    "above6kPct": 3.59,
+    "onsetMs": 8.5
+  },
+  "menu": {
+    "loudness": -18.18,
+    "truePeak": -8.67,
+    "above6kPct": 0.49,
+    "onsetMs": 0.7
+  },
+  "bubble-2": {
+    "loudness": -17.68,
+    "truePeak": -9.16,
+    "above6kPct": 0.09,
+    "onsetMs": 1.1
+  },
+  "pearl-2": {
+    "loudness": -17.17,
+    "truePeak": -11.55,
+    "above6kPct": 0.42,
+    "onsetMs": 3.9
+  },
+  "flip-2": {
+    "loudness": -17.89,
+    "truePeak": -4.77,
+    "above6kPct": 6.57,
+    "onsetMs": 8.7
+  },
+  "menu-2": {
+    "loudness": -18.18,
+    "truePeak": -9.29,
+    "above6kPct": 0.34,
+    "onsetMs": 0.7
+  },
+  "door": {
+    "loudness": -17.07,
+    "truePeak": -6.82,
+    "above6kPct": 4.51,
+    "onsetMs": 9.0
+  },
+  "rope": {
+    "loudness": -17.49,
+    "truePeak": -7.77,
+    "above6kPct": 7.57,
+    "onsetMs": 5.0
+  },
+  "switch": {
+    "loudness": -17.98,
+    "truePeak": -7.62,
+    "above6kPct": 0.06,
+    "onsetMs": 0.5
+  },
+  "chest": {
+    "loudness": -16.07,
+    "truePeak": -9.99,
+    "above6kPct": 0.73,
+    "onsetMs": 7.6
+  },
+  "paper": {
+    "loudness": -17.39,
+    "truePeak": -5.86,
+    "above6kPct": 5.37,
+    "onsetMs": 2.1
+  }
+}

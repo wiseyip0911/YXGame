@@ -1,0 +1,11 @@
+#privacy button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;padding:0;touch-action:manipulation;font-weight:800}
+#privacy{box-sizing:border-box;max-height:88dvh;width:min(92vw,440px);border:3px solid #b4f6f4;border-radius:26px;padding:16px 20px 10px;color:#174b60;background:linear-gradient(#dcfafa,#fffdf2);text-align:left;font-size:15px;line-height:1.6;overscroll-behavior:contain}
+#privacy::backdrop{background:#002e47ad;backdrop-filter:blur(4px)}
+#privacy header{display:flex;align-items:center;justify-content:space-between;padding:0;margin-bottom:8px}
+#privacy header button{width:40px;height:40px;background:#096e86;color:white;border-radius:50%;font-size:23px}
+#privacy h2{margin:0;font-size:22px}
+#privacy div{margin:6px 0 13px}
+#privacy output{display:block;text-align:center;font-weight:700}
+#privacy #privacy-action,#privacy .privacy-done{width:100%;padding:10px;font-size:16px}
+#privacy #privacy-action{background:#087387;color:white;border-radius:22px;margin-top:10px}
+#privacy button:focus-visible,#privacy-toggle:focus-visible{outline:3px solid #ffae22;outline-offset:2px}

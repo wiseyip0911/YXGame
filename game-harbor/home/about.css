@@ -1,0 +1,31 @@
+#about-toggle,#about-panel button{font:inherit;font-weight:850;cursor:pointer;touch-action:manipulation;color:inherit;padding:0;border:0;background:none}
+#about-toggle{display:flex;align-items:center;justify-content:center;gap:.3em;margin-top:clamp(0px,2.5cqh - 4cqw,.75cqh);max-width:60cqw;min-height:clamp(32px,4.2cqh,42px);border-radius:28px;font-size:clamp(12px,3.8cqw,18px);letter-spacing:.04em;line-height:1;white-space:nowrap;color:#fffeeb;text-shadow:0 1.5px 1px #004982,0 1px 5px #005c97}
+#about-toggle:before,#about-toggle:after{content:"";width:1.2em;height:2px;border-radius:80%;background:linear-gradient(90deg,transparent,#e9ffff)}
+#about-toggle:before{margin-right:.28em}
+#about-toggle:after{margin-left:.28em;scale:-1 1}
+#about-toggle svg{filter:drop-shadow(0 1px 1px #00538d)}
+#about-toggle svg:first-child{color:#ffe17b}
+#about-toggle span{color:#b8ebf8}
+#about-toggle:active,#about-panel button:active{translate:0 2px}
+#about-toggle:focus-visible,#about-panel button:focus-visible{outline:3px solid #ffcc46;outline-offset:2px}
+#about-panel{width:min(91vw,412px);max-width:none;max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;border:3px solid #ffe198;border-radius:28px;background:#fffbed;color:#164c5c;padding:0;box-shadow:0 5px 0 #cf853c,0 18px 65px #001c3fa8}
+#about-panel::backdrop{background:#002c46bc;backdrop-filter:blur(5px)}
+.about-mast{position:relative;text-align:center;padding:14px 0 4px;background:radial-gradient(circle at 20% 28%,#fff9 0 4px,transparent 5px),radial-gradient(circle at 24% 14%,#fffa 0 2px,transparent 3px),radial-gradient(circle at 78% 45%,#fff9 0 6px,transparent 7px),linear-gradient(#8ce7ed,#dcf9f3 62%,#fffbed)}
+.about-mast img{display:block;width:38%;height:clamp(73px,13dvh,116px);object-fit:contain;margin:0 auto 2px;filter:drop-shadow(0 4px 3px #0b657436)}
+#about-title{margin:0;font-size:clamp(22px,6.5vw,28px);font-weight:950;color:#005372;letter-spacing:.04em}
+#about-panel .about-close{position:absolute;right:12px;top:12px;width:38px;height:38px;font-size:25px;line-height:1;background:#056484;color:white;border-radius:50%;box-shadow:0 2px #004764}
+.about-letter{padding:9px clamp(18px,5vw,26px) 22px;line-height:1.68;font-size:clamp(15px,4.1vw,17px);text-align:left;text-wrap:pretty}
+.about-letter p{margin:.65em 0 0}
+.about-letter strong{color:#00766b}
+.about-source{display:inline-block;white-space:nowrap;color:#00645d;font-weight:850;text-underline-offset:3px}
+.about-source:after{content:"↗";font-size:.86em;margin-left:.14em}
+.about-letter blockquote{margin:.75em 0;text-align:center;font-size:.98em;font-weight:850;color:#985413}
+.about-author{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;column-gap:.7em;margin:.9em 0;padding:9px 4px 6px;border-radius:15px;background:#e1f6ef;box-shadow:inset 0 0 0 1px #b3e8da;font-style:normal;line-height:1.5;color:#175e62;font-size:.9em}
+.about-author b{font-size:1.12em;color:#034d63}
+.about-author a{flex-basis:100%;text-align:center;overflow-wrap:anywhere;text-underline-offset:3px;color:#005d7e;padding:3px 0 5px;font-size:1.03em}
+.about-letter a:focus-visible{outline:2px solid #047e89;outline-offset:1px;border-radius:9px}
+#about-panel .about-play{width:100%;border-radius:26px;padding:10px 0;color:#633408;line-height:1.4;font-size:18px;border:2px solid #ffcf5e;background:linear-gradient(#ffe485,#ffb83b);box-shadow:inset 0 2px #fff4c3,0 3px #be7723}
+@media(max-height:720px){.about-mast img{height:75px}.about-mast{padding:7px 0 2px}.about-letter{font-size:15px;line-height:1.55;padding-top:5px;padding-bottom:16px}.about-letter blockquote{margin:.5em 0}.about-author{margin:.68em 0;padding:6px 3px 2px}}
+@media(max-height:620px){.about-mast img{display:none}.about-mast{padding:14px 0 8px}.about-letter{font-size:14px;line-height:1.5}}
+@media(max-height:510px){.about-letter{line-height:1.42;padding:5px 14px 11px}.about-letter p{margin-top:.42em}.about-letter blockquote{margin:.5em 0}.about-author{margin:.5em 0;padding:4px 2px 1px}.about-mast{padding:12px 0 5px}#about-panel .about-close{top:6px;right:8px}#about-panel .about-play{padding:7px 0;font-size:16px}}
+@container(max-width:340px){#about-toggle{gap:.18em}}

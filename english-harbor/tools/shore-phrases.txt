@@ -1,0 +1,162 @@
+@10
+pet+zoo 早安问候 先问候再说对象 Good morning/little #n!|早上好小#z
+bag+small 看清物品 看看后面接物品 Look at/my new #n!|看我的新#z
+coast 共画海岸 动作放在前面 Draw/one #n.|画一#f
+foodies 点餐 先说数量再说请 One #n/please.|请给我一#f
+pet+zoo 数动物 先说数量再说动物 Three little/#p!|三只小#z
+carry 找物品 动作后面放物品 Find/the #n.|找出那#m#z
+dress+room 说出归属 先说是谁的 My #n/is new.|我的#z是新的
+pet+zoo 出发邀请 招呼后面叫名字 Come here/little #n!|小#z快过来
+@11
+carry+bag 拿好东西 先说动作后说物品 Take/this #n.|拿着这#m#z
+pet+zoo 相约玩耍 用小动物开头 Little #p/can/play.|小#z会玩耍
+room+small 发现物品 看看后面说看什么 Look at/that #n!|看那#m#z
+foodies 还要一份 再要一个用one_more One more/#n/please.|请再给一#f
+coast 找到景物 特指事物用the The #n/is/here.|这#m#z在这儿
+places 一起出发 去某地先说go Go/to/the #n.|去#z
+pet+zoo 颜色观察 名词放在颜色前面 The #n/is/white.|这只#z是白色的
+bag+toy 兴趣表达 喜欢后面说喜欢什么 We/like/#p.|我们喜欢#z
+@12
+foodies 餐桌分享 请递给我用pass_me Pass me/the #n/please.|请把那#m#z递给我
+carry+small 找到主人 先说物品再说谁的 That #n/is/hers.|那#m#z是她的
+pet+zoo 表达数量 先说动物再说多少 I see/two more/#p.|我又看到两只#z
+coast 画海边景色 邀请同伴一起做用let_us Let us/draw/#a.|我们画一#f吧
+job+job2 自我介绍 职业前面加冠词 I/am/#a.|我是一名#z
+bag+small 打听颜色 先问物品再放颜色 Is/your #n/red?|你的#z是红色的吗
+pet+zoo 观察状态 描述多个动物要用are The #p/are/asleep.|那些#z睡着了
+dress+toy 指给同伴 指令以show开头 Show me/your/#n.|给我看看你的#z
+@20
+carry+bag 借用物品 可以向对方借用用may May I/borrow/your #n?|我可以借你的#z吗
+pet+zoo 营地观察 先说动物再说位置 The #n/is/over there.|那只#z在那边
+foodies 集体点餐 想要后面说数量 We want/three/#p.|我们想要三#m#z
+coast 发现新物 先说我找到再说物品 I found/#a/today.|我今天发现一#f
+room+dress 说出颜色 先说物品再说颜色 Your #n/is/green.|你的#z是绿色的
+job+job2 谈谈家人 职业和冠词放在一起 My aunt/is/#a.|我阿姨是#z
+team+fun 邀请分工 先说谁后说动作 We can/#v/#O.|我们可以#z
+small+toy 摆好物品 动作先于地点 Put/the #n/here.|把那#m#z放这里
+@21
+pet+zoo 画动物画 主语之后用like I/like drawing/#p.|我喜欢画#z
+coast 询问颜色 先问什么颜色 What color/is/the #n?|这#m#z是什么颜色
+places 一起参观 先说邀请再说去处 Let us/go/to the #n.|咱们去#z吧
+foodies 食品采购 主语放在句首 We/need/four/#p.|我们需要四#m#z
+carry+bag 询问物品 用is开头提问 Is/this #n/for/me?|这#m#z是给我的吗
+explore 小组观察 说可以做什么时动作在后面 You/can/#v/#O.|你可以#z
+team+science 一起工作 一起来做用let_us Let us/#v/#O/together.|我们一起#z吧
+room+dress 物品主人 物品放在所属人后面 That/is/his/#n.|那是他的#z
+@22
+job+job2 询问职业 先放问句里的is Is/your mother/#a/too?|你妈妈也是#z吗
+pet+zoo 动物观察 用what问正在做什么 What/are/the #p/doing?|那些#z在做什么
+carry+bag 物品位置 地点放在物品后面 The #n/is/in/my bag.|那#m#z在我的包里
+foodies 邀请品尝 先问愿不愿意 Would/you/like/#a?|你想吃一#f吗
+science 观察记录 先说谁再提正在做的事 We/are/#i/#O.|我们正在#z
+coast 看图问答 用can提问再说看什么 Can/you/see/that #n?|你能看到那#m#z吗
+explore+team 班级活动 将来做用will加原形 They/will/#v/#O.|他们将要#z
+places 询问路线 先用where打听位置 Where/is/the nearest/#n?|最近的#z在哪里
+@30
+places 约定地方 约好见面的地点放后面 Meet/me/at/the #n.|在#z跟我碰面
+pet+zoo 活动观察 用主语开头再说动作 The #p/are/playing/together.|那些#z在一起玩
+carry+small 询问失物 先问谁的再说物品 Whose/#n/is/that?|那是哪个人的#z
+coast 兴趣询问 用do开头问对方喜好 Do/you/like/drawing #p?|你喜欢画#z吗
+team+science 建议活动 先问我们是否可以 Shall/we/#v/#O?|我们来#z好吗
+explore 询问计划 想做某事用want_to I/want to/#v/#O.|我想#z
+foodies 否定数量 一件也没有用not_any There/are/not/any #p.|一#m#z也没有
+job+job2 理想职业 先说想成为什么再跟职业 Mia/wants/to be/#a.|米娅想当#z
+@31
+coast 过去见闻 地点放在句尾 I/saw/#a/nearby.|我在附近见过#z
+carry+bag 失物确认 先问有没有再说物品 Have/you/seen/my #n?|你见过我的#z吗
+places 询问距离 问有多远先用how_far How far/is/the #n/from here?|#z离这里有多远
+science 小组分工 先说谁将做什么再说时间 We/will/#v/#O/tomorrow.|我们明天将#z
+pet+zoo 数量提问 先问多少再接名词复数 How many/#p/are/there?|那里有几只#z
+team 小队提醒 提醒别人要做的事用remember_to Remember/to/#v/#O.|记得#z
+bag+small 礼貌借用 用could征求同意 Could/I/use/your #n/please?|我能用一下你的#z吗
+explore 询问本领 问能不能做用can Can/they/#v/#O/too?|他们也能#z吗
+@32
+explore 海边探究 先说人再说想做什么 They/want/to/#v/#O.|他们想#z
+science 询问意愿 用would开头发出邀请 Would/you/like to/#v/#O?|你愿意#z吗
+carry 归还提醒 提醒别人别忘记 Do/not/forget/your/#n.|别忘带上你的#z
+places 问路 用can问有哪些办法 How/can/we/reach/the #n?|我们怎样才能到达#z
+coast 介绍画面 先说地点再问看到什么 Is/there/#a/in/the picture?|图里有一#f吗
+team 活动计划 用be_going_to表打算 I/am/going to/#v/#O.|我打算#z
+foodies 分享食物 先说动作再交代给谁 Please/save/one/#n/for me.|请留一#f给我
+job+job2 了解同伴 用what问职业做些什么 What/does/#a/do?|一名#z做什么
+@40
+coast 海边日记 先说谁看到什么再说时间 We/saw/the #n/this/morning.|我们今早看到了那#m#z
+explore 个人计划 人称在前再用will I/will/#v/#O/soon.|我很快要#z
+team 顺序安排 先确认谁先行动 Who/will/#v/#O/first?|谁会先#z
+science 科学邀请 先说教谁再说怎样做 Teach/me/how to/#v/#O.|教我怎么#z
+pet+zoo 询问特征 先问为什么再跟问句 Why/are/the #p/so/quiet?|那些#z为什么这么安静
+carry+bag 提供帮助 先问能不能再说带什么 Can/I/carry/your/#n?|我能帮你拿#z吗
+places 提出邀约 以shall开头问是否见面 Shall/we/meet/at the/#n?|我们在#z碰面好吗
+job+job2 回忆职业 过去用was再说职业 He/was/#a/last/year.|他去年是一名#z
+@41
+team 约定帮助 帮助后接人再接动作 We/can/help you/#v/#O.|我们可以帮你#z
+science 描述进展 正在做后面接动作对象 They/are/#i/#O/now.|他们此刻在#z
+explore 回忆经历 did后面使用动词原形 Did/they/#v/#O/too?|他们也#z了吗
+places 提出建议 用why_not接原形 Why/not/visit/the #n/today?|今天何不参观#z
+pet+zoo 观察变化 主语后加动作再加比较对象 The #p/look/bigger/than/before.|那些#z看起来比以前大
+coast 谁先发现 先问谁再跟过去式 Who/spotted/the/#n/first?|谁最先发现那#m#z
+small+bag 询问失主 请别人说出归属 Is/this #n/yours/or/hers?|这#m#z是你的还是她的
+foodies 询问价钱 用how_much问花费 How much/do/these/#p/cost?|这些#z要多少钱
+@42
+team 任务委托 请别人做事用ask加人 We/asked/him to/#v/#O.|我们请他#z
+science 实验复盘 想知道方法先问how How/did/you/#v/#O?|你是怎么#z的
+explore 讨论活动 从建议开始按动作顺序放 How/about/#i/#O/together?|一起#z怎么样
+coast 记忆观察 先问是否记得那处景物 Do/you/remember/that/#n?|你记得那#m#z吗
+places 地点描述 地点前用经过的动作 The bus/stopped/in front/of/the #n.|公交车停在#z前面
+carry+bag 说明目的 使用某物前先说需要它 I/need/the #n/for/my trip.|这次旅行我需要#z
+pet+zoo 观察数量 多个用were再说以前的数量 There/were/more/#p/before.|以前有更多#z
+job+job2 未来职业 问想不想成为一种职业 Do/they/want to/become/#p?|他们想成为#z吗
+@50
+team 承诺帮助 先说人称再用promise_to I/promise/to/#v/#O.|我答应#z
+explore 比较经历 问是否尝试过用完成时 Have you/ever/tried/#i/#O?|你试过#z吗
+science 探究步骤 记得去做用remember_to Please/remember/to/#v/#O.|请记住要#z
+coast 记录时间 用when开启过去的问句 When/did/you/see/the #n?|你什么时候见到那#m#z的
+places 说明目的 我们去某地前先说为什么 Why/did/they/visit/the #n?|他们为何去了#z
+pet+zoo 描述动物 先对比两个时期的数量 We/see/fewer #p/than/before.|我们看到的#z比以前少
+carry+small 说明归属 说物品属于谁用belongs_to The #n/belongs/to/my/brother.|这#m#z属于我哥哥
+green+home 习惯问句 用how_often问多久一次 How often/do/you/#v/#O?|你多久#z一次
+@51
+science 实验计划 先说学会再说怎样做 We/learned/how to/#v/#O.|我们学会了怎样#z
+explore 原因问句 先问为何再问停下来 Why/did/they stop/to #v/#O?|他们为何停下来#z
+team 过去行动 用否定说没按计划做 We/did/not/#v/#O.|我们没有#z
+coast 描述变化 先说看起来怎样再说比较 The #n/seems/smaller/than/before.|那#m#z似乎比以前小
+places 约定时刻 用what_time开头问时间 What time/did/you reach/the/#n?|你几点到达#z的
+carry+bag 指认失物 先问是不是再补充谁找到 Is/this/the #n/you/found?|这是你找到的#z吗
+pet+zoo 询问缘由 问为何还没有回来 Why/are/the #p/still/outside?|那些#z为什么还在外面
+job+job2 人物经历 职业后面跟从前的时间 My uncle/was/#a/years/ago.|我叔叔多年前是#z
+@52
+team 传达意愿 希望对方行动用want加宾语 They/want/us to/#v/#O.|他们希望我们#z
+science 问完成情况 完成时用have加过去分词 Have/they/finished/#i/#O?|他们#z完了吗
+explore 确认安排 用who问谁打算去做 Who/is/going to/#v/#O?|谁打算#z
+places 指路步骤 转弯条件用when引出 Turn right/when/you/reach/the #n.|到达#z时向右转
+carry+small 物品追踪 名词后补充从句定位 The #n/I borrowed/is/on/the shelf.|我借的#z在架子上
+coast 说明看法 先说我认为再跟完整句 I/think/the #n/is/beautiful.|我觉得那#m#z很美
+pet+zoo 比较数量 两地作比较用than There are/more #p/here/than/there.|这里的#z比那里更多
+job+job2 描述他人 介绍某人职业的先后顺序 The woman/we met/was/#a/too.|我们遇见的女士也是#z
+@60
+explore 讲述计划 先陈述计划再放活动和时间 We/are/planning to/#v/#O/today.|今天我们计划#z
+team 询问请求 先说帮谁再说做什么 Would/you/help us/#v/#O/now?|你现在愿帮我们#z吗
+science 实验复核 先问是否需要再问具体活动 Do/we/need to/#v/#O/again?|我们需要再#z一次吗
+coast 海岸见闻 地点跟在景物之后 They/noticed/#a/in/the/picture.|他们在画中发现了#z
+places 地点转述 间接问题用陈述语序 Do/you/know/where/the #n/is?|你知道#z在哪里吗
+carry+small 说明用途 先说明为什么再问带了什么 Why/did/you/bring/that/#n?|你为什么带那#m#z
+pet+zoo 听取解释 先说告诉我再说为什么 Tell/me/why/the #p/are/hiding.|告诉我#z为何躲起来
+job+job2 职业志愿 问希望成为什么用want_to Why/do/you/want/to be/#a?|你为何想成为#z
+@61
+team 过去义务 必须做某事先说had_to We/had/to/#v/#O/ourselves.|我们得亲自#z
+science 实验复述 先说看见谁再说怎样做 I/watched/them/#v/#O/carefully.|我看着他们仔细#z
+explore 活动建议 先征求评价再描述活动 What/do/you/think of/#i/#O?|你觉得#z怎么样
+places 转述提问 问句中的从句用陈述语序 Can/you/explain/how/to reach/the #n?|能说明怎么到#z吗
+carry+small 遗失物品 指明哪件东西再说明失踪 The #n/that/I bought/is/still/missing.|我买的#z还没找到
+coast 提问确认 先问是不是再描述看到的物体 Is/this/the #n/that/you/saw?|这是你看到的#z吗
+pet+zoo 观察因果 说明原因的小句放在后面 I/wonder/why/the #p/are/there.|我想知道#z为何在那里
+job+job2 间接问句 用know引出主谓顺序 Do/you/know/where/the #n/works?|你知道那位#z在哪工作吗
+@62
+team 未来条件 条件放在主句之后 We/will/#v/#O/if/necessary.|有必要我们就#z
+science 实验目的 先说为什么再说决定做什么 Why/did/they/decide to/#v/#O?|他们为何决定#z
+explore 过去进行 解释当时谁正在做什么 The guide/was/#i/#O/at/noon.|向导中午正在#z
+places 过去转述 抵达时的情况放在后面 The #n/was/quiet/when/we/arrived.|我们到时#z很安静
+carry+bag 宾语从句 不知道在哪用陈述语序 I/do not/know/where/my #n/is.|我不知道#z在哪儿
+coast 回忆细节 名词后跟限定的小句 The #n/that/we/saw/was/amazing.|我们见到的#z很神奇
+pet+zoo 限定条件 先说是否能看到再说明地点 Can/you/spot/the #p/in/this photo?|能找出照片里的#z吗
+job+job2 人物线索 修饰人的从句放在人后面 The #n/who/called/us/was/helpful.|打电话来的#z帮了忙

@@ -1,0 +1,252 @@
+/* The same painted objective is part of every playfield, including the pond. */
+body:is([data-view=isle],[data-view=swim],[data-view=paused],[data-view=feedback]) {
+  background:linear-gradient(#0a364bd4,#074859a6 55%,#073d51d1),url(art/fish-water.webp) center / cover #134f60;
+  min-height:100svh
+}
+.station-shell .bay-mast,.fish-shell .mast-f { padding:2px 6px }
+.station-shell .bay-mast>span,.station-shell .back-bay,
+.fish-shell .back-bay,.fish-shell .profile-name {
+  color:#fff5d8;
+  text-shadow:0 1px 2px #123949
+}
+.station-shell { width:min(100% - 18px,560px); padding-top:env(safe-area-inset-top) }
+.station-shell .bay-mast { min-height:54px }
+.station-shell .station-card,.fish-shell .water-window {
+  background:linear-gradient(180deg,#117e87,#085a68 95%);
+  border:2px solid #f5cf7e;
+  border-radius:24px;
+  box-shadow:0 4px 0 #744023,0 8px 24px #02243199
+}
+.station-shell .station-postcard {
+  height:clamp(165px,23svh,216px);
+  padding:7px 12px 0;
+  align-items:flex-start
+}
+.station-shell .station-postcard>img { object-position:center 55% }
+.station-shell .station-postcard::after {
+  background:linear-gradient(#071f35ab,#071f3533 23%,#072f3c04 55%,#07505c9e 86%,#0c727b)
+}
+.station-shell .station-postcard>strong {
+  font-size:clamp(1.03rem,4.4vw,1.37rem);
+  text-shadow:0 2px #172f3f, 0 0 5px #103849
+}
+.station-counter {
+  display:flex;
+  gap:7px;
+  align-items:center;
+  background:#093847e0;
+  padding:4px 9px;
+  border-radius:20px;
+  font-weight:740;
+  font-size:.75rem
+}
+.station-progress { display:flex; gap:3px }
+.station-progress i {
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#193e46;
+  border:1px solid #bddecc
+}
+.station-progress i.current { background:#ffcd54; border-color:#fff3b0 }
+.station-progress i.visited { background:#82edbc; border-color:#bffede }
+
+.station-inner { padding:0 clamp(9px,3vw,18px) 18px }
+.quest-plaque {
+  position:relative;
+  display:grid;
+  align-content:center;
+  background:url(art/quest-wood.webp) center/100% 100% no-repeat;
+  filter:drop-shadow(0 3px 1px #062b3c73);
+  text-align:center;
+  min-height:clamp(74px,20vw,99px);
+  padding:22px 8% 15px;
+  color:#173f42;
+  isolation:isolate
+}
+.station-title { margin:-32px -1.1% 12px }
+.goal-flag {
+  position:absolute;
+  top:-14px;
+  left:50%;
+  translate:-50% 0;
+  display:flex;
+  align-items:center;
+  gap:3px;
+  height:29px;
+  padding:1px 13px 2px 31px;
+  border-radius:18px;
+  border:2px solid #ffd364;
+  box-shadow:inset 0 1px #ffffb573,0 2px #803213,0 3px 4px #52231060;
+  background:linear-gradient(#e75323,#c03412);
+  color:#fffbe4;
+  text-shadow:0 1px 1px #982d11;
+  font-size:1rem;
+  letter-spacing:.06em;
+  line-height:1;
+  font-weight:900;
+  white-space:nowrap
+}
+.goal-flag img {
+  position:absolute;
+  left:-12px;
+  bottom:-4px;
+  width:39px;
+  filter:drop-shadow(0 2px 1px #6f270e75)
+}
+.quest-plaque h1 {
+  font-size:clamp(1.16rem,5.4vw,1.65rem);
+  line-height:1.25;
+  letter-spacing:-.03em;
+  font-weight:900;
+  text-wrap:balance;
+  text-shadow:0 1px #fffce9
+}
+.quest-plaque h1 em { color:#a43918; font-style:normal; white-space:nowrap }
+.station-title .transfer-ticket {
+  justify-self:center;
+  margin:3px 0 2px;
+  font-size:.84rem;
+  font-weight:820;
+  background:#fff6db;
+  padding:2px 7px;
+  line-height:1.2;
+  border-color:#f1b965
+}
+
+.station-shell .board-caption,.station-shell .offline-note {
+  color:#ddf3ea;
+  text-shadow:0 1px #094051;
+  justify-content:center;
+  gap:6px 14px;
+  padding-top:9px;
+  text-align:center
+}
+.station-shell .load-rail { background:#73c5f6; box-shadow:0 0 0 2px #0e495a }
+.station-shell .load-rail>i { background:#ff9664 }
+.station-shell .load-rail b { border-color:#a16629 }
+.station-shell .station-actions {
+  margin-top:14px;
+  justify-content:center;
+  gap:12px
+}
+.station-shell .dock-primary {
+  min-width:min(58%,220px);
+  min-height:49px;
+  border:2px solid #ffe18d;
+  background:linear-gradient(#ffe697 0%,#ffc551 52%,#ffb731 53%,#ffc448);
+  box-shadow:inset 0 2px 0 #fffadd,0 4px 0 #ac5d19,0 6px 1px #0b354499;
+  font-size:1.13rem;
+  color:#592f0c;
+  text-shadow:0 1px 0 #ffe18b;
+  border-radius:25px;
+  font-weight:900
+}
+.station-shell .dock-primary:active { transform:translateY(3px); box-shadow:0 2px #974f18 }
+.station-shell .dock-link {
+  border-radius:25px;
+  background:#0d4855;
+  border:1px solid #9ad4c6;
+  box-shadow:0 3px 0 #073844;
+  color:#fff3cd;
+  font-weight:780;
+  font-size:.92rem
+}
+.station-shell button:focus-visible,.station-shell a:focus-visible { outline-color:#fef7bb }
+
+.fish-shell .math-head {
+  position:relative;
+  background:linear-gradient(0deg,#0c6f77,#093f57);
+  padding:8px 9px 4px;
+  border:none
+}
+.fish-shell .round-hud { color:#feefc8; margin:0 5px 5px }
+.fish-shell .quest-plaque { padding:21px 6.8% 16px }
+.fish-shell .goal-flag { top:-21px; font-size:.88rem; height:27px }
+.fish-shell .goal-flag img { width:34px }
+.fish-shell #equation {
+  font-size:clamp(1.82rem,8vw,3rem);
+  line-height:1.17;
+  padding:0
+}
+#hint {
+  text-align:center;
+  margin-top:4px;
+  min-height:21px;
+  font-weight:680;
+  line-height:1.3;
+  font-size:.8rem;
+  color:#fff4c9
+}
+.fish-shell #pond { border-top:2px solid #ffda91 }
+.fish-shell .basket-bar { border-top:2px solid #ffda91 }
+@media(min-width:700px) and (min-height:700px) {
+  .station-shell { padding-top:clamp(8px,4svh,44px) }
+}
+@media(max-height:700px) and (orientation:portrait),(max-width:355px) {
+  .station-shell .bay-mast { min-height:47px }
+  .station-shell .station-postcard { height:135px; padding:4px 8px 0 }
+  .station-inner { padding:0 8px 13px }
+  .station-title { margin:-24px -1% 8px }
+  .quest-plaque { min-height:65px; padding:19px 8% 13px }
+  .goal-flag { top:-13px; height:25px; font-size:.86rem }
+  .goal-flag img { width:34px }
+  .quest-plaque h1 { font-size:1.08rem }
+  .station-shell .station-actions { margin-top:8px; gap:9px }
+  .station-shell .dock-primary { min-height:44px; font-size:1rem }
+  .station-shell .board-caption { padding-top:5px }
+  .station-shell .chart-frame { --plot-h:111px }
+  .station-shell .pie { width:60px; height:60px }
+  .station-shell .buoy-scene { height:157px }
+  .fish-shell .quest-plaque { padding:16px 6% 13px }
+  .fish-shell .round-hud { font-size:.69rem; margin:0 0 4px }
+  .fish-shell .goal-flag { font-size:.76rem; height:24px; top:-18px; padding-right:9px; padding-left:23px }
+  .fish-shell .goal-flag img { width:30px }
+  #hint { font-size:.74rem; min-height:17px }
+}
+@media(orientation:landscape) and (max-height:550px) and (min-width:500px) {
+  .station-shell { padding-bottom:6px; max-width:850px }
+  .station-shell .bay-mast { min-height:38px }
+  .station-shell .station-card {
+    display:grid;
+    grid-template-columns:minmax(186px,1fr) minmax(245px,1.52fr);
+    grid-template-rows:auto auto 1fr;
+    grid-template-areas:"art board" "title board" "controls board";
+    padding:7px 10px 10px;
+    gap:0 12px;
+    border-radius:16px
+  }
+  .station-shell .station-postcard {
+    grid-area:art;
+    height:clamp(79px,25svh,115px);
+    border-radius:11px;
+    padding:4px 6px;
+    align-items:flex-start
+  }
+  .station-shell .station-postcard>strong { font-size:.9rem }
+  .station-counter { font-size:.7rem; padding:3px 6px }
+  .station-progress { display:none }
+  .station-inner { display:contents }
+  .station-title { grid-area:title; margin:11px -2px 0; min-height:62px; padding:17px 8% 12px }
+  .goal-flag { top:-11px; height:22px; font-size:.75rem; padding-left:23px }
+  .goal-flag img { width:28px }
+  .quest-plaque h1 { font-size:clamp(.97rem,2.7vw,1.19rem) }
+  .station-title .transfer-ticket { font-size:.73rem }
+  .play-stage { grid-area:board; align-self:center }
+  #station-controls { grid-area:controls; align-self:start }
+  .station-shell .station-actions { margin-top:7px; gap:5px }
+  .station-shell :is(.dock-primary,.dock-link) { font-size:.9rem; min-height:37px; padding:4px 9px }
+  .station-shell .board-caption { padding-top:4px }
+  .station-shell .pie { width:56px; height:56px }
+  .station-shell .radio-board { padding:6px }
+  .station-shell .load-range { height:38px }
+}
+@media(orientation:landscape) and (max-height:560px) and (min-width:500px) {
+  .fish-shell .math-head { padding:5px 4px }
+  .fish-shell .round-hud { margin:0 4px 14px; font-size:.74rem }
+  .fish-shell .goal-flag { height:23px; font-size:.76rem; top:-13px; padding:0 8px 1px 19px; letter-spacing:0 }
+  .fish-shell .goal-flag img { width:26px }
+  .fish-shell .quest-plaque { padding:20px 2px 17px; min-height:80px }
+  .fish-shell #equation { font-size:clamp(1.1rem,3.12vw,1.68rem); letter-spacing:-.045em }
+  #hint { font-size:.7rem; min-height:30px }
+}

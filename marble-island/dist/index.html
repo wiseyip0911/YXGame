@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12635d">
+  <meta name="description" content="研象科学园的数学小游戏。小学一到六年级，十个码头，练口算、拨时钟、逛商店、拼算式、读海图、串珍珠。">
+  <title>潮汐游乐港 · 研象科学园</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23195751'/%3E%3Cpath d='M10 47C28 46 21 28 39 28Q52 27 55 11' fill='none' stroke='%23ffd578' stroke-width='6'/%3E%3Ccircle cx='23' cy='17' r='8' fill='%23ef916b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="fish.css">
+  <link rel="stylesheet" href="bay.css">
+  <link rel="stylesheet" href="harbor-effects.css">
+  <link rel="stylesheet" href="stage.css">
+  <link rel="stylesheet" href="portrait.css">
+  <link rel="stylesheet" href="bay-extra.css">
+  <script defer src="fish-math.js"></script>
+  <script defer src="fish-motion.js"></script>
+  <script defer src="fish-save.js"></script>
+  <script defer src="bay-core.js"></script>
+  <script defer src="bay-buoy.js"></script>
+  <script defer src="bay-reef.js"></script>
+  <script defer src="bay-dock.js"></script>
+  <script defer src="bay-radio.js"></script>
+  <script defer src="bay-extra.js"></script>
+  <script defer src="bay-save.js"></script>
+  <script defer src="harbor-audio-data.js"></script>
+  <script defer src="harbor-audio.js"></script>
+  <script defer src="harbor-effects.js"></script>
+  <script defer src="bay-ui.js"></script>
+  <script defer src="fish-game.js"></script>
+</head>
+<body>
+  <div hidden aria-hidden="true">
+    <iframe data-save-shelf="0" src="save-shelf.html" title="当前航行存档" tabindex="-1"></iframe>
+    <iframe data-save-shelf="1" src="save-grade-1.html" title="1 年级练习存档" tabindex="-1"></iframe>
+    <iframe data-save-shelf="2" src="save-grade-2.html" title="2 年级练习存档" tabindex="-1"></iframe>
+    <iframe data-save-shelf="3" src="save-grade-3.html" title="3 年级练习存档" tabindex="-1"></iframe>
+    <iframe data-save-shelf="4" src="save-grade-4.html" title="4 年级练习存档" tabindex="-1"></iframe>
+    <iframe data-save-shelf="5" src="save-grade-5.html" title="5 年级练习存档" tabindex="-1"></iframe>
+    <iframe data-save-shelf="6" src="save-grade-6.html" title="6 年级练习存档" tabindex="-1"></iframe>
+    <iframe data-save-shelf="7" src="save-extra.html" title="新码头航行存档" tabindex="-1"></iframe>
+    <iframe data-save-shelf="8" src="save-book-1.html" title="1 年级足迹存档" tabindex="-1"></iframe>
+    <iframe data-save-shelf="9" src="save-book-2.html" title="2 年级足迹存档" tabindex="-1"></iframe>
+    <iframe data-save-shelf="10" src="save-book-3.html" title="3 年级足迹存档" tabindex="-1"></iframe>
+    <iframe data-save-shelf="11" src="save-book-4.html" title="4 年级足迹存档" tabindex="-1"></iframe>
+    <iframe data-save-shelf="12" src="save-book-5.html" title="5 年级足迹存档" tabindex="-1"></iframe>
+    <iframe data-save-shelf="13" src="save-book-6.html" title="6 年级足迹存档" tabindex="-1"></iframe>
+  </div>
+  <a class="skip" href="#main">跳到游戏</a>
+  <div id="app"></div>
+  <div id="live" class="sr" role="status" aria-live="polite"></div>
+  <noscript>请打开浏览器的 JavaScript 进入潮汐游乐港。</noscript>
+</body>
+</html>

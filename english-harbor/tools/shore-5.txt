@@ -1,0 +1,34 @@
+@5
+names|到达顺序|按前后顺序把三人排成一队|#n came after #r but before %n. Who was second?|#n came in second.|#z比#h晚到，却比%z早。谁第二？|#z排在第二位。
+names|借物归属|区分借出的人和借到的人|#n lent %n a book. Who should get it back?|The book goes back to #n.|#z把书借给了%z。书该还给谁？|书应该还给#z。
+names|身高比较|先确定谁最高和谁最矮|%n is taller than #n. #n is taller than #r.|#n is in the middle.|%z比#z高，#z又比#h高。|#z的身高排在中间。
+names|邀请回音|只给接受邀请的人留座|#n said yes to the trip, but %n turned it down.|Let's save #n a seat.|#z答应去旅行，%z却谢绝了。|我们给#z留个座吧。
+calendar|活动延期|推迟一个月要往后数|The #n show was put off for one month.|It's now set for #r.|#z的演出推迟了一个月。|现在定在#h了。
+clock|课后时间|在开始的时刻上加一小时|My class starts at #n and lasts one hour.|It ends at #r o'clock.|#z开始上课，上一小时。|#h钟下课。
+clock|倒推开场|从结束的时间往前推|The play ends at #r. It's an hour long.|It starts at #n o'clock.|戏在#h结束，共演一小时。|#z钟开演。
+fiveDate|提前提醒|提醒日期比活动早一天|We leave on the #r. Call me a day before.|I'll call on the #n.|我们#h出发。提前一天打给我吧。|我会在#z打给你。
+fiveMoney|购物找零|从付出的钱里减去标价|It costs #n dollars. I'll pay with a twenty.|You get #r dollars back.|标价#z美元，给你二十美元。|找你#h美元。
+carry|寻物启事|区分已经找到和还没找到的|I found my %n, but my #n is missing.|Let's look for your #n.|我找到了%z，可#z还没找到。|我们来找你的#z。
+stop|方位推理|谁在东边，另一个就在西边|The %n is east of the #n. Which is west?|The #n is farther west.|%z在#z东边。哪个靠西？|#z更靠西。
+stop|途中地标|先经过的地点在前面|You'll pass the #n just before the %n.|I'll see the #n first.|到%z之前会先经过#z。|我会先看到#z。
+course|课程调整|调换两节课后谁先上|#N was before %n. We swapped them.|#N is the later class.|#z原先排在%z前，现在两节课对调了。|#z排在后面了。
+team|行动计划|先做后半句提到的事|We'll #v#o after we %v%o.|We'll #v#o second.|我们%z后再#z。|所以第二步是#z。
+science|实验进度|分清做好了的和下一步|We've %k%o. Let's #v#o.|I'll #v#o next.|我们已经%z了。现在来#z吧。|我接下来会#z。
+explore|否定改口|被否定的任务不用做|Don't %v%o. Just #v#o instead.|OK, I'll #v#o.|别%z了，改为#z吧。|好的，我来#z。
+fiveBefore|事前准备|选择做这件事前的准备工作|What should I do just before I #n?|First, #r.|我#z之前该做什么？|你应该先#h。
+fiveSteps|步骤衔接|根据已完成的动作接着做|I've #n. What's the next step?|Now #r.|我已经#z。下一步呢？|现在#h。
+fiveSigns|读懂标志|把标牌上的要求变成行动|It says '#N'. What should I do now?|You must #r.|标牌上写着“#z”。我该怎么办？|你得#h。
+fiveButtons|设备操作|找能实现这个功能的按键|Which button do I press to #n?|Press the #r button.|要#z，我该按哪个键？|按“#h”键。
+fiveTickets|听话辨地|从常听到的话判断场所|Where am I likely to hear '#N'?|I'd say at the #r.|在哪儿可能听到“#z”？|大概在#h。
+fiveLost|解决问题|哪样东西能帮上忙|I've got #n. What could help me?|Try using #r.|#z，我该用什么解决？|你可以用#h。
+shop|城市向导|想办这件事应该去哪儿|Where should we go if we want to #n?|Let's head to the #r.|我们想#z，应该去哪儿？|我们去#h吧。
+fiveGear|工具用途|从用途判断应该递给对方什么|I need to #n. What should I use?|Try using your #r.|我得#z，应该用什么呢？|试试用你的#h。
+worker|职业访谈|从工作内容猜职业|My job is to #n. Guess what I do!|I bet you're a #r!|我的工作是#z。猜猜我的职业！|我猜你是#h！
+sportkit|运动装备|根据项目检查必备物品|Let's get ready for #n. What do we need?|We'll need the #r.|我们来准备#z吧，需要什么？|我们需要#h。
+foodies|分配食物|留着的是我的，递出的是你的|I kept %a. You got #a. Which is yours?|The #n is mine now.|我留下了%z，你拿到#z。哪个是你的？|现在#z是我的了。
+names|接力交棒|接棒的人要跑下一段|%n passed the baton to #n. Who runs next?|It's #n's turn to run.|%z把接力棒交给#z。谁接着跑？|该#z跑了。
+names|物品交换|交换后拿到对方原来的物品|#n had a kite. %n had a ball. They traded.|#n has the ball now.|#z有风筝，%z有球。他们交换了。|现在球在#z那儿。
+carry|打包取舍|只带清单中要求带走的物品|Leave the %n here, but take the #n.|I'll pack the #n.|把%z留在这儿，但要带上#z。|我会把#z装好。
+stop|下车站点|听清在哪一站下车|Get off at the #n, not at the %n, OK?|The #n is my stop.|要在#z下车，别在%z下。|我在#z下车。
+calendar|到期月份|到期的前一个月先办理续期|My pass expires in #r. Renew it a month early.|I'll renew it in #n.|我的通行证#h到期，提前一个月续期吧。|我会在#z续期。
+names|代为转告|分清谁带话和谁收到话|%n asked me to tell #n the time has changed.|Has #n heard the news?|%z托我告诉#z时间改了。|#z听到消息了吗？

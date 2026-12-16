@@ -1,0 +1,44 @@
+/* Scoped to the common subject picker. Keep all game controls in normal flow. */
+a[data-hub-switch] {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  flex-shrink:0;
+  min-height:39px;
+  padding:0 12px;
+  background:linear-gradient(#08607a,#003f5d);
+  color:#fffde8;
+  border:1px solid #ffde91;
+  border-radius:22px;
+  box-shadow:inset 0 1px #ffffff30,0 2px 2px #00364d80;
+  font:800 15px/1.15 "PingFang SC","Microsoft YaHei",sans-serif;
+  white-space:nowrap;
+  text-decoration:none;
+  text-shadow:0 1px #00354b;
+  touch-action:manipulation;
+}
+a[data-hub-switch] img { width:28px;height:28px;object-fit:contain;pointer-events:none;margin-left:-6px }
+a[data-hub-switch]:active { transform:translateY(1px);box-shadow:none }
+a[data-hub-switch]:focus-visible { outline:3px solid #ffaf25; outline-offset:1px }
+.menu [data-hub-switch] + .back { min-width:0;white-space:nowrap }
+.menu [data-hub-switch] ~ b .age-pick { margin:0;padding-inline:9px }
+.pause-card > [data-hub-switch], dialog > [data-hub-switch] {
+  display:flex;
+  width:100%;
+  margin-top:6px;
+  border-color:#36787d;
+}
+@media (max-width:380px) {
+  a[data-hub-switch] img { width:23px;height:23px;margin-left:-5px }
+  .menu header a[data-hub-switch] { gap:4px; padding:0 8px;font-size:14px }
+  .menu [data-hub-switch] ~ b .age-pick { font-size:14px;padding-inline:6px }
+}
+@media (max-width:340px) {
+  .menu header a[data-hub-switch] { padding:0 6px }
+  .menu [data-hub-switch] + .back { gap:0 }
+}
+@media (max-height:575px) {
+  dialog:has(> [data-hub-switch]) { padding:12px 18px }
+  dialog:has(> [data-hub-switch]) img { height:12dvh;margin:6px auto }
+}

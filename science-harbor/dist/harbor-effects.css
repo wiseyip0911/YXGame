@@ -1,0 +1,228 @@
+/* Shared sound controls. A slash is visible even on a monochrome display. */
+.sound-pair {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex:none
+}
+.sound-pair .round-f {
+  position:relative;
+  width:42px;
+  height:42px;
+  min-width:42px;
+  padding:0;
+  color:#126454;
+  background:#fffcf0;
+  border-color:#b4ccbb;
+  box-shadow:0 2px 0 #28564824
+}
+.sound-pair .round-f[aria-pressed=false] {
+  color:#6c7369;
+  background:#efeedf
+}
+.sound-pair [aria-pressed=false]::after {
+  content:"";
+  position:absolute;
+  width:25px;
+  height:2.5px;
+  border-radius:10px;
+  background:currentColor;
+  box-shadow:0 0 0 1.5px #efeedf;
+  transform:rotate(45deg)
+}
+.sound-pair button span { display:none }
+.pause-card .sound-pair {
+  justify-content:center;
+  margin-top:16px;
+  gap:12px
+}
+.pause-card .sound-pair button {
+  display:flex;
+  gap:6px;
+  width:auto;
+  font-size:.85rem;
+  padding:0 14px;
+  border-radius:22px;
+  font-weight:750
+}
+.pause-card .sound-pair button span { display:inline }
+.pause-card .sound-pair [aria-pressed=false]::after { left:12px }
+@media(max-width:350px) {
+  .bay-mast { gap:3px }
+  .bay-mast>span { font-size:.73rem }
+  .bay-mast .back-bay { padding:2px 0 }
+  .sound-pair { gap:4px }
+}
+
+/* Transient, pointer-transparent feedback on the playing surface itself. */
+.play-stage {
+  position:relative;
+  isolation:isolate;
+  min-width:0
+}
+#stage-effect {
+  position:absolute;
+  inset:0;
+  z-index:5;
+  pointer-events:none;
+  user-select:none;
+  container-type:size
+}
+.verdict {
+  --life:1.05s;
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  background:radial-gradient(ellipse at 50% 50%,#04333e9c 7%,#04293957 54%,transparent 82%);
+  border-radius:16px;
+  animation:award-show var(--life) ease-out both
+}
+.verdict.retry { --life:.85s }
+.verdict-art {
+  position:relative;
+  width:min(80%,292px);
+  width:min(84cqw,144cqh,325px);
+  filter:drop-shadow(0 4px 3px #192c42a6);
+  animation:award-pop var(--life) cubic-bezier(.25,.92,.28,1) both
+}
+.verdict-art img {
+  display:block;
+  width:46%;
+  aspect-ratio:1.04;
+  margin:0 auto -11%;
+  transform-origin:50% 90%
+}
+.verdict-art::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-12% -14%;
+  background:repeating-conic-gradient(#fffad881 0deg 9deg,transparent 9deg 24deg);
+  mask-image:radial-gradient(ellipse,#000 10%,transparent 70%);
+  transform:rotate(-7deg);
+  animation:glow-ray var(--life) ease-out both
+}
+.verdict.retry .verdict-art::before { background:radial-gradient(ellipse,#ffe4a7,transparent 68%) }
+.verdict.retry img { animation:otter-wave .54s ease-out }
+.verdict.success img { animation:otter-hop .63s ease-out }
+.ribbon,#streak:not(:empty) {
+  display:grid;
+  place-items:center;
+  background:url(art/silk-win.webp) 50% 50%/100% 100% no-repeat;
+  text-align:center;
+  white-space:nowrap;
+  color:#fff8ca;
+  text-shadow:0 .09em 0 #033f44,0 0 .12em #0a4647;
+  font-weight:950;
+  line-height:1
+}
+.ribbon {
+  position:relative;
+  aspect-ratio:4.3;
+  width:100%;
+  padding-bottom:4%;
+  font-size:1.65rem;
+  font-size:min(8.5cqw,14.7cqh,2.1rem)
+}
+.verdict.retry .ribbon,.cast-off #streak:not(:empty) {
+  background-image:url(art/silk-retry.webp);
+  text-shadow:0 .09em 0 #992008,0 0 .13em #961e06;
+  color:#fff9e3
+}
+@keyframes award-show {
+  0% { opacity:.3 }
+  12%,78% { opacity:1 }
+  100% { opacity:0 }
+}
+@keyframes award-pop {
+  0% { transform:scale(.48) rotate(-8deg) }
+  21% { transform:scale(1.07) rotate(3deg) }
+  38%,80% { transform:scale(1) }
+  100% { transform:translateY(-9%) scale(.83) }
+}
+@keyframes glow-ray { to { transform:rotate(21deg) } }
+@keyframes otter-hop {
+  0% { transform:scale(.65) rotate(-8deg) }
+  42% { transform:translateY(-3px) scale(1.05) rotate(6deg) }
+  74% { transform:scale(.98) rotate(-4deg) }
+}
+@keyframes otter-wave {
+  25%,75% { transform:rotate(-6deg) }
+  50% { transform:rotate(5deg) }
+}
+
+/* A paper starburst at the played object. The centre stays clear for the answer. */
+#bay-board,.result-art { position:relative }
+.star-spray {
+  --time:.8s;
+  position:absolute;
+  pointer-events:none;
+  z-index:3;
+  width:0;
+  height:0;
+  animation:clear-spray calc(var(--time) + .09s) linear forwards
+}
+.star-spray.catch { --time:.32s }
+.star-spray.bubbles-out { --time:.54s }
+.star-spray.finale { --time:1.16s }
+.star-spray:is(.catch,.reward,.bubbles-out)::before {
+  content:"";
+  position:absolute;
+  width:116px;
+  height:90px;
+  translate:-50% -50%;
+  border-radius:50%;
+  border:3px solid #ffe175;
+  box-shadow:0 0 10px #fff7bb, inset 0 0 8px #fff5a6;
+  animation:wave-out calc(var(--time) * .9) ease-out both
+}
+.star-spray.bubbles-out::before { border-color:#fff7d8; box-shadow:0 0 10px #c0faff }
+@keyframes wave-out {
+  0% { scale:.4; opacity:0 }
+  25% { opacity:.92 }
+  100% { scale:1.65; opacity:0 }
+}
+.star-spray i {
+  position:absolute;
+  width:18px;
+  height:18px;
+  top:-7px;
+  left:-7px;
+  background:#ffbf24;
+  clip-path:polygon(50% 0,63% 32%,100% 37%,73% 62%,81% 100%,50% 80%,19% 100%,27% 62%,0 37%,37% 32%);
+  animation:scatter var(--time) ease-out var(--delay) both
+}
+.star-spray i:nth-child(3n+2) {
+  width:10px;
+  height:10px;
+  background:#fff6ac;
+  clip-path:polygon(50% 0,63% 36%,100% 50%,63% 64%,50% 100%,37% 64%,0 50%,37% 36%)
+}
+.star-spray i:nth-child(3n+3) {
+  background:#38cba5;
+  clip-path:none;
+  width:7px;
+  height:12px;
+  border-radius:4px
+}
+.star-spray i:nth-child(6n) { background:#ff8666 }
+.star-spray.bubbles-out i {
+  border-radius:50%;
+  clip-path:none;
+  border:2px solid #fff7dc;
+  box-shadow:inset 0 2px 0 #fff9;
+  width:12px;
+  height:12px;
+  background:#ffd3a04d
+}
+@keyframes clear-spray {
+  0%,68% { opacity:1 }
+  100% { opacity:0 }
+}
+@keyframes scatter {
+  0% { transform:translate(calc(var(--dx) * .33),calc(var(--dy) * .33)) scale(.3) }
+  47% { transform:translate(var(--dx),var(--dy)) scale(1.24) rotate(var(--spin)) }
+  70% { opacity:1 }
+  100% { transform:translate(var(--dx),calc(var(--dy) + 30px)) scale(.55) rotate(calc(var(--spin) * 2));opacity:0 }
+}

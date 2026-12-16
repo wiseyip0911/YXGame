@@ -1,0 +1,11 @@
+.local-data/
+/.review/
+admin.sha256
+admin.sha256.*
+*-admin-key.txt
+pending-key.txt
+__pycache__/
+*.db
+*.db-*
+server.key
+

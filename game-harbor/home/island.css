@@ -1,0 +1,67 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#004860;color:#fffbde;font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;text-size-adjust:100%;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding-top:env(safe-area-inset-top);background:linear-gradient(#1b83f5,#1b83f5) center top/min(100%,500px) env(safe-area-inset-top) no-repeat,radial-gradient(ellipse at 50% 24%,#309ccd,#06536f 55%,#00354c 98%)}
+main{position:relative;isolation:isolate;container-type:size;width:min(100%,500px);width:min(100%,clamp(294px,70dvh,500px));height:100vh;height:calc(100dvh - env(safe-area-inset-top));min-height:420px;max-height:1050px;overflow:hidden;box-shadow:0 0 70px #001e3559;background:#007b91 url(welcome.webp) center top/100% 100% no-repeat}
+main:before,.surf{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none}
+main:before{background:linear-gradient(transparent 50%,#00264420 67%,#00234707)}
+/* Reserve space for the full wave and sail before the image arrives. */
+main>header{display:grid;justify-items:center;padding-top:clamp(1.2cqh,10cqh - 13.4cqw,4cqh);text-align:center;user-select:none}
+h1{position:relative;display:grid;place-items:center;width:min(65cqw,100cqw - 108px,48cqh - 52px);aspect-ratio:1040/372;margin:0;white-space:nowrap;font-weight:950;font-size:min(11.6cqw,6.65cqh);line-height:1.1;color:#fff8ce;text-shadow:0 .05em #da801e,0 .1em .08em #004579}
+h1 img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 .32cqh .24cqh #04578b69)}
+h1 img:not([hidden])+span{visibility:hidden}
+/* The whole icon and its label form one touch target. */
+main>button{
+ --tool-height:clamp(39px,min(15cqw,8.88cqh),71px);
+ position:absolute;top:1.35cqh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:clamp(1.5px,.39cqh,4px);width:max(50px,16.2cqw);height:var(--tool-height);border:0;background:none;
+ cursor:pointer;touch-action:manipulation;user-select:none;padding:0;white-space:nowrap;border-radius:20%;
+ font:inherit;font-size:clamp(10.5px,3.15cqw,15px);line-height:1.11;font-weight:850;color:white;
+ text-shadow:0 1.25px #005086,0 1.5px 3px #004583
+}
+#sound-toggle,#privacy-toggle{left:.42cqw}
+#account-toggle,#usage-toggle{right:.42cqw}
+#privacy-toggle,#usage-toggle{top:calc(2.3cqh + var(--tool-height))}
+.tool-icon{
+ position:relative;display:grid;place-items:center;flex:none;width:clamp(24px,min(9.35cqw,5.4cqh),44px);aspect-ratio:1;
+ color:#fffef0;border:1.4px solid #b4ebff;border-radius:50%;background:linear-gradient(171deg,#168cdc 6%,#0067ac 56%,#045693);
+ box-shadow:inset 0 1.5px 1px #91e3ffc9,0 2px 0 #02457e96,0 3px 5px #02387743
+}
+.tool-icon svg{width:64%;height:64%;filter:drop-shadow(0 1.4px .25px #003d7392)}
+#sound-toggle .tool-icon,#usage-toggle .tool-icon{color:#ffe06f}
+nav{display:grid;position:absolute;bottom:max(3.2cqh,calc(env(safe-area-inset-bottom) + 12px));gap:1.45cqh;inset-inline:8.5%}
+nav a{--dark:#893705;--hi:#fffdf0;--low:#ffdf90;--edge:#ffbe4d;--dot:#f58026;--base:#a64b09;
+ position:relative;display:grid;grid-template-columns:30% 1fr 15%;align-items:center;height:clamp(47px,9.55cqh,102px);gap:0 1%;
+ background:linear-gradient(177deg,var(--hi) 12%,var(--low) 96%);color:var(--dark);border:clamp(2px,.7cqw,4px) solid var(--edge);border-radius:clamp(17px,5.6cqw,31px);box-shadow:0 .5cqh 0 var(--base),0 .8cqh 0 #0039449c,0 1.2cqh 1.5cqh #00365080,inset 0 .38cqh .05cqh #fff;cursor:pointer;touch-action:manipulation;text-decoration:none;user-select:none;transition:transform .14s}
+.english{--dark:#09488e;--hi:#f7ffff;--low:#a3e5ff;--edge:#58c7ff;--dot:#1792f6;--base:#0166ac}
+.code{--dark:#501490;--hi:#fff7ff;--low:#d2b1ff;--edge:#c08aff;--dot:#9152f1;--base:#7031bc}
+.science{--dark:#006143;--hi:#faffec;--low:#9cefb6;--edge:#69e29e;--dot:#17ac7c;--base:#00836b}
+nav a img{position:absolute;left:-2.8%;bottom:3%;width:33%;height:109%;object-fit:contain;filter:drop-shadow(0 .55cqh .36cqh #28374855);pointer-events:none}
+nav a span{grid-column:2;display:grid;gap:.55cqh;text-shadow:0 1px white;white-space:nowrap}
+nav b{font-size:clamp(21px,min(7.7cqw,3.85cqh),38px);line-height:1.12;font-weight:1000;letter-spacing:.03em}
+nav small{font-weight:750;font-size:clamp(12px,min(3.64cqw,1.9cqh),18px);line-height:1.2}
+nav a i{display:grid;place-items:center;width:min(9cqw,5.3cqh);aspect-ratio:1;border-radius:50%;background:var(--dot);border:2px solid #fffce2;box-shadow:0 .28cqh var(--base),inset 0 .27cqh #ffffff57}
+nav a i:after{content:"";width:38%;height:49%;margin-left:8%;background:white;clip-path:polygon(0 0,100% 50%,0 100%)}
+nav a:focus-visible{outline:3px solid #fff794;outline-offset:5px}
+@media(hover:hover){nav a:hover{transform:translateY(-3px) scale(1.018)}}
+nav a:active{transform:translateY(.28cqh) scale(.97)}
+.surf i{position:absolute;bottom:0;left:3%;width:3cqw;aspect-ratio:1;border-radius:50%;border:1px solid #c3fffaaa;box-shadow:inset 1px 2px 3px #d1ffffc9;animation:up 6s ease-in infinite}
+.surf i:nth-child(2){left:95%;width:2.4cqw;animation-delay:-3s}
+.surf i:nth-child(3){left:7%;width:1.7cqw;animation-delay:-4s}
+.surf i:nth-child(4){left:92%;width:3.7cqw;animation-delay:-1s}
+.surf i:nth-child(5){left:96%;width:1.4cqw;animation-delay:-5.3s}
+.surf i:nth-child(6){left:4%;width:2.2cqw;animation-delay:-2.5s}
+@keyframes up{0%{translate:0 6cqh;opacity:0}50%{translate:1.4cqw -19cqh;opacity:.96}100%{translate:-1cqw -43cqh;opacity:0}}
+/* Keep the crew in frame on tall phones. Blend only at the sky and below the waterline. */
+@container(max-aspect-ratio:9/17){
+  main:before{
+    --scene:max(82cqh,188cqw);
+    --sky:calc((100cqh - var(--scene)) * .30);
+    background:linear-gradient(#1b83f5 var(--sky),transparent calc(var(--sky) + 7cqh)),url(welcome.webp) center 30%/auto var(--scene) no-repeat;
+    -webkit-mask-image:linear-gradient(black 55%,transparent 61%);
+    mask-image:linear-gradient(black 55%,transparent 61%);
+  }
+}
+@media(max-width:500px){main{box-shadow:none}}
+@media(max-height:810px){nav{bottom:max(3.2cqh,calc(env(safe-area-inset-bottom) + 10px))}}
+@media(max-height:580px){nav{gap:1.6cqh;inset-inline:9%}nav a{height:max(44px,9.9cqh)}nav b{font-size:20px}nav small{font-size:11px}nav a span{gap:2px}nav a img{height:112%}}
+@media(prefers-reduced-motion:reduce){.surf{display:none}nav a{transition:none}}

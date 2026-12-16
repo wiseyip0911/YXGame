@@ -1,0 +1,46 @@
+潮汐游乐港 · 动作音效 第三版
+
+本版为游戏逐个动作重新剪辑、编曲和混音。机械快门由金属锁扣、滑动纸牌和软碰撞合成。
+贝珠质感来自玻璃轻碰、小筹码、水滴与软槌颤音琴。拉绳由皮带、布带、刮瓜和木鼓拟音。
+素材仅用于离线制作，游戏播放时不访问任何外部素材服务。
+
+录音来源均为 CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Kenney
+  Impact Sounds     https://kenney.nl/assets/impact-sounds
+  Casino Audio      https://kenney.nl/assets/casino-audio
+  RPG Audio         https://kenney.nl/assets/rpg-audio
+  Interface Sounds  https://kenney.nl/assets/interface-sounds
+  OGG 文件取自 Mcamento8 公开整理的原始采样镜像
+  https://github.com/Mcamento8/open-game-sfx-index/tree/34bbe8b525b5ceff3804915ea745532af11f6055/audio
+  采样名称、原始链接与 SHA-256 校验值在采样缓存中独立记录。
+
+水声录音
+  Small Water Splash 1_2 · Joao_Janz
+  https://freesound.org/people/Joao_Janz/sounds/478704/
+  Water Droplets · GammaGool
+  https://freesound.org/people/GammaGool/sounds/860797/
+  Gentle small waves lapping on shore · Alex_hears_things
+  https://freesound.org/people/Alex_hears_things/sounds/352356/
+
+乐器录音
+  Meta Creative Audio · Meta Open Sound · 尼龙弦吉他、钢琴
+  https://github.com/facebookincubator/Meta-open-sound
+  Versilian Studios · VSCO 2 Community Edition · 拨奏低音提琴、马林巴、木质打击乐
+  https://versilian-studios.com/vsco-community/
+  Versilian Studios · Versilian Community Sample Library · 软槌颤音琴
+  https://github.com/sgossner/VCSL
+
+重新制作
+需要 Python、NumPy、SciPy 与 FFmpeg。在项目根目录按顺序执行
+  python -X utf8 marble-island/audio/fetch_samples.py
+  python -X utf8 game-harbor/foley/samples.py
+  python -X utf8 game-harbor/foley/design.py
+前两步在已缓存录音的设备上可省略。
+
+foley-v3.mp3 是正式立体声音效库。cues.json 中的两项数字依次为起点和时长，单位为秒。
+audition.mp3 为连续操作试听，compare.mp3 为经过响度匹配的新旧成对试听，每对先旧后新。
+levels.json 保存 MP3 解码后复测结果。响度采用双声道 K 加权 400 毫秒最大窗口，
+不足 400 毫秒的声音按自身时长计算。真峰值按 4 倍过采样估计，单位 dBTP。
+

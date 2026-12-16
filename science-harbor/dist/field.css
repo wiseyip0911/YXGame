@@ -1,0 +1,78 @@
+.poster{position:relative}
+.field-score{position:absolute;top:5px;left:5px;background:#04374cdd;color:#fffbd5;font-size:11px;line-height:1.25;padding:3px 6px;border-radius:15px;pointer-events:none;letter-spacing:0}
+@media(max-height:540px){.field-score{display:none}}
+.fd{position:absolute;inset:0;display:grid;padding:3cqh 1.5cqw 4cqh;gap:4cqh;isolation:isolate;--foam:#ffe7a5}
+.fd-pieces,.fd-slots{display:grid;grid-auto-rows:1fr;grid-template-columns:repeat(2,minmax(0,1fr));min-height:0;gap:min(3cqh,4cqw) 3cqw}
+.fd button{position:relative;display:flex;min-width:0;min-height:0;height:100%;align-items:center;justify-content:center;gap:2cqh;flex-direction:column;font-size:clamp(14px,5.2cqw,23px);color:#13445a;text-shadow:none;line-height:1.14;letter-spacing:0;padding:1cqh 1.4cqw;border:2px solid #fff9e8;background:linear-gradient(170deg,#fffef2 25%,#ffe49f);border-radius:min(6cqh,6cqw);box-shadow:inset 0 -3px #efa744,0 3px #926127,0 6px 9px #003d626b;transition:scale .15s;touch-action:none;overflow:visible}
+.fd button.fd-has{background:linear-gradient(155deg,#fff 0%,var(--mark) 80%);border-color:var(--mark);box-shadow:inset 0 -3px #12658233,0 3px #04455ea6,0 0 15px #fff3}
+.fd button b{font-weight:900;max-width:100%;text-wrap:balance;word-break:break-all}
+.fd button i{display:block;font-style:normal;font-size:clamp(20px,min(10cqh,10cqw),52px);line-height:1;filter:drop-shadow(0 2px 1px #55350035)}
+.fd button em{position:absolute;right:-3px;top:-4px;border-radius:50%;background:#054264;color:var(--mark);font:900 clamp(15px,5cqw,22px)/1.4 sans-serif;min-width:1.4em;box-shadow:0 1px 3px #035d6988}
+.fd .fd-pick,.fd button.fd-drop{outline:3px solid #ffec50;outline-offset:2px;scale:1.035;z-index:2}
+.fd button.fd-revise{border-color:#ff8452}
+.fd button.fd-drag{scale:.81;z-index:4;opacity:.88;pointer-events:none;box-shadow:0 7px 16px #00364766}
+.fd-P{grid-template-columns:39% 22% 39%;gap:0;padding-block:1cqh 2cqh}
+.fd-P .fd-pieces,.fd-P .fd-slots{grid-template-columns:100%;gap:0;align-items:center}
+.fd-P button{height:83%;gap:1cqh;font-size:clamp(14px,4.7cqw,22px)}
+.fd-P button i{font-size:min(8cqh,9cqw)}
+.fd-P .fd-port,.fd-B .fd-port{background:linear-gradient(#087b98,#074e75);color:#fffce4;border:3px solid var(--mark);box-shadow:inset 0 2px 4px #01294d70,0 3px #033654}
+.fd-P .fd-port.fd-has{color:#093751}
+.fd-P button:after{content:'';position:absolute;top:50%;right:0;translate:0 -50%;width:1px;height:1px;border-radius:50%;background:#053e55;box-shadow:0 0 0 1.4cqw #053e55,0 0 0 calc(1.4cqw + 3px) var(--mark)}
+.fd-P button.fd-port:after{right:auto;left:0}
+.fd-P svg{width:100%;height:100%;min-height:0;pointer-events:none}
+.fd-P{grid-template-rows:minmax(0,1fr)}
+.fd-F{grid-template-rows:minmax(0,1fr)}
+.fd-P .fd-pieces,.fd-P .fd-slots{grid-auto-rows:minmax(0,1fr)}
+.fd-P svg path{fill:none;stroke-width:5;vector-effect:non-scaling-stroke;filter:drop-shadow(0 2px #023b56a6)}
+.fd-B{grid-template-rows:1fr 25%;gap:6cqh}
+.fd-B button{gap:1cqh;font-size:clamp(14px,4.6cqw,22px)}
+.fd-B button.fd-port{border-radius:4cqw 4cqw 8cqw 8cqw;color:#fffce4;background:linear-gradient(#034364 9%,#b4753e 9%,#7a381b 95%);padding-top:3cqh;box-shadow:inset 0 5px #072c45,0 3px 0 #613e2d}
+.fd-B .fd-port span{font-size:clamp(11px,3.6cqw,15px);color:var(--mark)}
+.fd-B .fd-port em{left:2px;right:auto;top:2px}
+.fd-O{grid-template-rows:24% 1fr}
+.fd-chain{display:flex;align-items:center;gap:2cqw;text-align:center;font-size:clamp(13px,4.4cqw,20px);color:#fff6ba;font-weight:850;line-height:1.1}
+.fd-chain span{position:relative;flex:1;min-width:0;word-break:break-all;border-radius:4cqw;display:grid;place-items:center;padding:1cqw;height:100%;border:2px dashed #c0e4dc;background:#00456e9c}
+.fd-chain span+span:before{content:'›';position:absolute;left:-2.6cqw;color:#ffde79;font-size:6cqw}
+.fd-O.fd-n5 .fd-chain span{font-size:clamp(12px,3.8cqw,18px)}
+.fd-O.fd-n5 button:last-child,.fd-O.fd-n3 button:last-child,.fd-B.fd-n5 .fd-chip:last-child{grid-column:1/-1;justify-self:center;width:50%}
+.fd-F button{border-radius:50%;color:#fffee7;border-color:#affeef;background:radial-gradient(ellipse at 27% 13%,#ecffff 0 3%,transparent 6%),radial-gradient(ellipse at 50% 45%,#087c9a,#085d81 55%,#86edfa 79%,#fff);box-shadow:inset 0 -3px #0fa7d3,0 4px 8px #0131539e;gap:1cqh}
+.fd-F button.fd-has{color:#104057;scale:.95}
+.fd-F button em{right:5%;top:0}
+.fd .fd-long{font-size:.85em}
+.fd .fd-tag{display:grid;place-items:center;border:2px solid #fffed8;color:#fffbe4;background:linear-gradient(140deg,#26c7bd,#027196);border-radius:50%;min-width:1.45em;height:1.45em;font:900 .64em/1 system-ui;box-shadow:0 2px 0 #06507488}
+.fd-F .fd-tag{border-color:#9deefa;background:#0a6187}
+.fd .fd-port b{max-width:96%}
+@container (height<320px){
+ .fd button{gap:2px;font-size:clamp(14px,4.5cqw,18px);padding-block:1px}
+ .fd button i{font-size:min(8cqh,8cqw)}
+ .fd-B .fd-port span{display:none}
+ .fd-B .fd-chip,.fd-O.fd-n5 .fd-chip{flex-direction:row}
+ .fd-B button.fd-has i,.fd-n5.fd-O button.fd-has i{display:none}
+ .fd-B button.fd-has{padding-right:5cqw}
+ .fd-B button.fd-port{padding-left:8.8cqw;padding-right:.5cqw}
+ .fd-B button.fd-port b{font-size:clamp(13px,4cqw,16px)}
+ .fd-P button em{display:none}
+}
+@container (height<238px){
+ .fd button i{display:none}
+ .fd-chain span,.fd-O.fd-n5 .fd-chain span{font-size:12px;padding:1px}
+ .fd-F button{border-radius:8cqw}
+ .fd button.fd-port{padding-top:1px}
+ .fd .fd-chip.fd-has{padding-right:6cqw}
+ .fd button em{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.fd button{transition:none}}
+.fd button i.fd-ref{display:block;flex-shrink:0;margin:0}
+.fd button svg.fd-figure{display:block;width:min(19cqw,18cqh);height:min(10cqw,9.5cqh)}
+.fd .fd-chip:has(.fd-ref){gap:min(1.5cqh,2cqw)}
+@container (height<370px){
+ .fd button.fd-chip:has(.fd-ref){flex-direction:row;font-size:clamp(13px,4.1cqw,17px);gap:1cqw}
+ .fd button .fd-ref{font-size:min(8cqw,10cqh)}
+ .fd button svg.fd-figure{width:14cqw;height:7.5cqw}
+ .fd-P button svg.fd-figure{width:11cqw;height:6cqw}
+}
+@container (height<250px){
+ .fd .fd-chip:has(.fd-ref){padding-inline:2px}
+ .fd-P button .fd-ref{font-size:6cqw}
+ .fd button svg.fd-figure{width:12cqw;height:6.5cqw}
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#092f43">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>运营统计 · 研象科学园</title>
+  <link rel="icon" href="/shared/explorer.png">
+  <link rel="stylesheet" href="console.css">
+  <script defer src="/shared/time-model.js"></script>
+  <script defer src="console.js"></script>
+</head>
+<body>
+  <div id="gate">
+    <form id="login" method="post" action="/api/admin">
+      <div class="hero"><img src="/shared/explorer.png" alt=""><span>研象科学园</span></div>
+      <div class="inside">
+        <h1>登录运营后台</h1>
+        <p>仅限管理员查看全站汇总统计</p>
+        <label for="secret">管理密钥</label>
+        <input id="secret" type="password" required autocomplete="current-password" maxlength="128" spellcheck="false" autocapitalize="off" placeholder="输入独立管理密钥">
+        <button type="submit" class="primary" disabled>正在验证…</button>
+        <div class="warn" role="alert" id="error"></div>
+        <small>游戏账号没有管理权限</small>
+      </div>
+    </form>
+  </div>
+  <div id="shell" hidden>
+    <aside>
+      <div class="brand"><img src="/shared/explorer.png" alt=""><div>研象科学园<small>运营统计</small></div></div>
+      <nav aria-label="报表"></nav>
+      <div class="end"><span>北京时间 · 每日零点划分</span><button id="logout">退出后台</button></div>
+    </aside>
+    <main>
+      <header class="top">
+        <div><h1 id="title"></h1><div id="stamp"></div></div>
+        <div class="tools">
+          <label class="auto"><input id="auto" type="checkbox">自动刷新</label>
+          <button id="refresh">刷新</button><button id="export" class="primary">导出 CSV</button>
+        </div>
+      </header>
+      <div class="ranges">
+        <div class="quick" role="group" aria-label="日期范围">
+          <button data-span="1">今天</button><button data-span="0">昨天</button>
+          <button data-span="7">近 7 天</button><button data-span="30">近 30 天</button><button data-span="90">近 90 天</button>
+        </div>
+        <button id="dates"></button>
+      </div>
+      <div id="notice" role="alert" hidden></div>
+      <div id="since"></div>
+      <div id="content"></div>
+    </main>
+  </div>
+  <dialog id="range">
+    <form id="custom">
+      <h2>选择统计日期</h2><p>可查看近 180 天内的数据，每次最多 90 天。</p>
+      <label>开始日期<input type="date" required id="start"></label>
+      <label>结束日期<input type="date" required id="end"></label>
+      <div class="warn" role="alert"></div>
+      <div class="tools"><button type="button" id="cancel">取消</button><button class="primary">应用日期</button></div>
+    </form>
+  </dialog>
+  <noscript>请启用 JavaScript 后打开统计后台。</noscript>
+</body>
+</html>

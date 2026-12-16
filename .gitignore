@@ -1,0 +1,75 @@
+# Keep local data, credentials, dependency caches and scratch builds private.
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.p12
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.sql
+.local-data/
+.openai/
+__pycache__/
+node_modules/
+*.log
+
+# Generated copies and QA media. Keep source and fixtures under dist/ and history/.
+/english-harbor/next/audio/*.mp3
+/game-harbor/site/
+/game-harbor/redirect/
+/game-harbor/foley/audition.mp3
+/game-harbor/foley/compare.mp3
+/*/qa/**/*.mp4
+/*/qa/**/*.webm
+/*/qa/**/*.png
+/*/qa/**/*.jpg
+/*/qa/**/*.wav
+/*/qa/**/*.mp3
+/*/qa/**/*.zip
+
+# Private infrastructure, previous staging folders and operator reports.
+/game-harbor/ops/
+/game-harbor/运营统计.md
+/game-harbor/开源前检查.md
+/game-harbor/四科扩充验收.md
+/english-harbor/next/
+/*/history/
+/*/启动*.cmd
+/*/local-server.cjs
+/marble-island/art-direction.md
+/science-harbor/art/new-*
+/english-harbor/tools/prepare.cjs
+/english-harbor/tools/voice.inc
+/.venv/
+
+# Public tests exercise the current code locally. Keep live-site operations,
+# historical captures, archived test data and custom reports on the operator's PC.
+/*/qa/*
+!/*/qa/*.cjs
+!/game-harbor/qa/test_*.py
+!/game-harbor/qa/stats-fixture.py
+/*/qa/*live*.cjs
+/*/qa/*deploy*.cjs
+/*/qa/*preview*.cjs
+/game-harbor/qa/acceptance.cjs
+/game-harbor/qa/before.cjs
+/game-harbor/qa/expansion.cjs
+/marble-island/qa/island-content.cjs
+/marble-island/qa/local-voyage.cjs
+/marble-island/qa/transport-content.cjs
+/english-harbor/qa/acceptance.cjs
+
+# sound.cjs regenerates the shared tracks on each build.
+/*/dist/audio/credits.html
+/*/dist/audio/foley-v3.mp3
+/*/dist/audio/harbor.mp3
+/*/dist/audio/current.mp3
+/*/dist/audio/quiet.mp3
+/*/dist/harbor-audio-data.js
+/*/dist/harbor-audio.js

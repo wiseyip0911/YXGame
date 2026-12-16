@@ -1,0 +1,44 @@
+/* Six visual observation experiments. All pieces are native action buttons. */
+.td{position:absolute;inset:1.2cqh 1.5cqw 2cqh;isolation:isolate;display:flex;align-items:stretch;justify-content:center;gap:1.5cqw;overflow:hidden;border-radius:6cqw;background:radial-gradient(ellipse at 35% 20%,#1d91a1,#074d73 75%)}
+.td svg{display:block;width:100%;height:100%;pointer-events:none;overflow:visible}
+.td button.td-piece{position:relative;display:grid;place-items:center;flex:1;min-height:0;min-width:0;touch-action:manipulation;border:2px solid #cffffb88;border-radius:4cqw;background:linear-gradient(#ecffff35,#bdffff10);padding:0}
+.td button.td-piece:active{scale:.95}
+.td button.td-piece:focus-visible{outline:3px solid #ffeb66;outline-offset:-3px}
+.td button.td-piece>svg{position:absolute;left:1%;top:1%;width:98%;height:98%;filter:drop-shadow(0 3px 2px #00345627);overflow:hidden}
+.td button.td-picked{background:#ffdc7b38;border-color:#ffe485;box-shadow:inset 0 0 0 2px #faab46}
+.td-garden{background:radial-gradient(ellipse 25% 6% at 0 15%,#d7fffbac 98%,transparent),radial-gradient(ellipse 13% 5% at 27% 18%,#d7fffbac 98%,transparent),radial-gradient(ellipse 31% 6% at 98% 11%,#d7fffbab 98%,transparent),linear-gradient(#0a799e,#81ddd1 70%,#68c36a 70%,#4f9953 83%,#8e593a 84%,#60352b)}
+.td-garden button.td-piece,.td-build button.td-piece,.td-sound button.td-piece{border-radius:4cqw;background:linear-gradient(#ffffff04,#ffffff24)}
+.td-garden button.td-piece svg{height:80%;transform-origin:50% 90%;animation:td-tilt .4s ease-out}
+.td-build{background:linear-gradient(#2aa8cb,#a2e9ef 63%,#269cc7 63%,#055d91)}
+.td-build button.td-piece svg{top:10%;height:90%}
+.td-sound{background:radial-gradient(ellipse 95% 55% at 50% 15%,#16959999,transparent),repeating-linear-gradient(45deg,#00597e,#045678 8cqw,#034f73 8cqw,#045977 16cqw)}
+.td-sound .td-piece:after{content:"";width:75%;border-radius:50%;height:4%;background:#052f5973;position:absolute;top:min(76%,calc(50% + 31cqw));box-shadow:inset 0 3px 7px #06446777}
+.td-sound .td-piece svg{z-index:1}
+.td-micro{display:grid;grid-template-rows:43% 1fr;padding:1cqh 3cqw 3cqh;gap:2cqh}
+.td-lens,.td-views,.td-sky,.td-buckets{min-width:0;min-height:0}
+.td-views{width:90cqw;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:1.8cqh 2cqw}
+.td-views:has(>button:last-child:nth-child(4)){grid-template-columns:repeat(2,1fr)}
+.td-views>button.td-piece>svg{left:5%;top:5%;width:90%;height:90%}
+.td-weather{display:grid;grid-template-rows:minmax(0,1fr) clamp(48px,26cqh,88px);grid-template-columns:1fr;gap:1cqh;padding:2cqh 1cqw;background:linear-gradient(#06628b,#14a2b3 69%,#1078a0)}
+.td-drops path{stroke-dasharray:6 8;animation:td-rain .6s infinite linear}
+.td-buckets{display:flex;gap:1cqw}
+.td-safari{padding:3cqh 0}
+.td-butterfly{position:relative;width:96cqw;height:100%;max-height:93cqw;align-self:center}
+.td-spots{position:absolute;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);top:16%;bottom:10%;gap:1px;width:35%;height:auto}
+.td-left{right:57%;direction:rtl}
+.td-right{left:57%}
+.td-spots>span{position:relative;min-height:0;min-width:0}
+.td-spots>span svg{position:absolute;inset:1%;width:98%;height:98%}
+.td-spots button.td-piece{border:0;border-radius:50%;box-shadow:none;background:none}
+.td-spots button.td-picked svg{animation:td-glow .2s ease-out}
+@container (height < 216px){
+  .td-safari{padding:0}
+  .td-spots{top:11%;bottom:8%}
+  .td-views{gap:1cqh 2cqw}
+  .td-micro{grid-template-rows:38% 1fr}
+}
+@keyframes td-tilt{0%{rotate:-2deg}50%{rotate:2deg}100%{rotate:0deg}}
+@keyframes td-rain{to{stroke-dashoffset:-28}}
+@keyframes td-glow{from{scale:.7}to{scale:1}}
+@media(prefers-reduced-motion:reduce){.td *{animation:none!important}}
+

@@ -1,0 +1,34 @@
+@6
+calendar|月份倒推|从出发月往前数一个月|We sail in #r. Which month is just before it?|#N is just before it.|我们#h出航。前一个月是几月？|前一个月是#z。
+sixclock|提前到达|比开船时间早半小时到|Our boat leaves at #n. Half an hour earlier?|Meet me at #r.|船#z开。早半小时见？|那就#h见。
+names|比赛排名|留意只有谁比另一位跑得快|Only #n ran faster than %n. Who won the race?|#N was the fastest runner.|只有#z比%z跑得快。谁赢了？|#z跑得最快。
+names|转达请求|提醒者与回电话的人是两个人|I asked %n to remind #n to call. Who should call?|#N should make the call.|我让%z提醒#z打电话。该谁打？|该由#z打电话。
+sixsign|读懂标牌|把简短标牌改说成行动要求|The sign says '#N'. What should we do?|We should #r.|标牌写着“#z”。我们该怎么做？|我们#h吧。
+sixfix|解决困难|找出能直接解决问题的办法|#N. What could I do about this?|You might #r.|#z。有什么办法吗？|你可以#h。
+places|绕行改道|计划有变，留意最终约好的地点|Let's skip the %n. Meet at the #n instead.|I'll head to the #n.|别去%z了。改在#z见。|我这就去#z。
+team|工作进度|用完成时回答是否已完成任务|Have you had time to #v#o yet today?|Yes, I've #k#o.|今天抽出时间#z了吗？|是的，我已经#z了。
+explore|持续动作|表示从刚才到现在一直在做|You started to #v#o at noon. Still at it?|I'm still #i#o.|你中午开始#z。还在做吗？|我还在#z。
+names|先后交接|物品现在在接手人手中|I passed %n's ticket to #n. Who has it now?|#N has the ticket now.|我把%z的票交给了#z。现在谁拿着？|现在票在#z手上。
+sixcause|原因推断|选择能解释眼前情况的原因|#N. Why do you think that happened?|Maybe #r.|#z。可能是什么原因？|也许#h。
+sixsteps|后续步骤|找出这项工作紧接着的一步|I've just #n. What should I do next?|Next, #r.|我刚#z。下一步该做什么？|现在可以#h。
+sixfloor|楼层推算|乘电梯向上走一层|We are on the #n floor. One floor higher?|That's the #r floor.|我们在#z楼。再上一层呢？|那就是#h楼。
+usecase|缺少工具|根据要办的事找合适的工具|I can't #n without it. Will you help?|I'll get you the #r.|少了它我就没法#z。能帮忙吗？|我去帮你找#h。
+sixplans|推断目的|从准备好的物品猜测对方计划|I've brought #n. Guess my next activity.|You plan to #r.|我带了#z。猜猜我打算做什么。|你打算#h。
+worker|职业访谈|根据要学的技能选择采访对象|Who could teach our class how to #n?|Let's invite the #r.|谁能给全班讲讲怎么#z？|请#h来吧。
+sixweather|出行准备|根据环境和行程挑有用的物品|#N. What should we take along?|Let's pack #r.|#z。我们应该带什么？|我们带上#h吧。
+sixchange|买票找零|从十元里减去票价|One ticket costs #n yuan. Change from twenty?|You get #r yuan back.|一张票#z元。付二十元找多少？|找回#h元。
+sixpass|动作对象|判断动作影响的是哪个对象|#N. Can you say it another way?|It was #r.|#z。换种说法呢？|它被#h了。
+sixphrase|短语释义|找到能说明短语意思的说法|The coach said '#N'. What did he mean?|He meant '#R'.|教练说“#z”。他是什么意思？|他是让我#h。
+sixdegree|比较程度|根据现状提出相反方向的调整|It's a little too #n. How could we fix it?|Make it #r, please.|它有点太#z。该怎么调整呢？|请把它调得#h。
+sixrequest|委婉请求|从暗示里听出对方需要什么|#N. Could you lend me a hand?|Sure, I'll #r.|#z。能帮我一下吗？|当然，我来#h。
+shop|公交问路|根据目的选合适的下车地点|I want to #n. Which stop is best for me?|Get off at the #r.|我想#z。应该在哪儿下车？|在#h下车。
+foodies|库存判断|分清卖完的和还有货的食物|We sold all our %p. We still have #p.|I'll have some #p.|%z卖完了，但还有#z。|那我要些#z吧。
+carry|物品归还|接住委婉的归还请求|Could I have the #n I lent you last week back?|Sure. Here's your #n.|上周借你的#z能还我吗？|当然。给你#z。
+sixwords|一词多义|用上下文判断这里的词义|#N. What does the last word mean?|It means '#r'.|#z。最后那个词是什么意思？|它指的是#h。
+sixinfer|推断场所|根据一句现场广播判断所在地点|#N. Where might you hear this?|Probably at #r.|“#z。”在哪儿会听到这句话？|可能在#h。
+sixworkflow|分工协作|找出同一任务中相互配合的动作|I'll #n. Could you do the rest now?|I'll #r now.|我来#z。你能做另一部分吗？|好，我来#h。
+sixhabit|频率换算|按一周七天推算每周次数|I read #n. How often each week?|That's #r a week.|我#z。每周读几次？|一周#h。
+places|时间顺序|听清句中的先做与后做|Before we visit the %n, let's see the #n.|The #n comes first.|去%z之前先看看#z吧。|先去#z。
+names|借还关系|借入者需要把东西归还给原主|%N borrowed a bike from #n. Whose bike is it?|The bike belongs to #n.|%z借了#z的自行车。车是谁的？|自行车是#z的。
+sixsea|海岸行动|根据海岸观察选相应调查方法|We must #n. How can we do this?|We can #r.|我们要#z。该怎么做？|可以#h。
+sixidea|概括主题|想想哪一个标题能概括全部线索|#N. What should our title be?|Let's call it '#R'.|#z。报告取什么标题？|就叫《#h》吧。

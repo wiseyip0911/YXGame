@@ -1,0 +1,391 @@
+/* Phone first. On a wide display keep the game at handset proportions.
+   A short landscape phone keeps the two-column fallback in stage.css. */
+.sailing-boat img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  pointer-events:none;
+  filter:drop-shadow(0 3px 1px #062f4980)
+}
+.fish-shell .round-f[data-act=pause] { color:#075456 }
+.axis-flag.on-mark { height:10px }
+.axis-flag.on-mark small { top:26px }
+.lane-dots { display:none }
+@media(orientation:portrait),(min-height:561px) {
+  :root {
+    --full-height:min(100svh,1000px);
+    --phone-width:min(100%,480px,max(376px,56svh));
+    --safe-t:env(safe-area-inset-top,0px);
+    --safe-b:env(safe-area-inset-bottom,0px)
+  }
+  @supports(height:100dvh) {
+    :root { --full-height:min(100dvh,1000px) }
+  }
+  body,body[data-view=isle-result] {
+    background:linear-gradient(#0a364bd4,#074859a6 55%,#073d51d1),url(art/fish-water.webp) center/cover #134f60;
+    min-height:100svh
+  }
+  body #app>main {
+    width:min(100% - 14px,var(--phone-width));
+    max-width:none;
+    margin:0 auto;
+    padding-top:var(--safe-t);
+    padding-bottom:max(11px,var(--safe-b))
+  }
+  #app>main>.bay-mast,#app>main>.mast-f {
+    height:clamp(47px,6.4svh,60px);
+    min-height:0;
+    flex:none;
+    padding:1px 5px;
+    color:#fff6d4
+  }
+  #app>main>.bay-mast>:is(.plain,.back-bay,span),.profile-name { color:#fff6d4 }
+  .brand i { box-shadow:0 0 0 1px #9ddcd9; background:#0c565f }
+  #app>.station-shell,#app>.fish-shell {
+    height:var(--full-height);
+    min-height:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start
+  }
+  .station-shell .station-card,.fish-shell .water-window {
+    flex:1 0 auto;
+    display:flex;
+    flex-direction:column;
+    min-height:0
+  }
+  .station-shell .station-postcard {
+    height:clamp(117px,18svh,168px);
+    flex:none
+  }
+  .station-inner {
+    display:flex;
+    flex-direction:column;
+    flex:1 0 auto;
+    min-height:0;
+    padding:0 clamp(8px,2.8vw,14px) clamp(12px,2svh,20px)
+  }
+  .station-title,#station-controls { flex:none }
+  .station-title { margin-top:clamp(-28px,-3.5svh,-20px) }
+  .station-title h1 { font-size:clamp(1.08rem,min(5.4vw,2.8svh),1.51rem) }
+  .play-stage {
+    flex:1 0 225px;
+    display:flex;
+    flex-direction:column
+  }
+  #bay-board {
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    min-height:0
+  }
+  .station-shell .board-caption {
+    min-height:clamp(22px,4.3svh,43px);
+    flex:none;
+    font-size:clamp(.72rem,1.7svh,.94rem);
+    padding-top:5px
+  }
+  .station-shell .station-actions { margin-top:clamp(6px,1.3svh,14px) }
+  .station-shell .dock-primary { min-width:62%; min-height:clamp(44px,6.5svh,58px) }
+  .station-shell .dock-link { min-height:clamp(44px,6svh,54px); min-width:24% }
+  #station-signal { inset:29px 2.6% 39px }
+  .station-note,.station-hint { font-size:clamp(.78rem,1.8svh,.98rem) }
+  .station-note .otter { width:clamp(43px,8.2svh,74px) }
+  .speech { padding:6px 10px; line-height:1.34 }
+
+  /* A continuous vertical illustration leaves the lower half for the six choices. */
+  body[data-view=grade] #app>.start-shell {
+    width:var(--phone-width);
+    min-height:var(--full-height);
+    display:flex;
+    flex-direction:column;
+    position:relative;
+    isolation:isolate;
+    padding:var(--safe-t) 3px max(4svh,var(--safe-b));
+    color:#fff9df
+  }
+  .start-shell .brand { text-shadow:0 2px 3px #0b4465 }
+  .start-shell .cove-cover {
+    position:absolute;
+    z-index:-1;
+    inset:0;
+    border-radius:0;
+    height:auto;
+    box-shadow:none;
+    border:0
+  }
+  .start-shell .cove-cover>img { object-fit:cover; object-position:center 28% }
+  .cove-cover:after { background:linear-gradient(#06496966,transparent 23% 48%,#0051677a 62%,#07344d22 93%) }
+  .start-shell .cove-cover>div {
+    inset:calc(var(--safe-t) + clamp(49px,7.3svh,80px)) 0 auto;
+    text-align:center
+  }
+  .start-shell .cove-cover h1 {
+    font-size:clamp(2.2rem,min(11.8vw,6svh),3.55rem);
+    color:#fff7d6;
+    letter-spacing:.025em;
+    -webkit-text-stroke:4px #0e4861;
+    paint-order:stroke fill;
+    text-shadow:0 4px #0a5262,0 6px 6px #00577891
+  }
+  .start-shell .cove-cover p { color:white; font-size:.86rem; text-shadow:0 1px 4px #0b435c,0 0 5px #10658c }
+  .pick-shell {
+    width:91%;
+    margin:auto auto 0;
+    padding-top:48svh;
+    padding-top:calc(var(--full-height) * .455)
+  }
+  .pick-title { min-height:43px; justify-content:space-evenly }
+  .pick-title h2 { font-size:clamp(1.1rem,2.6svh,1.42rem); text-shadow:0 2px 1px #0d5062 }
+  .pick-title .resume-home { padding:4px 9px; font-size:.8rem; min-height:38px; border-radius:20px }
+  .grade-grid { grid-template-columns:repeat(2,1fr); gap:clamp(10px,1.7svh,18px) 14px; margin-top:9px }
+  .grade-grid .grade-f {
+    min-height:clamp(44px,7.8svh,82px);
+    padding:5px;
+    border-radius:19px;
+    border:2px solid #faca6c;
+    color:#193e45;
+    text-shadow:0 1px white;
+    background:linear-gradient(#fffbe7,#ffe2a1);
+    box-shadow:inset 0 2px 1px #fff,0 4px #ad631e,0 7px 1px #0846558a
+  }
+  .grade-grid .grade-f b { font-size:clamp(1.17rem,2.6svh,1.5rem); font-weight:900; letter-spacing:.04em }
+  .grade-grid .grade-f:active { transform:translateY(3px); box-shadow:0 2px #ad631e }
+  .bay-catalog>.bay-overlook {
+    height:clamp(78px,15svh,148px);
+    border:2px solid #f6ce82;
+    box-shadow:0 3px #70431a
+  }
+  .bay-catalog .bay-overlook h1 { font-size:clamp(1.6rem,3.9svh,2.3rem) }
+  .bay-catalog .level-line { color:#fff8df; padding-inline:5px; margin:14px 0 11px }
+  .bay-catalog .level-tabs { flex:1; background:#063d4cc9; border-color:#6fbbb7; border-radius:21px }
+  .bay-catalog .level-tab { flex:1; padding:2px; color:#ffeccb; border-radius:18px }
+  .bay-catalog .level-tab[aria-pressed=true] { color:#643311; background:linear-gradient(#ffe793,#ffbb51) }
+  .bay-catalog .island-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 9px }
+  .bay-catalog .island-card { border:2px solid #ffdfa0; box-shadow:0 3px #ac6b2a; background:#fff6df }
+  .bay-catalog .card-art { height:clamp(50px,12svh,137px) }
+  .bay-catalog .card-copy { padding:7px 10px 9px }
+  .bay-catalog .island-card:last-child { grid-column:1/-1; flex-direction:row; align-items:center }
+  .bay-catalog .island-card:last-child .card-art { width:46%; height:clamp(60px,10svh,110px) }
+  .bay-catalog .scope-toggle,.skill-trail summary { color:#fff3d2 }
+  .bay-catalog .skill-trail { padding-inline:9px; border-color:#c0e3d986 }
+  .bay-catalog .skill-trail[open] { background:#fffaea; border-radius:16px; padding-bottom:9px }
+  .bay-catalog .skill-trail[open] summary { color:#194947 }
+  .bay-catalog .scope-list { background:#fff9e3; border-radius:14px; padding:4px }
+  .station-results .station-card,.result-shell .result-card {
+    border:2px solid #e9b861;
+    box-shadow:0 4px #784516;
+    background:#fff8e7
+  }
+  .station-results .station-postcard,.result-shell .result-art { height:clamp(113px,23svh,215px) }
+  .station-results .arrival-content,.result-shell .result-content { padding:clamp(12px,2.1svh,20px) 15px }
+  .station-outcomes li { min-height:clamp(40px,6svh,67px) }
+  .station-results .station-actions { margin:clamp(12px,2.5svh,22px) 0 7px }
+  .station-results .dock-primary,.result-shell .primary-f { border-radius:23px; min-height:49px; background:linear-gradient(#ffe79b,#ffbc42) }
+  @media(max-height:700px) {
+    .pick-shell { padding-top:calc(var(--full-height) * .435); width:94% }
+    .pick-title h2 { font-size:1.04rem }
+    .pick-title .resume-home { font-size:.74rem; padding-inline:6px }
+    .start-shell .cove-cover p { font-size:.74rem }
+    .grade-grid { margin-top:6px; gap:10px }
+    .bay-catalog .level-line { margin:10px 0 8px }
+    .bay-catalog .card-copy { padding:5px 7px }
+    .bay-catalog .card-copy b { font-size:1rem }
+    .bay-catalog .island-grid { gap:9px }
+    .bay-catalog .card-art { height:clamp(46px,10svh,71px) }
+    .station-results .station-postcard,.result-shell .result-art { height:clamp(91px,18svh,124px) }
+    .result-shell .result-art img { object-position:center 14% }
+    .station-results .station-actions { justify-content:center; margin:8px 0 0 }
+    .station-results .arrival-content,.result-shell .result-content { padding:8px 11px }
+    .station-results .arrival-content>p { margin:3px 0 6px }
+    .station-results .arrival-content>h1,.result-shell .result-content h1 { font-size:1.4rem }
+    .station-results .station-outcomes li { min-height:clamp(32px,6svh,39px); padding:4px 2px }
+    .station-results .arrival-content>.back-bay { margin-top:1px }
+    .result-shell .result-numbers { padding:6px 3px; margin:7px 0 }
+    .result-shell .result-actions { margin:8px 0 0 }
+    .result-shell .fish-haul img { width:38px; height:26px }
+    .result-shell .card-earned,.result-shell .best { margin:4px 0 }
+    .result-shell .miss-list { margin:0 auto }
+  }
+
+  /* Each instrument takes the space between the goal and the thumb controls. */
+  #bay-board>:is(.radio-board,.buoy-scene,.reef-play,.shipping) { flex:1; min-height:0 }
+  .radio-board { display:flex; flex-direction:column; gap:clamp(2px,.9svh,10px) }
+  .record-key { margin:0; text-align:center; font-size:clamp(.81rem,2svh,1.06rem) }
+  .radio-board .chart-frame {
+    flex:1 0 130px;
+    padding-top:16px;
+    --label-row:24px
+  }
+  .chart-frame .bar-grid { height:calc(100% - var(--label-row)) }
+  .chart-frame .y-axis { top:16px; height:calc(100% - 16px - var(--label-row)) }
+  .bar-hit>b,.read-bar b,.morning strong,.y-axis i,.mean-line i,.x-labels span {
+    font-size:clamp(.71rem,1.6svh,.91rem)
+  }
+  .radio-board .fish-log img {
+    width:clamp(19px,3.6svh,32px);
+    height:clamp(15px,2.85svh,26px)
+  }
+  .pie-log .pie { width:clamp(60px,13svh,124px); height:auto; aspect-ratio:1 }
+  .pie-key,.delta-key { font-size:clamp(.75rem,1.83svh,.97rem) }
+  .delta-key { justify-content:space-around }
+  .trend-chart { flex:1; min-height:0; height:auto }
+  .trend-chart svg { font-size:clamp(12px,1.85svh,16px) }
+  .trend-hits [aria-pressed=true] { background:#ffbe3e36 }
+
+  /* Wrap the pieces around the actual available grid height. */
+  .reef-play { container-type:size; display:flex; flex-direction:column; justify-content:center }
+  .reef-play .garden-grid {
+    flex:none;
+    width:min(100%,calc(100cqh * var(--cols) / var(--rows)));
+    margin:0 auto
+  }
+  .stack-play .garden-grid { width:min(100%,calc((100cqh - 22px) * var(--cols) / var(--rows))) }
+  .garden-cell span,.stack-play .garden-cell b { font-size:clamp(1.32rem,3.8svh,2.35rem) }
+  .stack-views { flex:none }
+  .stack-views .elevation i { width:clamp(9px,1.7svh,16px); height:clamp(8px,1.62svh,16px) }
+  .stack-views strong { font-size:clamp(.72rem,1.7svh,.95rem) }
+  .stack-views .isometric svg { max-height:clamp(44px,8svh,78px) }
+
+  .buoy-scene { container-type:size; height:auto }
+  .buoy-course {
+    inset-inline:clamp(32px,10.5cqw,46px);
+    --boat-size:clamp(54px,min(29cqh,20cqw),88px);
+    --lane:clamp(49%,calc(76% - 72px),56%);
+    --rail:clamp(49px,20cqh,81px)
+  }
+  .sailing-boat {
+    top:calc(var(--lane) - var(--boat-size) * .45);
+    width:var(--boat-size);
+    height:auto;
+    aspect-ratio:1
+  }
+  .lane-dots {
+    display:block;
+    position:absolute;
+    top:var(--lane);
+    left:0;
+    right:0;
+    border-top:2px dashed #cdffed9e;
+    pointer-events:none
+  }
+  .lane-dots i {
+    position:absolute;
+    transform:translate(-50%, -60%);
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    border:2px solid #fff9ce;
+    background:#ffc24d;
+    box-shadow:0 2px 2px #036982
+  }
+  .buoy-course .sailing-boat::before {
+    content:"";
+    position:absolute;
+    inset:84% 2% -4%;
+    border:2px solid #fffcd1c0;
+    background:#dcfff287;
+    box-shadow:0 3px 3px #07728788;
+    border-radius:50%
+  }
+  .buoy-course .axis-rail { bottom:var(--rail) }
+  .buoy-scene .axis-panel { height:clamp(86px,31cqh,129px); bottom:clamp(4px,calc(10cqh - 20px),23px) }
+  .buoy-course .axis-tick b,.buoy-course .axis-flag small { font-size:clamp(.71rem,1.6svh,.94rem) }
+  .buoy-course::before {
+    content:"";
+    position:absolute;
+    top:var(--lane);
+    bottom:calc(var(--rail) + 30px);
+    left:var(--landing);
+    border-left:2px dashed #ffda63;
+    filter:drop-shadow(1px 1px #036975)
+  }
+  @container (min-height:265px) {
+    .buoy-course .bay-buoy-token { width:34px; height:31px; font-size:1.04rem }
+    .buoy-course .axis-flag small { top:27px }
+  }
+
+  .shipping {
+    display:flex;
+    flex-direction:column;
+    padding:clamp(9px,1.65svh,17px) 9px 0;
+    background:linear-gradient(#fff7d998,#fff6cf44 48%,#41b9bb88 62%,#136e83cc),url(art/bay-dock.webp) center / cover
+  }
+  .manifest {
+    padding:4px 9px;
+    border-radius:12px;
+    background:#fff9ddf0;
+    color:#234e51
+  }
+  .manifest,.manifest>b { font-size:clamp(.77rem,1.8svh,1rem) }
+  .boat-pair { margin:auto 0 12%; position:relative; padding:5px 0 0 }
+  .cargo-boat>strong { background:#fff9e4f5; border-radius:9px 9px 0 0; font-size:clamp(.81rem,1.9svh,1.07rem) }
+  .cargo-deck { background:#fff5deed; border-radius:0; min-height:clamp(43px,9.6svh,88px) }
+  .cargo-boat em { font-size:clamp(1.2rem,3.15svh,1.84rem) }
+  .load-range { height:clamp(44px,7.8svh,72px) }
+  .load-rail b { height:36px; width:39px; font-size:1.33rem }
+
+  .fish-shell #pond { flex:1 0 225px; height:auto }
+  .fish-shell .math-head { flex:none; padding:10px 8px 3px }
+  .fish-shell .basket-bar { flex:none; min-height:clamp(33px,5.6svh,56px) }
+  .fish-shell .basket-bar i { height:clamp(19px,3.2svh,32px) }
+  .fish-shell .basket-bar span { color:#704318 }
+  .fish-shell #equation { font-size:clamp(1.78rem,min(8.3vw,4.6svh),2.46rem) }
+  #streak:not(:empty) { height:clamp(40px,12%,56px) }
+
+  @media(max-height:700px) {
+    .station-shell .station-postcard { height:clamp(108px,18svh,125px) }
+    #station-signal { inset:22px 2% 32px }
+    .station-note .otter { width:40px }
+    .station-note,.station-hint { gap:5px; font-size:.75rem }
+    .speech { font-size:.75rem; padding:4px 7px; line-height:1.24 }
+    .radio-board { padding:6px; gap:3px }
+    .chart-frame .y-axis { width:26px }
+    .boat-pair { margin:auto 0 6% }
+    .station-shell .station-title { padding-top:17px }
+    .stack-views .isometric svg { max-height:40px }
+    .station-shell .stack-views { margin-bottom:4px }
+    .station-shell .reef-play { padding:5px }
+    .station-shell .board-caption { min-height:22px; padding-top:4px; gap:3px 8px }
+    .station-shell .load-range { margin-top:0 }
+    .cargo-boat { min-height:87px }
+    .station-shell .station-counter { font-size:.69rem }
+  }
+
+  /* A short phone may have only 480 CSS pixels above the browser toolbar. */
+  @media(max-height:559px) and (orientation:portrait) {
+    #app>main>.bay-mast,#app>main>.mast-f { height:44px }
+    .station-shell .station-postcard { height:clamp(76px,calc(40svh - 116px),106px) }
+    .station-postcard:has(#station-signal:not(:empty))>:is(strong,.station-counter) { visibility:hidden }
+    #station-signal { inset:0 2% 29px }
+    .station-inner { padding-bottom:9px }
+    .station-shell .station-title { margin:-17px -1% 4px; padding:16px 7% 10px; min-height:54px }
+    .station-title .transfer-ticket { margin:1px 0; padding:1px 5px }
+    .station-shell .play-stage { flex-basis:207px }
+    .station-shell .board-caption { min-height:18px; padding-top:2px }
+    .station-shell .station-actions { margin-top:4px }
+    .station-shell .radio-board { gap:2px; padding:5px }
+    .radio-board .chart-frame { flex-basis:108px }
+    .radio-board .fish-log { gap:2px 5px }
+    .radio-board .fish-log img { width:17px; height:13px }
+    .station-shell .shipping { padding-top:5px }
+    .shipping .boat-pair { margin:auto 0 3% }
+    .shipping .cargo-deck { min-height:38px }
+    .shipping .cargo-keel { height:14px }
+    .station-shell .reef-play { padding:3px }
+    .stack-views .elevation i { height:7px }
+    .fish-shell .math-head { padding-top:6px }
+    .fish-shell .quest-plaque { min-height:57px; padding:14px 6% 10px }
+    .fish-shell .basket-bar { min-height:31px }
+    .bay-catalog>.bay-overlook { height:64px }
+    .bay-catalog .level-line { margin:8px 0 7px }
+    .bay-catalog .island-grid { gap:8px }
+    .bay-catalog .card-art { height:44px }
+    .bay-catalog .card-copy { padding:4px 6px }
+    .start-shell .pick-shell { padding-top:36svh }
+    .station-results .station-postcard,.result-shell .result-art { height:76px }
+    .result-shell .result-actions button,.station-results .station-actions button { min-height:44px; padding-inline:9px }
+    .result-shell .result-art img { object-position:center 10% }
+    .result-shell .result-content h1 { margin:1px auto 0 }
+  }
+}

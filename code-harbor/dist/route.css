@@ -1,0 +1,175 @@
+/* Scoped art and controls for the data station and route command deck. */
+.rt{
+  --deep:#063d5a;--sand:#ffdb77;--foam:#a5fff2;
+  --tile:clamp(40px,min(17cqw,19cqh),66px);
+  position:absolute;inset:0;isolation:isolate;display:flex;flex-direction:column;
+  align-items:stretch;justify-content:center;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 48% -20%,#48cfcf66,transparent 67%),
+    linear-gradient(154deg,#076b89 5%,#07526f 59%,#053e64 100%);
+  color:#fffced;font-size:clamp(13px,4.4cqw,20px);line-height:1.16;
+  font-weight:850;text-align:center;letter-spacing:0;user-select:none;-webkit-user-select:none
+}
+.rt::before,.rt::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+.rt::before{
+  background:radial-gradient(circle at 19% 22%,#d4ffff77 1px,transparent 2px),
+    radial-gradient(circle at 77% 71%,transparent 2px,#93f6ed66 3px,transparent 4px),
+    radial-gradient(circle at 20% 60%,#a3f4ff66 1px,transparent 2px);
+  background-size:23cqw 25cqh,37cqw 44cqh,43cqw 36cqh
+}
+.rt::after{
+  background:radial-gradient(ellipse 61% 23% at 10% 110%,#138d9270 70%,transparent 72%),
+    radial-gradient(ellipse 63% 19% at 93% 103%,#0c7b8790 70%,transparent 72%),
+    linear-gradient(112deg,transparent 18%,#89fff509 18% 24%,transparent 24% 28%,#89fff510 28% 32%,transparent 32%)
+}
+.rt button.rt-button{font-weight:900;position:relative;cursor:pointer;touch-action:manipulation;outline-offset:2px;-webkit-tap-highlight-color:transparent;transition:filter .13s;opacity:1}
+.rt button.rt-button:disabled{cursor:default}
+.rt button.rt-button:not(:disabled):active{scale:.92;filter:brightness(1.2)}
+.rt button.rt-button:focus-visible{outline:3px solid #ffed92;z-index:5}
+.rt button.rt-button>*{pointer-events:none}
+.rt b,.rt strong{font-weight:900}
+.rt i,.rt em{font-style:normal}
+.rt-art{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 1px #00345560)}
+.rt-bar{display:flex;align-items:center;justify-content:space-evenly;flex-shrink:0;gap:1cqw;min-height:clamp(28px,10cqh,42px);background:#032f4e88;border-bottom:1px solid #acfffa44;font-size:clamp(13px,4.3cqw,18px);color:#f3fffa;text-shadow:0 1px #024e65}
+.rt-bar>span:last-child{color:#ffec93}
+.rt-run,.rt-line{display:flex;align-items:center;justify-content:center;gap:1.1cqw}
+.rt .rt-tag{--c:#ffe281;display:inline-flex;align-items:center;justify-content:center;border-radius:30%;color:var(--deep);background:linear-gradient(#fff8,transparent 72%),var(--c);border:1.5px solid #fff8df;box-shadow:0 2px 0 #052c47;width:clamp(20px,7.3cqw,32px);aspect-ratio:1;text-shadow:none}
+.rt .rt-tag.rt-done{background:#41d5a3;border-color:#aaffcb}
+.rt .rt-tag.rt-bad{color:white;background:#d9424e;border-color:#ffbb9e}
+.rt .rt-medal{position:absolute;z-index:2;right:-18%;top:-9%;min-width:1.38em;line-height:1.38em;border-radius:1em;padding-inline:2px;border:1px solid #d6ffff;background:#093e5c;color:white;font-size:clamp(11px,3.8cqw,16px);text-shadow:none;box-shadow:0 2px 3px #04294955}
+.rt .rt-medal.flag{background:#ffde70;color:#073957;border-color:#fff1cc}
+.rt .rt-medal.load{background:#f76934;color:white;border-color:#fff2cb}
+/* Shell race. The guide numbers line up exactly with the six possible lanes. */
+.rt-crab{background:radial-gradient(ellipse at 50% 127%,#e6bf74 0 30%,#ffdfa0 30% 32%,transparent 33%),linear-gradient(#14a5b8 0%,#046a90 55%,#075a75 82%,#21a39f 83%)}
+.rt-lineup{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));flex:1;min-height:0;margin:0 2cqw;padding:4cqh 0 6cqh}
+.rt-lane{display:grid;grid-template-rows:auto minmax(0,1fr) minmax(0,60%);justify-items:center;align-items:center;border-radius:4cqw;background:linear-gradient(#052e4938,transparent);margin-inline:.4cqw;padding-top:2cqh}
+.rt-lane>i{font-size:clamp(15px,7cqw,27px);color:#cfffe3}
+.rt-lane .rt-tag{width:clamp(27px,9cqw,39px);font-size:clamp(16px,5.7cqw,23px)}
+.rt .rt-critter{display:grid;justify-items:center;align-items:center;width:100%;height:100%;min-height:54px;grid-template-rows:1fr 1.25em;border-radius:16px}
+.rt-critter .rt-art{grid-area:1/1;height:auto;max-height:100%;width:109%;animation:rt-bob 2.6s ease-in-out infinite}
+.rt-critter strong{grid-area:1/1;color:#092b48;font-size:clamp(16px,5.9cqw,26px);translate:0 18%;text-shadow:0 1px 1px #fffa}
+.rt-critter small{font-size:clamp(12px,4cqw,17px);padding:.1em .46em;background:#063959;border-radius:1em}
+.rt .rt-critter.rt-hot,.rt .rt-hold.rt-hot{background:#ffe9704d;outline:3px solid #ffed69;outline-offset:-1px;translate:0 -4%}
+.rt .rt-critter:disabled{filter:saturate(.65)}
+/* Freight lifts. Compact blueprint above a bottom-aligned, tappable shaft. */
+.rt-stack{background:radial-gradient(ellipse at 50% -20%,#55d1d5,transparent 63%),linear-gradient(160deg,#056681,#143857)}
+.rt-bays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3cqw;flex:1;min-height:0;padding:2cqh 3cqw 3cqh}
+.rt-bays>div{display:grid;grid-template-rows:34% minmax(0,1fr);gap:2cqh;justify-items:center;min-height:0}
+.rt-pile{width:100%;min-height:0;display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;border:2px solid #99efff;border-top:0;background:#062d4869;border-radius:0 0 10px 10px;padding:1px}
+.rt-bays>div>.rt-pile{width:75%;border:2px dashed #bbfffbab;border-radius:8px}
+.rt-pile>b{display:flex;align-items:center;justify-content:center;width:var(--w);height:calc(100% / var(--cap));color:#093751;background:linear-gradient(75deg,#94501825 12%,transparent 12% 83%,#fff5 83%),linear-gradient(#fff5,#fff0 57%,#9a5d001f 58%),var(--c);border-radius:min(2cqw,5px);border:1px solid #153b52;box-shadow:inset 0 1px 0 #fff8;line-height:1}
+.rt-bays>div>.rt-pile>b{font-size:clamp(11px,5.3cqh,17px)}
+.rt .rt-hold{display:grid;grid-template-rows:minmax(0,1fr) 1.38em;width:100%;min-height:0;border-radius:12px;background:linear-gradient(90deg,#3ab5d380 8%,#082e4c80 9% 91%,#3ab5d380 92%)}
+.rt .rt-hold>.rt-pile{font-size:clamp(16px,6.8cqw,28px);border-width:3px}
+.rt .rt-hold>small{font-size:clamp(13px,4.4cqw,19px);line-height:1.4}
+.rt .rt-hold:disabled{opacity:.77}
+/* Sluice channels. */
+.rt-pool{display:flex;flex:1;min-height:0;flex-direction:column;justify-content:center;gap:2.3cqh;padding:2cqh 2cqw}
+.rt-school{display:flex;align-items:center;justify-content:flex-start;gap:.25cqw;flex:1;min-height:0;max-height:31cqh;padding-inline:1cqw;background:repeating-linear-gradient(0deg,#96ffff09 0 6px,transparent 7px 12px),linear-gradient(175deg,#023f68,#0a82a7);border-radius:12px;border:2px solid #4ba8be;box-shadow:inset 0 4px 6px #062e524d}
+.rt-school>small{width:14%;font-size:clamp(12px,4.1cqw,18px);color:#c5fffc}
+.rt-school>span{display:grid;place-items:center;width:16.6%;height:100%;flex-shrink:1}
+.rt-school .rt-art,.rt-school b{grid-area:1/1}
+.rt-school b{color:#082d4e;translate:6% 0;font-size:clamp(14px,5cqw,21px);text-shadow:0 1px #fff}
+.rt-school>i{color:#9edbe7;margin-left:35%}
+.rt-line{min-height:clamp(23px,8cqh,39px)}
+.rt-actions{display:flex;gap:1.7cqw;padding:0 1.7cqw 3cqh;justify-content:space-evenly}
+.rt .rt-tool{flex:1;min-height:clamp(40px,13cqh,62px);background:linear-gradient(#ffefae,#ffbb53);color:#103454;font-size:clamp(13px,4.4cqw,19px);border:2px solid #ffefba;border-radius:14px;box-shadow:0 4px #bf732f}
+.rt .rt-tool:disabled{background:#71a6b5;box-shadow:0 3px #376377;border-color:#90bcca;color:#2b566c}
+/* Search beds. Revealed witnesses stay on screen during both binary passes. */
+.rt-shells{display:grid;flex:1;min-height:0;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(var(--rows),minmax(0,1fr));gap:1.3cqh 2cqw;padding:2cqh 3.5cqw}
+.rt .rt-shell{border-radius:18%;display:grid;place-items:center;min-height:0}
+.rt-shell>.rt-art,.rt-shell>strong{grid-area:1/1}
+.rt-shell>.rt-art{max-width:23cqw;max-height:min(calc(77cqh / var(--rows)),23cqw)}
+.rt-shell strong{color:#083958;font-size:clamp(15px,min(6cqw,7cqh),24px);translate:0 2%;text-shadow:-1px 1px white}
+.rt-shell small,.rt-shell i{position:absolute;bottom:0;left:0;background:#084163;border-radius:50%;line-height:1.45em;min-width:1.45em;font-size:clamp(11px,3.8cqw,15px)}
+.rt-shell i{left:auto;right:0;top:0;bottom:auto;background:#ffdb66;color:#02304d}
+.rt .rt-shell.rt-away{opacity:.24;filter:saturate(.3)}
+.rt .rt-shell.rt-seen{background:#1ad6cb22}
+.rt .rt-shell.rt-won{background:#30eb9f66;box-shadow:inset 0 0 0 3px #f9ffad;animation:rt-appear .27s both}
+
+/* Unified coordinate system for all maps. Line art stretches with the
+   available stage, but the tokens and their touch areas remain round. */
+.rt-map{flex:1;position:relative;min-height:0;margin:1cqh 2cqw 2cqh}
+.rt-map .rt-net{position:absolute;display:block;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.rt-net line{stroke:#a7ebf6;stroke-width:2.6px;stroke-linecap:round;stroke-dasharray:5 5;vector-effect:non-scaling-stroke}
+.rt-net .branch,.rt-tree .rt-net .lit{stroke:#ff906e;stroke-width:8px;stroke-dasharray:none}
+.rt-net .lit,.rt-net .fixed,.rt-net .red,.rt-tree .rt-net .lit{stroke:#ffe779;stroke-width:5px;stroke-dasharray:none;filter:drop-shadow(0 0 3px #ffae2b99)}
+.rt-net .red{stroke:#ff8070}
+.rt-net .fixed{stroke:#52d3ff}
+.rt-map .rt-spot,.rt .rt-map .rt-button{position:absolute;left:var(--x);top:var(--y);translate:-50% -50%}
+.rt .rt-spot{pointer-events:none}
+.rt .rt-orb,.rt .rt-joint,.rt .rt-piece,.rt .rt-port{
+  width:var(--tile);height:var(--tile);display:grid;place-items:center;
+  border-radius:50%;font-size:clamp(16px,min(6.5cqw,8.5cqh),25px)
+}
+.rt .rt-orb{color:#093f5c;border:2px solid #e4feff;background:radial-gradient(circle at 25% 19%,white 0 7%,transparent 10%),radial-gradient(circle at 41% 29%,#fffdeb,#cef8ff 51%,#51c8ec 85%);box-shadow:0 3px #076284,0 5px 8px #022d4a77}
+.rt .rt-orb.rt-from{background:radial-gradient(circle at 34% 25%,#e1ffc7,#62fbbc 56%,#00a481)}
+.rt .rt-orb.rt-to{background:radial-gradient(circle at 34% 25%,#fffdd2,#ffdf56 51%,#f78d38)}
+.rt .rt-orb.rt-collected{background:#13bc98;color:white;border-color:#80f4c8;box-shadow:0 2px #007370,0 0 12px #67ffd9aa}
+.rt .rt-orb.rt-collected .rt-medal{animation:rt-appear .2s ease-out}
+.rt-tree{background:radial-gradient(ellipse at 80% -10%,#98eadf5e,transparent 66%),linear-gradient(#09899f,#174465 75%,#432c4f)}
+.rt-tree .rt-bar .rt-run{gap:1cqw}
+.rt-tree .rt-medal{right:-22%;top:-5%}
+.rt-sail,.rt-cable{background:radial-gradient(ellipse at 13% 12%,#72fcda61,transparent 46%),radial-gradient(ellipse at 85% 92%,#32f4cf61,transparent 40%),linear-gradient(145deg,#0d859c,#09537d)}
+.rt-sail .rt-net .lit{stroke-dasharray:9 7;animation:rt-dash .95s linear infinite}
+.rt .rt-cost,.rt .rt-dir{display:grid;place-items:center;min-width:1.42em;line-height:1.42em;padding-inline:.2em;font-size:clamp(13px,4.5cqw,18px);border-radius:1em;background:#053d5b;color:#fff6bd;box-shadow:0 0 0 1.5px #9af1e1}
+.rt .rt-dir{color:#fffac1;box-shadow:none;font-size:clamp(15px,5.1cqw,20px);min-width:1.15em;line-height:1.15em;padding-inline:0}
+.rt .rt-dir.rt-lit{color:#ffda62}
+.rt .rt-port{background:#1986a9;border:1.5px solid #8aebe8;box-shadow:0 0 0 3px #9bffff30}
+.rt .rt-port>.rt-art{width:106%;height:100%}
+.rt .rt-port>b:first-of-type{position:absolute;bottom:-7%;left:50%;translate:-50% 0;background:#063f64;color:white;font-size:clamp(12px,4cqw,17px);min-width:1.34em;line-height:1.27em;border-radius:25%}
+.rt .rt-port.rt-lit{box-shadow:0 0 0 3px #ffe672,0 0 12px #f5ff8788}
+.rt .rt-port.rt-arrive{background:#ffdf7036;border-color:#ffe774}
+.rt .rt-arrive .rt-art{animation:rt-appear .25s ease-out,rt-bob 2.6s ease-in-out .25s infinite}
+.rt .rt-city{filter:saturate(.52);background:#1b6076}
+.rt .rt-city.rt-current{filter:none;box-shadow:0 0 16px #fffca1cc;background:#23a997;border-color:#fcf8b0}
+.rt .rt-joint{--tile:clamp(40px,13cqw,54px);background:linear-gradient(#e0faff,#8fd8ec);color:#063e5e;border:2px solid #d3f9ff;box-shadow:inset 0 -3px #63a4be,0 3px #072f4a}
+.rt .rt-joint.rt-link{background:linear-gradient(#ffeb90,#ffaf42);border-color:#fffca1;box-shadow:inset 0 -3px #d27c31,0 0 13px #ffdd65a8}
+.rt .rt-joint.rt-fixed{background:#0672b3;color:white}
+.rt .rt-radar{font-size:clamp(14px,5cqw,22px);isolation:isolate;color:white;background:radial-gradient(ellipse at 30% 15%,#26879c,#074667);border-color:#71c9dc}
+.rt .rt-radar i{width:84%;position:absolute;top:-9%;left:32%;height:59%;translate:0 -28%}
+.rt .rt-radar.rt-ok{border-color:#94f495}
+.rt .rt-radar.rt-over{border-color:#ff806b}
+.rt-radar>.rt-medal{right:-14%;top:64%;background:#b23b45}
+.rt .rt-radar.rt-on{background:linear-gradient(#ffe688,#f9b141);color:#103e52;box-shadow:0 0 0 3px #ffeeb8a6}
+.rt .rt-radar.rt-on::after{position:absolute;inset:-3px;border:2px solid #fff46d;border-radius:50%;content:"";animation:rt-ping 1.65s ease-out infinite;pointer-events:none}
+.rt-sonar .rt-map{margin:4cqh 3cqw 3cqh}
+.rt .rt-piece{border-radius:25%;color:#68370d;background:linear-gradient(115deg,#dba255 11%,transparent 12% 87%,#e0a34c 87%),linear-gradient(#ffeb95,#f6ad52);border:2px solid #fff0ad;box-shadow:0 3px #a45623,0 6px 9px #033d5d55}
+.rt .rt-piece::before{position:absolute;content:"";inset:6%;border:1px dashed #87522b8a;border-radius:22%;pointer-events:none}
+.rt .rt-piece.rt-complete{background:#37cc9b;color:#003f4d;border-color:#9af5c9;box-shadow:0 3px #0e8c7d}
+.rt .rt-piece.rt-needed{outline:3px solid #ffe64c;box-shadow:0 0 13px #fffc88}
+.rt .rt-piece.rt-blocked{background:#ff866f;animation:rt-bump .21s ease-in-out 2}
+.rt-dock .rt-net line{stroke-dasharray:none;stroke-width:4px}
+.rt-dock .rt-medal{right:-18%;top:-14%}
+/* Maze tiles use the entire hit area. Even the smallest board fits 5 × 4. */
+.rt-maze{background:linear-gradient(167deg,#255475,#084267)}
+.rt-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:clamp(2px,1.1cqh,6px);padding:2cqh 3cqw;flex:1;min-height:0}
+.rt .rt-cell{display:grid;place-items:center;min-height:0;border-radius:19%;font-size:clamp(23px,min(10cqw,10cqh),38px);background:#077592;border:1px solid #72d5e04d;color:#fff3ad}
+.rt .rt-cell>.rt-art{position:absolute;inset:3%;width:94%;height:94%}
+.rt .rt-cell.rt-open{background:#109aaf;border:2px solid #92ffe9;box-shadow:inset 0 -3px #057288}
+.rt .rt-cell.rt-open:empty::after{content:"";width:11px;aspect-ratio:1;border-radius:50%;background:#c3fff9;box-shadow:0 0 7px #c6fff7}
+.rt .rt-cell.rt-me{background:#156474}
+.rt .rt-cell.rt-me>.rt-art{animation:rt-appear .2s ease-out}
+.rt .rt-cell.rt-whirl{background:radial-gradient(circle,#262c65,#6199fd)}
+.rt-vortex{font-size:1.36em;line-height:1;animation:rt-spin 2.4s linear infinite}
+.rt-vortex::after{content:"";position:absolute;top:6%;left:47%;width:28%;height:27%;border-radius:50%;background:#fff}
+@keyframes rt-spin{to{rotate:360deg}}
+@keyframes rt-dash{to{stroke-dashoffset:-32}}
+@keyframes rt-ping{to{scale:1.72;opacity:0}}
+@keyframes rt-bob{50%{translate:0 -4%}}
+@keyframes rt-bump{25%{rotate:-8deg}75%{rotate:8deg}}
+@keyframes rt-appear{from{scale:.76;opacity:.45}65%{scale:1.07}to{scale:1;opacity:1}}
+@container (height < 250px){
+  .rt-map{margin-block:2px}
+  .rt-tree .rt-map{margin-block:3px}
+  .rt-sonar .rt-map{margin:10px 3cqw 5px}
+  .rt .rt-cost{font-size:13px}
+  .rt .rt-dir{font-size:14px}
+  .rt .rt-shell>strong{font-size:14px}
+  .rt .rt-medal{font-size:11px}
+  .rt-grid{padding-block:3px}
+}
+@media(prefers-reduced-motion:reduce){
+  .rt *,.rt *::before,.rt *::after{animation:none!important;transition:none!important}
+}
+

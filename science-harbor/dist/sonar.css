@@ -1,0 +1,23 @@
+.sn-wrap{display:flex;flex-direction:column;gap:2cqh;height:100%;align-items:center;padding:1cqh 0}
+.sn-port{flex:1;width:100%;position:relative;container-type:size;min-height:0}
+.sn-map{width:min(99cqw,98cqh);aspect-ratio:1;position:absolute;left:50%;top:50%;translate:-50% -50%;container-type:inline-size;overflow:hidden;border-radius:7%;
+  background:linear-gradient(130deg,#033457ec,#043c52e8,#031e3af5),url(art/sonar.webp) center/cover;box-shadow:inset 0 0 24px #051d3b,0 0 0 2px #6ad7d0,0 5px 0 #00344d}
+.sn-water{display:block;position:absolute;inset:0;width:100%;height:100%}
+.sn-buoy,.sn-x{position:absolute;translate:-50% -50%;width:19.7%;height:19.7%;border-radius:50%;font:900 7.6cqw/1 "Trebuchet MS",Arial}
+.sn-buoy span,.sn-x span{display:grid;place-items:center;width:74%;height:74%;border-radius:50%;box-shadow:0 2px 4px #011a29a6}
+.sn-buoy span{color:#073253;background:radial-gradient(ellipse at top,#fff,var(--lamp) 62%);border:2px solid #fff}
+.sn-buoy[aria-pressed=false] span{animation:sn-call 1.6s ease-in-out infinite}
+.sn-buoy[aria-pressed=true] span{background:#07344d;color:var(--lamp);border-color:currentColor}
+.sn-x span{width:58%;height:58%;color:#fff7c6;border:1.5px solid #ffdf85;background:#824004dd;text-shadow:0 1px #491e10}
+.sn-x:disabled span{color:#98ccc5;border-color:#70acae;background:#165975cc}
+.sn-empty span{background:#833724;color:#ffe6c0}
+.sn-found svg{width:95%;filter:drop-shadow(0 0 7px #ffe262);animation:sn-found .4s ease both}
+.sn-log{display:flex;align-items:center;justify-content:space-evenly;width:100%;border:1px solid #5bb2b7;border-radius:12px;background:#012d46ed;min-height:clamp(33px,10cqh,44px);font-weight:800;font-size:clamp(12px,4cqw,17px);font-variant-numeric:tabular-nums}
+.sn-log span{color:#f0ffff;white-space:nowrap}.sn-log b{color:var(--lamp);font-size:1.13em}.sn-log strong{color:#b6e4e6}
+.sn-wave{animation:sn-wave var(--wait) linear both}
+.sn-ink{animation:sn-reveal .2s var(--wait) both}
+@keyframes sn-wave{0%{transform:scale(.01)}50%{transform:scale(1)}100%{transform:scale(.01);opacity:0}}
+@keyframes sn-reveal{from{opacity:0}to{opacity:1}}
+@keyframes sn-call{50%{box-shadow:0 0 0 1cqw #ffffff55,0 0 4cqw var(--lamp)}}
+@keyframes sn-found{0%{transform:scale(.4) rotate(-12deg)}75%{transform:scale(1.12)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.sn-buoy span,.sn-found svg,.sn-ink,.sn-wave{animation:none!important}.sn-wave{display:none}}

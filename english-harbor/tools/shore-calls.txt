@@ -1,0 +1,136 @@
+@1
+voices|动物叫声|听叫声来认动物|I say #n!|You sound like the #r!|我会#z叫！|听起来像#h！
+number|接着数|说出后面的一个数|After #n?|#R comes next.|#z后面呢？|接下来是#h。
+pet zoo|涂色指令|听清要给谁涂上红色|Color the #n red.|A red #n!|给#z涂红色。|一#m红色的#z！
+bag small|物品借用|听清对方想借的物品|Your #n, please.|Here, my #n.|请借我你的#z。|给你，我的#z。
+toy bag|玩具失主|听听对方认领了什么|My #n!|This #n is yours.|我的#z！|这#m#z是你的。
+foodies|食物请求|按客人的点单送餐|I want #a.|Here's #a.|我想要一#f。|这有一#f。
+room places|位置游戏|藏身地点和回答要一致|By the #n!|I see the #n!|就在#z旁！|我看见#z了！
+coast|绘画任务|在海岸画出指定物品|Draw #a.|Look, #a!|画一#f。|看，一#f！
+pet wild|数数伙伴|数量不变，听清小动物|Two #p!|Yes, two #p.|两#f！|对，两#f。
+carry|归还物品|把听到的东西还给对方|My #n is here.|Take your #n.|我的#z在这儿。|拿好你的#z。
+bag toy|触碰指令|手指应该点向哪件物品|Tap the #n.|I'm tapping the #n.|点一下#z。|我在点#z。
+rhyme|押韵接龙|找到末尾发音相同的词|A rhyme for #n?|Try the word #r.|什么词和#z这个词押韵？|试试#h这个词。
+opposites|反义词|用意思相反的词应答|I say #n. Opposite?|I say #r!|我说#z。反义词呢？|我说#h！
+color|色彩联想|想想平常最常见的颜色|The color of #n?|Usually #r.|#z的颜色呢？|一般是#h。
+pet zoo|找小伙伴|听清对方没找到哪只动物|I can't see the #n.|There's the #n!|我看不见那#f。|那#f在那儿！
+places|约定地点|确认见面的地点|Meet at the #n?|At the #n. Yes!|在#z见面？|对，在#z！
+toy bag|找回物品|认出掉落的物品|I dropped my #n.|I found your #n.|我的#z掉了。|我捡到了你的#z。
+foodies|分享食物|对方分给你哪种食物|Have some #p.|Thanks for the #p!|吃点#z吧。|谢谢你的#z！
+coast sea|海上发现|告诉朋友自己也看到了什么|Can you see #a?|Yes, I see #a.|你能看到一#f吗？|能，我看到一#f。
+bag|装进书包|收拾好点名的那件物品|Pack your #n.|My #n is in!|装好你的#z。|我的#z装好了！
+small carry|颜色认物|要的是蓝色的哪一件|The blue #n, please.|One blue #n.|请给我蓝色的#z。|一#m蓝色的#z。
+small|物主问答|对方在问哪样东西的主人|Is that your #n?|Yes, that's my #n.|那是你的#z吗？|是的，那是我的#z。
+child|动物宝宝|想想这种动物的幼崽叫什么|My mom is a #n.|You're the #r, then.|我妈妈是#z。|你是#h。
+match|物品联想|找和第一件物品最搭的一项|What goes with the #n?|I pick the #r.|什么能和#z配一对？|我选#h。
+room|位置辨别|跟着方位找小猫|My cat is near the #n.|I'll look by the #n.|我的猫在#z附近。|我会到#z边上找。
+foodies|先后顺序|听清先摆哪一种食物|#P first, then %p.|I'll start with #p.|先摆#z再摆%z。|我先摆#z。
+toy bag|排除选择|别选对方明确说不要的东西|Not the %n. The #n!|You want the #n.|不是%z，要#z！|你想要#z。
+zoo pet|动物园里|记住后出现的动物|First %p, then #p.|The #p came next.|先是%z，再是#z。|接下来出现了#z。
+bag carry|物品分配|听清哪件东西是你拿的|My %n. Your #n.|The #n is mine!|我的%z，你的#z。|#z是我的！
+pet wild|动物模仿|用动物名称回应模仿要求|Can you act like #a?|I'll be #a!|你能模仿#z吗？|我来扮演#z！
+places|出发地点|说出从哪里出发|From the #n to the %n.|We start at the #n.|从#z到%z。|我们从#z出发。
+carry|接收礼物|接受别人送来的小礼物|This #n is for you.|I love my new #n!|这#m#z是送给你的。|我喜欢我的新#z！
+coast|远近位置|听远处有什么|%A here, #a there.|The #n is over there.|这边有%z，那边有#z。|#z在那边。
+@2
+shop|地点推荐|根据要办的事推荐去处|Where can I #n today?|Head to the #r.|今天去哪儿能#z？|试试去#h。
+usecase|选择工具|挑一件能派上用场的东西|I need to #n.|Use the #r.|我需要#z。|用#h吧。
+worker|职业猜猜|工作内容能说明职业|I #n for work.|You must be a #r.|我的工作是#z。|你一定是#h。
+needs|关心朋友|想想什么办法最管用|Mom, I'm #n.|You could #r.|妈妈，我#z。|要不#h？
+calendar|月份接力|十二月之后从一月开始|What comes after #n?|Next is #r.|#z的下个月呢？|接着是#h。
+clock|整点推算|把听到的整点往后拨一小时|It's #n. In an hour?|It'll be #r.|现在#z。一小时后呢？|那时是#h。
+homeplace|动物回家|找到这种动物常住的小窝|A home for the #n?|How about the #r?|给#z找个家？|#h怎么样？
+sportkit|运动包|为这项运动带上对应器材|It's time for #n!|Get the #r!|到#z时间啦！|去拿#h！
+carry|拿错东西|只拿自己的那一件|Your #n, my %n.|I'll take the #n.|你的#z，我的%z。|我拿#z。
+places|走错地方|道歉后更正要去的地方|The %n? Sorry, the #n!|OK, to the #n!|%z？抱歉，是#z！|好，去#z！
+names|队友介绍|记住对方介绍的搭档|I'm #r. My partner is #n.|Hello, #n!|我是#h。我的搭档是#z。|你好，#z！
+coast|听见位置|想想灯光照到了哪里|The light is on the #n.|I can see the #n now.|灯光照着#z。|我现在能看到#z了。
+pet zoo|分辨大小|听清谁比较小|A big %n and a tiny #n.|The #n is small.|一%m大%z和一#m小#z。|#z个头小。
+small bag|物品位置|听清在哪里看见了什么|Your #n is on my desk.|So that's where my #n is!|你的#z在我桌上。|原来我的#z在那里！
+opposites|描述相反|换一个相反的形容词|This one is #n. Opposite?|The other one is #r.|这个是#z。反过来呢？|另一个是#h。
+number|加一接力|又来一个就多一个|I have #n. One more?|That makes #r.|我有#z个。再给一个呢？|那就有#h个。
+color|举个例子|找一种经常是这种颜色的东西|Name something #r.|How about #n?|说一样#h的东西。|#z怎么样？
+rhyme|听韵找词|两个词开头不同，韵脚相同|Can you rhyme with #r?|Yes, #n rhymes with #r.|说一个和#h押韵的词？|#z和#h押韵。
+child|寻找妈妈|小动物长大后是哪种动物|I'm a #r. Find my mom!|Let's look for the #n.|我是#h。找找我妈妈！|我们去找#z。
+bag toy|书桌整理|一件带走，另一件留下|Take the %n. Leave the #n.|The #n stays here.|带走%z，留下#z。|#z留在这儿。
+foodies|点餐改口|听最后一次点了什么|%A? No, #a, please.|One #n coming up!|一%f？不，来一#f。|一#f，马上来！
+hobby fun|活动邀请|答应对方刚发出的邀请|Let's #v#o together!|Sure, let's #v#o!|我们一起#z吧！|好，一起#z！
+places|回家路线|记住要经过的地点|Go past the #n on your way.|I'll pass the #n.|路上经过#z。|我会经过#z。
+pet wild|比赛名次|想想谁排在前面|The #n is ahead of the %n.|The #n is in front.|#z在%z前面。|#z在前面。
+toy bag|礼物收发|对方在感谢哪样礼物|I love this #n. Thanks!|Enjoy your new #n!|我喜欢这#m#z。谢谢！|希望你喜欢新#z！
+names|轮流上场|刚结束的人后面轮到谁|#r is done. #n is next.|It's your turn, #n!|#h结束了。下一个是#z。|轮到你了，#z！
+carry|先后放置|听清哪件东西放在下面|Put the %n on the #n.|The #n goes under it.|把%z放在#z上面。|#z放在下面。
+places|接送安排|听清在哪里接朋友|Pick me up by the #n.|I'll wait near the #n.|在#z旁边接我。|我会在#z附近等你。
+foodies|轮到谁吃|对方说留给你的才是你那份|The %n is mine. The #n is yours.|Thanks for the #n!|%z是我的，#z给你。|谢谢你的#z！
+names|消息转告|记住收到问候的是谁|Please say hi to #n for me.|I'll tell #n you said hi.|请替我向#z问好。|我会把问候带给#z。
+room|寻找失物|根据对方的线索选地方|My key fell behind the #n.|Check behind the #n.|我的钥匙掉到#z后了。|去#z后面看看。
+small carry|借完归还|听清答应归还的物品|Can I have my #n back now?|Sure, here's your #n back.|现在能把#z还我吗？|当然，把#z还给你。
+coast sea|记录发现|数一数船长记录了什么|I saw %a and two #p.|You saw a pair of #p.|我看到一%f和两#f。|你看见了一对#z。
+@3
+worker|职业任务|根据职业判断日常工作|My aunt is a #r. What does she do?|She can #n.|我阿姨是#h，她做什么工作？|她会#z。
+shop|地点活动|想想去这个地方能做什么|What do people do at the #r?|They can #n.|大家在#h做什么？|大家可以#z。
+clock|推算开始|往前推一个整点|We end at #r. An hour earlier?|That would be #n.|#h结束，往前一小时呢？|那就是#z。
+names|拼车分组|记住谁搭乘第二辆车|#r is in car one. #n is in car two.|I'll join #n in car two.|#h坐一号车，#z坐二号车。|我去二号车找#z。
+places|任务顺序|留心先到和最后到的地点|First the %n, then the #n.|We finish at the #n.|先去%z，然后去#z。|终点是#z。
+small carry|代词指向|最后的代词指前面的物品|See that #n? Please take it.|I'll take that #n.|看到那#m#z吗？请拿走它。|我会拿走那#m#z。
+fun hobby|周末计划|听清这次想尝试的活动|Want to #v#o this weekend?|I'd love to #v#o!|周末想#z吗？|我很想#z！
+names|接力队员|第二棒跟在第一棒后面|#n runs right after #r. Who's first?|#r starts the race.|#z紧跟在#h之后跑。谁先跑？|#h先跑。
+plural|变成复数|多于一个时要换成复数|One #n. How about three?|We say three #r.|只有一个#z。换成三呢？|数量是三，用表示#h的词。
+compound|合成词|把两个短词拼成一个新词|Put #r together.|That makes #n.|把#h这两个词合起来。|合起来是#z。
+calendar|推算月份|从给出的月份往回推一个月|Which month is just before #r?|That would be #n.|#h的前一个月是几月？|是#z。
+names|称呼转换|听听是谁在打电话|Hi, this is #n. Can I speak to #r?|Hi, #n. I'll get #r.|你好，我是#z。能找#h吗？|你好#z，我去叫#h。
+opposites|相反条件|换成对方真正需要的样子|This is #n. I want the opposite.|How about something #r?|这是#z。我想要相反的。|换成#h怎么样？
+team|团队分工|给主动帮忙的小伙伴回应|I can #v#o for you.|Thanks for #i#o.|我可以帮你#z。|谢谢你#z。
+carry|先借后还|判断谁要借什么|May I borrow your #n until Friday?|My #n? Sure, until Friday.|你的#z能借我到周五吗？|我的#z？行，借到周五。
+cleanroom|解决问题|根据手头的小麻烦选对策|Look at those #n. What can we do?|Let's #r.|看看那些#z。怎么办？|我们来#h吧。
+lostneed|判断原因|从拿到的装备想想原因|Why do I need the #n today?|Well, it's #r.|今天我为什么需要#z？|因为#h。
+usecase|说明用途|解释为什么需要这个工具|What will you use the #r for?|I plan to #n.|你准备用#h做什么？|我打算用它#z。
+halftime|认读时钟|半点和一刻钟有不同说法|My clock says #n. Say it another way?|You can say #r.|我的钟是#z。换种说法呢？|可以说#h。
+foodies|去掉一项|听清想加什么又不想加什么|Add #p but no %p, please.|OK, just the #p.|请加#z，别放%z。|好，只加#z。
+places|更改路线|听清临时取消的地点|Let's skip the #n and visit the %n.|So we won't see the #n.|跳过#z，去参观%z吧。|那我们不去#z了。
+zoo wild|数量比较|两只和三只哪一组更多|There are two %p and three #p.|There are more #p.|有两%f和三#f。|#z更多。
+names|转述消息|听清是谁需要帮助|#n needs a hand. #r is busy.|I'll go help #n.|#z需要帮忙，#h正忙。|我去帮#z。
+places|指路转弯|留心转弯前经过哪里|Pass the #n before you turn left.|I'll turn after the #n.|经过#z后再左转。|我会过了#z再拐。
+pet zoo|纠正记录|留心把什么误认成了别的东西|It's not %a. It's really #a.|So it's really #a.|它不是%z，实际是#z。|原来是一#f。
+carry|物品归属|留心名字写在哪件物品上|My name is on the #n, not the %n.|The #n belongs to you.|我名字写在#z上，不在%z上。|#z属于你。
+explore|主动帮忙|帮朋友完成点名的工作|Could you help me #v#o today?|Sure, I'll help you #v#o.|今天能帮我#z吗？|当然，我帮你#z。
+team|轮流值日|轮到自己就接下任务|It's your turn to #v#o now.|All right, I'll #v#o.|现在轮到你#z了。|好，我来#z。
+calendar|跨月约定|活动往后推一个月|Let's move it a month later than #n.|OK, let's meet in #r.|比#z往后推一个月吧。|好，#h见。
+small bag|猜藏身处|一个在桌上，另一个在包里|The %n is out. The #n is in my bag.|You packed the #n.|%z在外面，#z在我包里。|你装好了#z。
+names|时间先后|听清谁更早到达|#r came at ten. #n came at nine.|#n arrived an hour earlier.|#h十点到，#z九点到。|#z早到了一小时。
+lostneed|应对天气|想一想眼下该带什么|It's #r. What do we need?|Let's get the #n.|#h。我们需要什么？|去拿#z吧。
+halftime|约定时间|把口头时间换成数字读法|Can you meet me at #r today?|Sure, see you at #n.|今天能在#h碰头吗？|可以，#z见。
+@4
+invoices|购买两件|同价两件，总价要翻倍|Each cap is #n. I'll take two.|That's #r in all.|每顶帽子#z。我要两顶。|一共#h。
+clocktimes|计算时长|从整点数一个半小时|I start at #n and work for ninety minutes.|You finish at #r.|我#z开始，工作九十分钟。|你#h结束。
+transport|等量转换|换个单位说同样的长度或时间|Can you say #n another way?|It's #r.|#z换个说法呢？|也就是#h。
+days|日期推迟|约会往后顺延一天|One day after #n. When is that?|That will be #r.|#z后一天是哪天？|是#h。
+synonym|近义替换|找一个意思接近的词|Can you tell me another word for #n?|The word #r fits.|#z换一个近义词呢？|我会说#h。
+meaning|听释猜词|把一段描述换成一个词|What's one word for #n?|The word could be #r.|#z用一个词怎么说？|可以说#h。
+usedby|出行建议|想想去哪儿能找到它|Where could I find #n today?|I'd try the #r.|我想找#z。该去哪里？|我会去#h。
+worker|工作职责|留意职业对应的工作|If I want to #n, what job fits me?|Try working as a #r.|如果我想#z，适合什么职业？|你可以当#h。
+process|行动顺序|听清先完成什么动作|To #r, what must I do first?|#N first.|要#h，先要做什么？|先#z。
+names|记住说话人|找出是谁发出了邀请|#n asked #r to the party. Who invited whom?|#n invited #r.|#z请#h参加聚会。谁邀请了谁？|#z邀请了#h。
+names|长短比较|比对两人的身高|#n is taller than #r. Who is shorter?|#r is the shorter one.|#z比#h高。谁更矮？|#h更矮。
+carry|礼物归属|听清借走和送出的区别|I lent you the #n but gave you the %n.|I'll return the #n.|#z是我借给你的，%z送给你。|我会归还#z。
+places|绕行选择|从关闭的地点推断该怎么走|The %n is closed. Go by the #n.|I'll pass the #n instead.|%z关闭了。从#z旁走吧。|我改从#z旁边过。
+explore|活动安排|留心午饭后才做的事|After lunch we'll #v#o. What's the plan?|Eat first, then #v#o.|午饭后去#z。安排是什么？|先吃饭，再#z。
+science|听实验任务|记录实验助手要做的事|Please #v#o and tell me what you find.|I'll #v#o and report back.|请#z，告诉我发现了什么。|我会#z再汇报。
+team|委婉邀请|对方是在请你帮忙|Would you mind helping us #v#o?|Not at all. I can #v#o.|能帮我们#z吗？|当然，我可以#z。
+hobby|兴趣调查|从经常参加的活动推断爱好|I #v#o for fun every Sunday.|So you like to #v#o.|每周日我都以#z为乐。|那你喜欢#z。
+halftime|时刻复述|准确记录和复述发车时间|Our bus leaves at #r. Got it?|Yes, it leaves at #n.|公交车#h出发。你记住了吗？|记住了，#z出发。
+places|约定地点|旧地点和新地点不能弄反|Let's meet at the #n instead of the %n.|Fine, see you at the #n.|改去#z碰头，不去%z。|好，#z见。
+carry|失物招领|只把找到的东西归还给失主|I found your #n, but your %n is still lost.|Thanks for finding my #n.|我找到了你的#z，但%z还没找到。|谢谢你找到我的#z。
+opposites|反向判断|看清描述是否发生了变化|It used to be #n. Now it's the opposite.|Now it must be #r.|它以前是#z，现在完全相反。|现在一定是#h。
+team|值日安排|对方是在问能否换班|Can you #v#o while I'm away tomorrow?|I'll #v#o for you.|明天我不在，你能#z吗？|我会替你#z。
+names|接力顺序|听到的顺序未必是上场顺序|#r went before #n. Who came second?|#n was second.|#h在#z前面。谁排第二？|#z排第二。
+names|转交物品|找出最后接到球的人|#n passed the ball to #r. Who has it now?|#r has the ball now.|#z把球传给#h。现在谁有球？|现在#h有球。
+clock|跨点推算|早一小时到达才能赶上活动|Be there an hour before #r. What time is that?|I should arrive at #n.|在#h前一小时到。那是几点？|我该在#z到。
+calendar|往前推算|从下个月的活动推回这个月|The trip is in #r, just one month from now.|So it's #n now.|旅行在#h，正好是下个月。|那现在是#z。
+small carry|位置推理|听到上和下，换一个角度说|The %n is under the #n. What's on top?|The #n is on top.|%z在#z下面。什么在上面？|#z在上面。
+foodies|订餐偏好|比起另一种更喜欢哪一种|I prefer #p to %p. Which would I choose?|You'd probably pick #p.|比起%z我更喜欢#z。我会选什么？|你可能会选#z。
+places|确定终点|先经过一个地方再抵达另一个|We pass the %n on our way to the #n.|We're heading to the #n.|我们去#z的路上经过%z。|我们正前往#z。
+carry|归还时间|只提醒需要尽快归还的物品|Keep the %n, but bring my #n back today.|You'll get your #n today.|留着%z，今天把#z还我。|你今天就能拿回#z。
+names|比较年龄|同龄的两人年龄相同|#r is ten. #n is the same age. Who else is ten?|#n is ten as well.|#h十岁，#z与其同龄。谁也十岁？|#z也十岁。
+science|过去经历|辨认昨天已经完成的动作|What did you do yesterday? Did you #v#o?|Yes, I #b#o yesterday.|昨天做了什么？你#z了吗？|对，我昨天#z了。
+explore|约定下一步|把已经决定的事再确认一遍|We've decided to #v#o. What's our plan?|Our plan is to #v#o.|我们决定#z了。计划是什么？|我们的计划是#z。

@@ -1,0 +1,104 @@
+#account button{
+  font:inherit;cursor:pointer;touch-action:manipulation;border:0;color:inherit;
+  background:none;padding:0;-webkit-user-select:none;user-select:none
+}
+#account-toggle{word-spacing:-.23em}
+#account-toggle.ac-signed .tool-icon:after{
+  content:"";position:absolute;right:-3%;bottom:-2%;width:28%;aspect-ratio:1;border-radius:50%;
+  background:#86ffae;border:1.5px solid #00568c;box-shadow:0 1px 2px #00437675
+}
+#account-toggle:focus-visible,#account button:focus-visible,#account input[type=checkbox]:focus-visible{
+  outline:3px solid #ffbd42;outline-offset:2px
+}
+#account-toggle:active,#account button:not(:disabled):active{translate:0 2px}
+#account{
+  position:fixed;inset:auto;left:50%;top:calc(var(--ac-top,0px) + var(--ac-height,100dvh)/2);
+  transform:translate(-50%,-50%);padding:0;margin:0;
+  width:min(91vw,368px);max-width:none;max-height:calc(var(--ac-height,100dvh) - 24px);
+  overflow-y:auto;overscroll-behavior:contain;
+  border:3px solid #ffd578;border-radius:26px;box-shadow:0 5px #b76020,0 22px 45px #001e38a8;
+  background:linear-gradient(160deg,#fffff7,#fff4cf);color:#0a455e;
+  font-size:16px;line-height:1.38;--ac-gap:clamp(9px,1.75dvh,15px)
+}
+#account::backdrop{background:#002341b8;backdrop-filter:blur(3px)}
+#account .ac-mast{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:10px 5%;color:#fff5cf;border-bottom:3px solid #ffc667;
+  background:radial-gradient(circle at 21% 16%,#c7fbff5c 0 3px,transparent 4px),
+    radial-gradient(circle at 78% 74%,#c7fbff55 0 4px,transparent 5px),
+    radial-gradient(circle at 81% 46%,#c7fbff66 0 2px,transparent 3px),
+    linear-gradient(#079db1,#006784)
+}
+#account h2{font-size:clamp(19px,6.2vw,24px);letter-spacing:.035em;font-weight:1000;margin:0;white-space:nowrap;text-shadow:0 3px #004d71}
+#account .ac-mast>img{object-fit:contain;filter:drop-shadow(0 2px #00557b)}
+#account [data-account=close]{
+  width:38px;height:38px;display:grid;place-items:center;border-radius:50%;color:#00647a;
+  background:#fffde9;border:2px solid #ffdf9c;box-shadow:0 2px #005377
+}
+#account .ac-body,#account .ac-content,#account form,#account .ac-actions{display:grid;gap:var(--ac-gap);min-width:0}
+#account .ac-body{padding:clamp(12px,2.5dvh,20px) 5% 10px}
+#account .ac-tabs{display:flex;gap:4px;padding:4px;background:#d0e9e8;border-radius:28px;box-shadow:inset 0 1px 3px #00678355}
+#account .ac-tabs button{flex:1;min-height:37px;font-weight:900;border-radius:24px;color:#135870}
+#account .ac-tabs [aria-pressed=true]{color:#fffdf2;background:linear-gradient(#008c9c,#006884);box-shadow:0 2px #004b68}
+#account .ac-field{
+  background:#fff;border:1.5px solid #79bbbe;box-shadow:inset 0 2px 3px #18446615;
+  display:flex;align-items:center;gap:10px;border-radius:14px;min-height:47px;min-width:0;cursor:text
+}
+#account .ac-field:focus-within{border-color:#008899;box-shadow:0 0 0 3px #0bc5bf40}
+#account .ac-field:has([aria-invalid=true]){border-color:#ca3f20}
+#account .ac-field label{
+  font-size:15px;font-weight:800;width:4.75em;text-align:center;
+  border-right:1px solid #bfdbdf;flex-shrink:0
+}
+#account .ac-field input{
+  font:inherit;color:#073e59;padding:0;min-width:0;width:100%;flex:1;border:0;
+  outline:none;background:none;height:42px;line-height:normal
+}
+#account .ac-field input::placeholder{color:#587782;font-size:14px}
+#account .ac-field [name=phone]{padding-right:10px}
+#account input::-ms-reveal{display:none}
+#account .ac-eye{color:#00698b;display:grid;place-items:center;width:42px;height:42px;flex:none}
+#account .ac-eye[aria-pressed=true] .ac-slash{display:none}
+#account .ac-copy{
+  display:flex;gap:8px;align-items:center;font-size:15px;font-weight:750;min-height:36px;
+  cursor:pointer;margin:-5px 0;touch-action:manipulation
+}
+#account .ac-copy input{margin:0;width:21px;height:21px;accent-color:#007779}
+#account .ac-note,#account .ac-warning,#account-error{font-size:14px;line-height:1.55;color:#345460}
+#account-error,#account .ac-warning{color:#9a2717;background:#ffe3cd;border-radius:12px;padding:6px 10px;font-weight:700}
+#account .ac-id{font-size:24px;font-weight:900;text-align:center;letter-spacing:.06em;color:#005c72}
+#account .ac-actions{gap:10px}
+#account .ac-key{
+  min-height:46px;font-size:18px;font-weight:900;letter-spacing:.04em;border-radius:28px;
+  background:linear-gradient(#ffe897,#ffb43c);color:#632f05;border:2px solid #ffd267;
+  box-shadow:0 3px #b36917,inset 0 2px #fff9bc;text-shadow:0 1px #ffe497
+}
+#account .ac-light{background:linear-gradient(#f4ffff,#aceaea);border-color:#81c7cd;color:#004e69;box-shadow:0 3px #08878d,inset 0 1px #fff;text-shadow:0 1px #fff}
+#account .ac-red{background:#ac341f;border-color:#e66b48;color:white;box-shadow:0 3px #7d2316,inset 0 1px #fd9378;text-shadow:0 1px #772310}
+#account .ac-link{min-height:38px;font-size:15px;font-weight:800;color:#00627c}
+#account .ac-caution{color:#9f301b}
+#account button[disabled]{cursor:progress;opacity:.64}
+#account[aria-busy=true] .ac-actions button:first-child:after{
+  content:"";display:inline-block;width:13px;height:13px;margin-left:7px;
+  border-radius:50%;border:2px solid;border-right-color:transparent;animation:ac-spin .8s linear infinite
+}
+#account-notice:not(:empty){
+  position:fixed;top:22%;left:50%;translate:-50%;pointer-events:none;text-align:center;padding:11px 18px;
+  width:max-content;max-width:88vw;line-height:1.4;border-radius:26px;background:#004365f5;
+  color:#fffce7;font-size:16px;font-weight:900;border:2px solid #ffc963;box-shadow:0 4px 12px #003d6099
+}
+@keyframes ac-spin{to{rotate:360deg}}
+@media(max-height:580px){
+  #account .ac-mast{padding-block:6px}
+  #account h2{font-size:20px}
+  #account .ac-field{min-height:43px}
+  #account .ac-tabs button{min-height:34px}
+  #account .ac-key{min-height:42px}
+  #account .ac-actions{gap:8px}
+  #account .ac-field input,#account .ac-eye{height:40px}
+}
+@media(max-width:345px){
+  #account .ac-field{gap:7px}
+  #account .ac-field label{font-size:14px;width:4.25em}
+}
+@media(prefers-reduced-motion:reduce){#account[aria-busy=true] .ac-actions button:first-child:after{animation:none}}

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#026786">
+  <meta name="application-name" content="研象科学园">
+  <meta name="apple-mobile-web-app-title" content="研象科学园">
+  <meta name="description" content="跟小象和海獭船长一起出海，在游戏中练计算、听英语、做实验、学编程。研象科学园是面向小学生的纯公益项目，免费、无广告，不用注册也能玩。">
+  <meta property="og:site_name" content="研象科学园">
+  <meta property="og:title" content="研象科学园 · 和小象一起出海">
+  <meta property="og:description" content="数学、英语、自然科学和信息竞赛，四科小游戏免费玩，无广告，免注册。">
+  <meta property="og:type" content="website">
+  <title>研象科学园 · 选科目</title>
+  <link rel="icon" href="shared/explorer.png">
+  <link rel="apple-touch-icon" href="shared/explorer.png">
+  <link rel="preload" href="wordmark.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="welcome.webp" as="image">
+  <link rel="stylesheet" href="island.css">
+  <link rel="stylesheet" href="about.css">
+  <link rel="stylesheet" href="account.css">
+  <link rel="stylesheet" href="sound.css">
+  <link rel="stylesheet" href="usage.css">
+  <link rel="stylesheet" href="privacy.css">
+  <script src="shared/metrics.js"></script>
+  <script defer src="about.js"></script>
+  <script defer src="privacy.js"></script>
+  <script defer src="sound/bank.js"></script>
+  <script defer src="sound.js"></script>
+  <script defer src="records.js"></script>
+  <script defer src="import.js"></script>
+  <script defer src="shared/guest-save.js"></script>
+  <script defer src="shared/account-client.js"></script>
+  <script defer src="account.js"></script>
+  <script defer src="shared/time-model.js"></script>
+  <script defer src="shared/time-storage.js"></script>
+  <script defer src="shared/playtime.js"></script>
+  <script defer src="usage.js"></script>
+</head>
+<body>
+  <main>
+    <div class="surf" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <header>
+      <h1 aria-label="研象科学园"><img src="wordmark.webp" width="1040" height="372" alt="" fetchpriority="high" draggable="false"><span>研象科学园</span></h1>
+      <button id="about-toggle" type="button" aria-haspopup="dialog" aria-controls="about-panel" aria-label="纯公益 · 项目介绍">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21C10 19 2 14 2 8.5 2 2 9 1 12 6 15 1 22 2 22 8.5 22 14 14 19 12 21Z"/></svg>
+        纯公益<span>·</span>项目介绍
+        <svg aria-hidden="true" width="11" height="14" viewBox="0 0 11 14" fill="none"><path d="m3 2 5 5-5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </header>
+    <nav aria-label="选择科目">
+      <a href="math/" class="math">
+        <img src="math.webp" alt="" draggable="false">
+        <span><b>数学</b><small>口算渔湾 · 珊瑚工坊</small></span>
+        <i aria-hidden="true"></i>
+      </a>
+      <a href="english/" class="english">
+        <img src="english.webp" alt="" draggable="false">
+        <span><b>英语</b><small>听音捞鱼 · 珍珠拼词</small></span>
+        <i aria-hidden="true"></i>
+      </a>
+      <a href="science/" class="science">
+        <img src="science.webp" alt="" draggable="false">
+        <span><b>自然科学</b><small>斜坡飞车 · 声呐寻宝</small></span>
+        <i aria-hidden="true"></i>
+      </a>
+      <a href="code/" class="code">
+        <img src="code.webp" alt="" draggable="false">
+        <span><b>信息竞赛</b><small>机器人编程 · 算法挑战</small></span>
+        <i aria-hidden="true"></i>
+      </a>
+    </nav>
+  </main>
+  <dialog id="about-panel" aria-labelledby="about-title">
+    <form method="dialog">
+      <div class="about-mast">
+        <button class="about-close" aria-label="关闭项目介绍" autofocus>×</button>
+        <img src="shared/explorer.png" alt="" width="106" height="106" loading="lazy">
+        <h2 id="about-title">关于研象科学园</h2>
+      </div>
+      <div class="about-letter">
+        研象科学园是面向小学生的<strong>纯公益项目</strong>。没有广告，不用注册，所有游戏免费玩。
+        <p>跟小象和海獭船长出海，转动镜子点亮星星，给机器人指路。孩子在游戏中练习计算和听辨，学会观察、比较和推理。</p>
+        <blockquote>“等一下，我又想到了一个办法！”</blockquote>
+        <p>项目已在 <a class="about-source" href="https://github.com/wiseyip0911/YXGame" target="_blank" rel="noopener noreferrer">GitHub 开源</a>。欢迎用 AI 改题目、调难度、换玩法，让游戏更适合自己的孩子。</p>
+        <address class="about-author">
+          <span>作者 · 微信视频号</span><b>叶伟志</b>
+          <a href="mailto:wiseyip0911@gmail.com">wiseyip0911@gmail.com</a>
+        </address>
+        <button class="about-play">选个科目，出发！</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

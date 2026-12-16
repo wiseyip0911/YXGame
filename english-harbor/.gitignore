@@ -1,0 +1,7 @@
+audio/.cache/
+audio/.deps/
+audio/.tts/
+audio/*.tar.bz2
+audio/vits-piper-*/
+__pycache__/
+qa/screens/

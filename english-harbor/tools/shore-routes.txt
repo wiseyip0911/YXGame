@@ -1,0 +1,198 @@
+@10
+pet+zoo 认小动物 一只动物用单数 Hello, little {#n/#p}!|你好呀小#z
+carry 指近处 单个东西用this {This/These} #n is mine.|这#m#z是我的
+foodies 打开餐盒 一个食物用单数 Just one {#n/#p}.|只要一#m#z
+bag+small 听指令 动作放在句首 {Find/Finds} my #n!|找到我的#z
+pet+zoo 小小发现 两只动物要用复数 Two little {#p/#n}!|两只小#z
+dress+room 物品归属 我的物品用my Is it {my/I} #n?|这是我的#z吗
+pet+zoo 数量与动作 多个动物要用are The #p {are/is} here!|那些#z在这儿
+carry 询问位置 一个物品用is Where {is/am} my #n?|我的#z在哪儿
+bag+small 说谢谢 谢谢你用thankyou {Thank/Thanks} you for the #n!|谢谢你给的#z
+coast 一起画画 请别人做事用动词原形 {Draw/Draws} the #n.|画出那#m#z
+@11
+pet+zoo 发现颜色 单个名词搭配is My #n {is/are} blue.|我的#z是蓝色的
+dress+bag 欣赏物品 单数物品用this {This/These} #n looks nice.|这#m#z真好看
+foodies 询问拥有 一般疑问用do {Do/Does} you want #a?|你想要一#f吗
+carry 双人协作 一件物品用that Pass me {that/those} #n.|把那#m#z递给我
+bag+small 提醒同伴 请别人行动用动词原形 {Keep/Keeps} your #n.|收好你的#z
+pet+zoo 问数量 复数前用many How {many/much} #p?|有多少只#z
+coast 看图识物 一个名词用is That #n {is/am} big!|那#m#z真大
+foodies 同时拥有 表示也用too I want #a {too/two}.|我也想要一#f
+toy+bag 物品主人 你的物品用your Is that {your/you} #n?|那是你的#z吗
+pet+zoo 观察伙伴 复数开头用these {These/This} #p are cute!|这些#z真可爱
+@12
+pet+zoo 打招呼 小动物是复数 Look at those little {#p/#n}!|快看那些小#z
+carry 找东西 已经说明一个物品 I need one {#n/#p}.|我需要一#f
+foodies 礼貌要物 可以用may开头 {May/Am} I have #a?|我能要一#f吗
+coast 看图提问 问一个物体用is {Is/Are} this #a?|这是一#f吗
+bag+small 邀请同伴 一起来用letus Let {us/we} find the #n.|我们一起找#z吧
+pet+zoo 说数量 三只动物用复数 I count three {#p/#n}.|我数到三只#z
+room+dress 指定物品 后面是物品要用my I like {my/me} #n.|我喜欢自己的#z
+bag+toy 先后顺序 第一个用first My {first/one} #n!|我的第一#m#z
+foodies 询问喜好 单数主语用does {Does/Do} he like #p?|他喜欢吃#z吗
+pet+zoo 小小观察 一只动物动词要变形 The #n {looks/look} happy.|那只#z看起来很开心
+@20
+pet+zoo 动物观察 一群动物用动词原形 Those #p {look/looks} hungry.|那些#z看起来饿了
+carry+bag 邀请伙伴 一起行动用letus Let us {share/shares} the #n.|我们分享这#m#z吧
+coast 询问见闻 你作主语时用do {Do/Does} you see the #n?|你看到那#m#z了吗
+foodies 三人称用法 说妹妹的喜好时用likes My sister {likes/like} #p.|妹妹喜欢吃#z
+bag+toy 问物品位置 多个物品用are Where {are/is} the #p?|那些#z在哪里
+job+job2 认识职业 一个职业前面用冠词 Is she {#t/#u} #n?|她是#z吗
+pet+zoo 动物数量 一只动物用hereis Here {is/are} one more #n.|这里还有一只#z
+small+bag 轻声提醒 提醒同伴用动词原形 Please {bring/brings} a new #n.|请带一#m新#z
+room+dress 物品指代 这个东西用it I like the #n. {It/They} is nice.|我喜欢这#m#z。它很好看
+places 说地点 特指的地点用the Look at {the/an} big #n.|看看那#m大#z
+@21
+job+job2 描述工作 表示想成为要用be I want to {be/am} #a.|我想成为#z
+foodies 询问偏好 问她用does {Does/Do} she want #a?|她想要一#f吗
+coast 复数搭配 多个物品用those Can you see {those/that} #p?|你看得到那些#z吗
+pet+zoo 谁在行动 单数主语后面用has The #n {has/have} a name.|这只#z有名字
+carry+bag 询问归属 名词前说谁的用whose {Whose/Who} #n is this?|这#m#z是谁的
+small+toy 指定对象 指多个用these Please put {these/this} #p here.|请把这些#z放在这里
+room+dress 询问状态 一个物品用is {Is/Are} your #n new?|你的#z是新的吗
+bag+small 共同拥有 两个人用have You and I {have/has} #a.|你和我有一#f
+pet+zoo 说共同喜好 我们用动词原形 We both {love/loves} #p.|我们都很喜欢#z
+places 问路 去哪里前用to How do I get {to/at} the #n?|我怎么去#z
+@22
+foodies 点餐数量 想要两份用复数 I would like two {#p/#n}.|我想要两#m#z
+pet+zoo 正在观察 正在看用watching I am {watching/watch} the #p.|我正在观察那些#z
+carry+bag 指明归属 物品是他的用his Is the #n {his/he}?|那#m#z是他的吗
+job+job2 认识他人 一个职业用is My neighbor {is/am} #a.|我的邻居是#z
+places 约定地点 到地点碰面用at Meet me {at/to} the #n.|在#z和我碰面
+team+fun 提出建议 一起行动用动词原形 Shall we {#v/#s}#o?|我们一起#z好吗
+pet+zoo 画动物 正在画用drawing She is {drawing/draws} #a.|她正在画一只#z
+explore 提前计划 将来会做用will加原形 We will {#v/#s}#o.|我们将#z
+room+dress 所属关系 她的物品用her Where is {her/she} #n now?|她的#z现在在哪儿
+carry+bag 说物品功能 单个东西用it I need the #n. Give {it/its} to me.|我需要#z。把它给我
+@30
+places 路线确认 地点在附近用near Is the #n {near/nearly} here?|#z在附近吗
+coast 码头见闻 两个以上用thereare There {are/is} two #p ahead.|前面有两#m#z
+carry+bag 借用物品 表示也许可以用may I {may/am} need your #n.|我可能需要你的#z
+foodies 分享食物 表示分给某人用for This #n is {for/at} you.|这#m#z是给你的
+explore 组队任务 轮到谁用turn It is my {turn/turns} to #v#o.|轮到我#z了
+pet+zoo 动作描述 一只动物用is The #n {is/am} sleeping now.|那只#z正在睡觉
+team+fun 询问计划 你计划做什么用planto Do you plan {to/at} #v#o?|你打算#z吗
+job+job2 职业理想 想成为用wantsto She {wants/want} to be #a.|她想当#z
+small+bag 表示距离 那些要配复数 Those {#p/#n} are mine.|那些#z是我的
+science 探索邀请 我们可以用can加原形 Can we {#v/#s}#o?|我们可以#z吗
+@31
+places 方位表达 位于前面要用infront The bus is {in/on} front of the #n.|公交车在#z前面
+coast 取景构图 看单个景物用lookat Look {at/to} the #n in my picture.|看看我画里的#z
+carry+bag 失物认领 谁的东西由whose提问 {Whose/Who} #n did you find?|你找到了谁的#z
+explore 现在进行 正在行动用现在分词 We are {#i/#v}#o now.|我们现在正在#z
+pet+zoo 选择问题 二选一用or Is it #a {or/so} a toy?|这是#z还是玩具
+job+job2 身份提问 他作主语时用is {Is/Are} your uncle #a?|你叔叔是#z吗
+team+science 安排任务 计划做用planto She plans to {#v/#s}#o.|她计划#z
+foodies 餐点选择 单数物品用which {Which/Who} #n do you want?|你想要哪#m#z
+dress+bag 颜色询问 问颜色用whatcolor {What/Who} color is his #n?|他的#z是什么颜色
+team+fun 转达指令 告诉某人后面用宾格 Tell {him/he} to #v#o.|叫他#z
+@32
+coast 远近判断 近处多个用these {These/This} #p look small from here.|从这里看这些#z很小
+explore 行动先后 做完再做用before Please ask {before/because} you #v#o.|#z前请先问
+places 指路问答 问怎样到达用how {How/Who} can I reach the #n?|我怎样能到达#z
+foodies 一份与多份 复数前用these Do we need {these/this} #p?|我们需要这些#z吗
+carry+bag 物品所属 物主代词单独使用 Is that #n {yours/your} or mine?|那#m#z是你的还是我的
+science+team 分工安排 每天做的事用原形 We {#v/#s}#o every week.|我们每周都#z
+pet+zoo 询问数量 数量问句用howmany How {many/much} #p can you see?|你能看到多少只#z
+room+small 感谢帮助 感谢某人用thankyou Thank you {for/to} the new #n.|谢谢你送的新#z
+job+job2 朋友计划 他想成为用wantsto He {wants/want} to become #a.|他想成为#z
+team+home 传递请求 帮我们用helpus Could you help {us/we} #v#o?|你能帮我们#z吗
+@40
+explore 观察过去 昨天的动作要用过去式 Yesterday we {#b/#v}#o.|昨天我们#z了
+places 方位追踪 一处地点配单数动词 The #n {stands/stand} beside a lake.|#z坐落在湖边
+carry+bag 归还物品 给别人东西用宾格 Please give {me/I} the #n back.|请把#z还给我
+science 表达兴趣 喜欢做某事用动名词 We enjoy {#i/#v}#o.|我们喜欢#z
+coast 回忆见闻 昨天的单个物品用was There {was/were} #a here yesterday.|昨天这里有一#f
+pet+zoo 描写动作 复数主语进行时用are Those #p {are/is} moving slowly.|那些#z正在缓慢移动
+team+home 提供帮助 愿意做用wouldliketo I would like {to/at} #v#o.|我愿意#z
+job+job2 所属关系 她的职业用her表示 Is that #n {her/she} friend?|那位#z是她的朋友吗
+foodies 描述需求 问我们是否需要用do {Do/Does} we need any more #p?|我们还需要一些#z吗
+explore+team 能力确认 情态后面用原形 She can {#v/#s}#o without help.|她能独自#z
+@41
+team+science 小组计划 否定将来用willnot We will not {#v/#s}#o today.|今天我们不会#z
+places 问过去地点 昨天在哪里用were {Were/Was} you at the #n yesterday?|昨天你在#z吗
+carry+bag 询问主人 谁留下物品用who {Who/Whose} left this #n on the bus?|谁把这#m#z落在车上了
+pet+zoo 表达愿望 想看几个用some Mia wants to see {some/much} #p.|米娅想看几只#z
+explore 昨日经历 过去疑问后面动词用原形 Did you {#v/#s}#o yesterday?|你昨天#z了吗
+science 探究目的 表示目的用to I came here {to/at} #v#o.|我来这里是为了#z
+coast 空间观察 特指照片里的景物用the Can you find {the/these} #n in this photo?|你能找出照片里的#z吗
+job+job2 描述志愿 复数主语用want My friends {want/wants} to be #p.|我的朋友想当#z
+foodies 过去数量 复数物品用were There {were/was} no #p in the box.|盒子里当时没有#z
+home+team 提醒同伴 别忘记做用forgetto Do not forget {to/at} #v#o.|别忘了#z
+@42
+explore 实地记录 轮到他们用their It is {their/them} turn to #v#o.|轮到他们#z了
+science 实验步骤 在行动前用before加动名词 Ask me before {#i/#s}#o.|#z之前先问我
+places 路线回忆 过去提问用did {Did/Do} you pass the #n last night?|昨晚你经过#z了吗
+coast 识别图像 谈论一个景物用which {Which/Who} #n is closest to us?|哪#m#z离我们最近
+carry+small 说明缘由 因为后面跟完整的原因 We stopped {because/of} I lost my #n.|我们停下只因我丢了#z
+team 分配任务 他的任务用his It was {his/he} job to #v#o.|#z曾是他的任务
+pet+zoo 动物特征 比较数量用more There are {more/much} #p here than there.|这里的#z比那里多
+job+job2 职业采访 询问对方是否曾经用were {Were/Was} you always #a?|你一直是#z吗
+foodies 请求数量 请带来三个用复数 Please bring three {#p/#n} for us.|请给我们带三#m#z
+green+team 行动建议 提建议用should加原形 Everyone should {#v/#s}#o.|每个人都应该#z
+@50
+explore 活动开始 准备好做某事用ready_to We are ready {to/at} #v#o.|我们准备好#z了
+science 学习方法 学会怎样做用how_to Can you show me {how/who} to #v#o?|能教我怎样#z吗
+team 工作计划 打算做用going_to Our team is going to {#v/#s}#o.|我们队打算#z
+places 目的地问答 提问过去经历用did {Did/Do} they visit the #n last week?|他们上周去过#z吗
+carry+bag 区别所有格 表示东西属于谁用mine The #n on the chair is {mine/my}.|椅子上的#z是我的
+coast 数量比较 复数可数名词用fewer We saw {fewer/less} #p this time.|这次见到的#z更少
+science+green 共同建议 建议后用动名词 How about {#i/#s}#o together?|一起#z怎么样
+pet+zoo 提问距离 问距离时用how_far How {far/many} away is the nearest #n?|最近的#z离这儿多远
+job+job2 采访礼貌 希望别人做用ask加人和to Can I ask the #n {to/for} join us?|能请那位#z加入我们吗
+places 路线判断 问路线用which_way {Which/Who} way leads to the #n?|哪条路通往#z
+@51
+science 进度确认 现在完成时用过去分词 Have you {#k/#i}#o yet?|你已经#z了吗
+explore 团队记录 过去进行时用were加动词进行式 We were {#i/#s}#o at noon.|中午我们正在#z
+team+home 表达承诺 答应做某事用promise_to I promise {to/at} #v#o today.|我保证今天#z
+places 方向提醒 转弯后面直接接方向 Turn left {when/what} you see the #n.|看到#z时向左转
+carry+bag 物品追踪 宾格代词指代物品 I found your #n and kept {it/its} safe.|我找到了你的#z并收好
+pet+zoo 数量提问 过去复数的存在句用were How many #p {were/was} there before?|以前有多少只#z
+coast 共同观察 你和我作主语用have You and I {have/has} seen that #n.|你我都见过那#m#z
+science+team 分工问答 问谁帮了忙要用who {Who/Whose} helped you #v#o?|谁帮你#z了
+explore+team 请求许可 允许别人做某事后接原形 Could you let me {#v/#s}#o first?|可以先让我#z吗
+foodies 购物比较 两者比较要用than These #p cost more {than/then} those.|这些#z比那些贵
+@52
+explore 条件安排 如果有时间用if加现在时 If we {have/has} time, we will #v#o.|有时间我们就#z
+science 实验请求 mind后接动名词 Do you mind {#i/#v}#o again?|介意再#z一次吗
+team+green 时间先后 在做某事之后用after加动名词 We can rest after {#i/#s}#o.|#z之后能休息
+carry+bag 物品认领 关系代词修饰物品用that Is this the #n {that/who} you lost?|这就是你丢的#z吗
+places 时间回忆 过去见闻搭配was The #n {was/were} closed when we arrived.|我们到时#z已关闭
+job+job2 认出人物 描述人物时用who She is the #n {who/which} taught us.|她是教过我们的#z
+coast 观察变化 比从前用than The #n looks bigger {than/then} before.|那#m#z看起来比以前大
+team 帮忙转述 谁会帮忙要用宾格 They asked {us/we} to #v#o again.|他们请我们再#z一次
+science+green 共同计划 主语是我们用动词原形 We hope we can {#v/#s}#o soon.|希望我们很快能#z
+pet+zoo 动作进行 听说发生在当时用were The #p {were/was} resting when I came.|我来时#z们在休息
+@60
+science 实验复核 刚才做过用过去时 I {#b/#s}#o twice yesterday.|我昨天#z两次
+explore 观察顺序 一做完就用as_soon_as Call me as {soon/early} as you #v#o.|你一#z就给我打电话
+team+green 主动承担 自愿做用volunteer_to We volunteered {to/for} #v#o.|我们自愿#z
+places 询问安排 是否用if引出完整句 Do you know {if/whose} the #n is open?|你知道#z是否开放吗
+carry+bag 失物追踪 宾语从句要用陈述语序 Can you tell me where my #n {is/am}?|能告诉我#z在哪儿吗
+coast 细节回忆 能否记得用remember_doing I remember {seeing/see} #a near here.|我记得在附近见过#z
+pet+zoo 观察记录 过去的复数主语用were Most of the #p {were/was} still asleep.|大多数#z当时还在睡觉
+job+job2 采访意愿 愿意做某事用would_like Would you {like/likes} to meet a local #n?|你想见当地的#z吗
+team+explore 过去否定 过去否定后用动词原形 We did not {#v/#s}#o until noon.|我们到中午才#z
+foodies 选择数量 不再需要更多用any_more We do not need {any/no} more #p.|我们不用再买#z了
+@61
+explore 转述要求 老师要求我们去做用ask_us_to Our guide asked {us/we} to #v#o.|向导请我们#z
+team 分工协调 由两人负责用both Both Mia and Leo {plan/plans} to #v#o.|米娅和利奥都计划#z
+science 研究方法 解释怎样做用how_to Please explain {how/what} to #v#o.|请说明怎样#z
+green+team 未来条件 计划将来用will加原形 If it rains, we will {#v/#s}#o later.|如果下雨就晚点#z
+places 约会变更 时间从句中用一般现在时 Text me when you {reach/reaches} the #n.|到#z时给我发消息
+carry+small 修饰物品 说清哪一件物品用that The #n {that/who} I bought was very useful.|我买的#z很有用
+coast 远处观察 用过去时询问数量 How many #p {did/does} you count yesterday?|昨天你数到多少#m#z
+job+job2 职业访谈 过去的经历用did When {did/does} the #n start working here?|那位#z何时来这工作的
+pet+zoo 比较描述 复数名词前面用as_many We saw as {many/much} #p as last time.|我们见到的#z和上次一样多
+explore+science 解释原因 引出完整原因用because I was late {because/of} I had to #v#o.|我因要#z而迟到
+@62
+science 实验发现 第三人称完成时用has Mia {has/have} already learned to #v#o.|米娅已经学会#z
+explore 参观回忆 间接问句用正常陈述顺序 I wonder {why/whose} you decided to #v#o.|我想知道你为何决定#z
+team+green 承诺兑现 记得去做用remember_to Please remember {to/at} #v#o tomorrow.|请记得明天#z
+places 修饰地点 地点作状语用where This is the #n {where/which} we first met.|这是我们初次见面的#z
+carry+bag 判断归属 宾语从句里用主格 I wonder whose #n {this/these} could be.|我想知道这是谁的#z
+job+job2 转述职业 第三人称单数用works I know #a who {works/work} near here.|我认识附近工作的#z
+science+team 反问确认 完成时主语为they用have They {have/has} been trying to #v#o.|他们一直在尝试#z
+pet+zoo 比较与数量 数得清的事物用fewer We found {fewer/less} #p than we expected.|我们发现的#z比预想少
+coast 海岸回忆 宾语从句用陈述语序 I still remember what the #n {looked/looking} like.|我还记得那#m#z的样子
+explore+team 完成后计划 完成做某事用finish加动名词 We can leave once we finish {#i/#v}#o.|等我们#z完就能走
