@@ -60,8 +60,19 @@ async function checkFallback(){
    return el.scrollWidth<=el.clientWidth+1&&el.getBoundingClientRect().left>title.right+2;
  }),'Narrow account label or title gap');
  await p.screenshot({path:path.join(out,'280x653-title.png')});
+ await p.locator('#about-toggle').tap();
+ await p.waitForSelector('#about-panel[open]');
+ await checkTitleGap(p);
+ await p.screenshot({path:path.join(out,'280x653-about.png')});
  await p.close();
  console.log('Title fallback, delayed image, delayed script and layout verified');
+}
+async function checkTitleGap(p){
+ assert(await p.locator('#about-title').evaluate(title=>{
+   const r=document.createRange();r.selectNodeContents(title);
+   const words=r.getBoundingClientRect(),close=document.querySelector('.about-close').getBoundingClientRect();
+   return words.top>=close.bottom||words.right+4<=close.left;
+ }),'The note title must stay clear of the close button');
 }
 async function run(width,height){
  const p=await browser.newPage({baseURL,viewport:{width,height},hasTouch:true,isMobile:width<700,locale:'zh-CN',reducedMotion:'reduce'});
@@ -133,6 +144,7 @@ async function run(width,height){
  const check=await p.locator('#about-panel').evaluate(el=>[el.innerText.includes('纯公益项目'),el.innerText.includes('没有广告'),el.scrollWidth<=el.clientWidth+1,el.getBoundingClientRect().bottom<=innerHeight+1,el.scrollHeight-el.clientHeight]);
  assert(check.slice(0,4).every(Boolean));
  assert.equal(check[4],0,'Unexpected scroll for '+width+'x'+height);
+ await checkTitleGap(p);
  const author=p.locator('#about-panel .about-author');
  assert.match(await author.innerText(),/微信视频号\s*叶伟志/);
  assert.equal(await author.locator('a').getAttribute('href'),'mailto:wiseyip0911@gmail.com');
@@ -140,9 +152,16 @@ async function run(width,height){
  assert.match(await p.locator('#about-panel').innerText(),/开源[\s\S]+用 AI 改题目、调难度、换玩法/);
  const source=p.locator('#about-panel .about-source');
  assert.equal(await source.getAttribute('href'),'https://github.com/wiseyip0911/YXGame');
- assert.equal(await source.getAttribute('target'),'_blank');
- assert.match(await source.getAttribute('rel'),/\bnoreferrer\b/);
- assert(await source.evaluate(el=>{const r=el.getBoundingClientRect();return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}));
+ const note=p.locator('#about-panel .about-thanks');
+ const platform=note.getByRole('link',{name:'研象平台'});
+ assert.match(await note.innerText(),/感谢研象平台对科学园的支持[\s\S]*科研[\s\S]*论文[\s\S]*虚拟实验室/);
+ assert.equal(await platform.getAttribute('href'),'https://yanxiang.hk/');
+ for(const link of [source,platform]){
+   assert.equal(await link.getAttribute('target'),'_blank');
+   assert.match(await link.getAttribute('rel'),/\bnoopener\b/);
+   assert.match(await link.getAttribute('rel'),/\bnoreferrer\b/);
+   assert(await link.evaluate(el=>{const r=el.getBoundingClientRect();return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}));
+ }
  const readable=await author.evaluate(el=>{
     const link=el.querySelector('a'),range=document.createRange();
     range.selectNodeContents(link);

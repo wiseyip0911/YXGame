@@ -55,6 +55,8 @@ node start.cjs
 
 作者、微信视频号 **叶伟志**　·　[wiseyip0911@gmail.com](mailto:wiseyip0911@gmail.com)
 
+感谢[研象平台](https://yanxiang.hk/)对研象科学园的支持！研象是面向学生和研究团队的 AI 科研学习与实践平台，提供论文图解、科研方法教程和虚拟实验室。
+
 项目自有代码、题库、插画和文档统一采用 [MIT 许可证](LICENSE)，欢迎复制、修改和分享。请在分发时保留版权和许可声明。
 
 配乐来自 Scott Buckley，按 CC BY 4.0 使用。游戏内“声音”面板提供完整署名。参见[配乐](game-harbor/soundtrack/credits.txt)、[动作音效](game-harbor/foley/credits.txt)和[英语朗读来源](english-harbor/audio/README.md)。
