@@ -22,7 +22,7 @@ node start.cjs
 
 以下以 Linux、已有 HTTPS 站点和反向代理为例。个人电脑试玩可跳过本节。
 
-1. 运行 `node game-harbor/build.cjs`。网页文件在 `game-harbor/site/`，服务端读取的知识点字典在 `game-harbor/server/topics.json`。重新构建后两者一起更新。
+1. 把下方示例的 `https://game.example.org` 换为自己的首选网址，运行 `ISLAND_PUBLIC_ORIGIN=https://game.example.org node game-harbor/build.cjs`。网页文件在 `game-harbor/site/`，服务端读取的知识点字典在 `game-harbor/server/topics.json`。重新构建后两者一起更新。
 2. 把站点的静态根目录指向 `site/`，其余目录留在网页根目录之外。前端使用站点根路径和同域 `/api/`。部署者提供自己的域名、证书和私有数据目录。
 3. 使用运行服务的系统账号启动 API。把下面示例里的两个值换成自己的 HTTPS 地址与数据目录。域名末尾不要带斜杠。
 
@@ -53,6 +53,22 @@ location ^~ /api/ {
 
 `ISLAND_API_PORT` 可修改 API 端口。若由 systemd 提供 `STATE_DIRECTORY` 和 `RUNTIME_DIRECTORY`，服务使用其私有数据目录和 `accounts.sock` 套接字。普通新站不需要旧站迁移。如果你自己运营的旧数学站需要迁移，构建时才同时指定新站 `ISLAND_ORIGIN` 和旧站 `ISLAND_LEGACY_ORIGIN`，并在旧域名部署配套的 `redirect/`。默认不连接任何旧域名。
 
+## 找游戏、搜索引擎与分享
+
+首页的“找游戏”打开 `/games/`。每款游戏都有独立页面，包含玩法、热身题、游戏入口和推荐游戏。无需登录。年级和难度留空时，优先沿用接收者的未完进度。点分享可调用手机的分享菜单、复制链接或保存邀请卡。图片由网页在本机生成。
+
+构建时的 `ISLAND_PUBLIC_ORIGIN` 用于规范网址、结构化数据、分享预览和站点地图。多个入口可共用同一个首选网址，不会跳转或迁移浏览器存档。它和旧数学站的迁移配置相互独立。未配置公开域名时，分享沿用当前网址，不生成指向其他站点的地图。本机回环地址只供这台电脑试玩。
+
+```sh
+export ISLAND_PUBLIC_ORIGIN=https://game.example.org
+node game-harbor/build.cjs
+node game-harbor/qa/search.cjs
+```
+
+部署后，确认 `/robots.txt`、`/sitemap.xml` 和 `/covers/home.jpg` 可公开读取。可在已验证域名的搜索站长工具中提交站点地图。系统分享和复制链接用 `utm_source=share`，二维码用 `utm_source=qr`，可在已有访问来源统计中查看。分享地址不附带账号、年级、成绩、搜索词或存档。
+
+游戏示例在 [challenges.cjs](discover/challenges.cjs)，标题和插画映射在 [catalog.cjs](discover/catalog.cjs)。封面和目录小图随源码提供。更新插画或游戏名称后，可用 Playwright 和带中文字体的 Edge 运行 `node game-harbor/discover/covers.cjs`，再重新构建。只改一张可在命令末尾追加标识，例如 `science-sonar`。
+
 ## 数据说明
 
 | 使用方式 | 保存位置和内容 |
@@ -67,5 +83,7 @@ location ^~ /api/ {
 ## 修改与测试
 
 [用 AI 修改游戏](../用AI修改.md)列出了四科题目和玩法的源文件。运行 `node check.cjs --all` 可在本机检查四科规则、语音覆盖、计时和账号服务。若要运行浏览器测试，还需安装 Playwright 和 Edge。关闭正在占用默认端口的本机试玩服务后，运行 `node game-harbor/qa/stats-browser.cjs`、`node game-harbor/qa/about.cjs` 或 `node game-harbor/qa/stats-regression.cjs`。这些测试使用独立的本地数据目录。
+
+运行 `node game-harbor/qa/discover.cjs --all` 可在本机逐款打开游戏、通关四科代表关卡并测试分享取消与复制失败的处理。测试使用隔离的浏览器数据，模拟系统分享接口和剪贴板。
 
 可参考 [Waitress 服务参数](https://docs.pylonsproject.org/projects/waitress/en/stable/arguments.html)和 [Nginx 反向代理配置](https://nginx.org/en/docs/http/ngx_http_proxy_module.html)。

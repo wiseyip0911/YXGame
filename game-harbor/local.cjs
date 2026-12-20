@@ -17,6 +17,7 @@ process.on('SIGINT',()=>process.exit());
 process.on('SIGTERM',()=>process.exit());
 if(process.send)process.on('disconnect',()=>process.exit());
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.webp':'image/webp','.png':'image/png','.js':'text/javascript; charset=utf-8','.mp3':'audio/mpeg'};
+Object.assign(mime,{'.jpg':'image/jpeg','.xml':'application/xml; charset=utf-8','.txt':'text/plain; charset=utf-8'});
 const root=path.join(__dirname,'site');
 let backend;
 const server=http.createServer((req,res)=>{
@@ -29,6 +30,7 @@ const server=http.createServer((req,res)=>{
     forward.on('error',()=>stop(503));req.pipe(forward);return;
   }
   if(!['GET','HEAD'].includes(req.method))return stop(405);
+  if(/\.(?:txt|xml)$/i.test(pathname)&&!['/robots.txt','/sitemap.xml'].includes(pathname))return stop(404);
   if(!/^\/(?:[a-z]+\/)?(?:[a-z]+\/)?(?:[\w-]+\.[a-z0-9]+)?$/i.test(pathname))return stop(404);
   const file=path.join(root,pathname.endsWith('/')?pathname+'index.html':pathname);
   if(!mime[path.extname(file)]||!fs.existsSync(file))return stop(404);

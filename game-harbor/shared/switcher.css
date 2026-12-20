@@ -39,6 +39,36 @@ a[data-hub-switch]:focus-visible { outline:3px solid #ffaf25; outline-offset:1px
   .menu [data-hub-switch] + .back { gap:0 }
 }
 @media (max-height:575px) {
-  dialog:has(> [data-hub-switch]) { padding:12px 18px }
-  dialog:has(> [data-hub-switch]) img { height:12dvh;margin:6px auto }
+  dialog:has(> [data-hub-switch],> .island-pair) { padding:12px 18px }
+  dialog:has(> [data-hub-switch],> .island-pair) > img { height:12dvh;margin:6px auto }
 }
+.island-pair { display:flex;gap:8px;margin-top:7px;width:100%;align-items:stretch }
+.island-pair a[data-hub-switch] img { margin:0 0 0 -4px }
+.island-pair a[data-hub-switch],.island-pair button.island-send { flex:1;border-color:#218494;min-height:40px;padding-inline:5px }
+button.island-send {
+ display:inline-flex;justify-content:center;align-items:center;gap:4px;white-space:nowrap;
+ min-width:39px;min-height:39px;padding:0 9px;border:1px solid #ffe68e;border-radius:24px;
+ color:#ffea84;background:linear-gradient(#087899,#004661);box-shadow:0 2px #00365488,inset 0 1px #fff4;
+ text-shadow:0 1px #004057;font:850 15px/1.15 "PingFang SC","Microsoft YaHei",sans-serif;
+}
+button.island-send svg{width:20px;height:20px;color:#ffe076;pointer-events:none}
+.island-pair button.island-send{color:white}
+header button.island-send,.outro button.island-send{padding:0;width:39px;height:39px;flex:none}
+header:not(.cb-top) button.island-send{margin-left:auto}
+.result .outro:has(.island-send){align-items:center;gap:7px}
+.arrival-content button.island-send{float:right;margin-top:4px;min-height:36px;padding:0 13px}
+.cb-end button.island-send{min-height:38px;width:auto;padding-inline:18px}
+@media(max-width:374px){
+ .home header a[data-hub-switch]{padding:0 8px;font-size:14px;gap:3px}
+ .home header.cb-top .cb-grade{font-size:14px;padding-inline:6px}
+ .home header .island-send{min-width:36px;width:36px;height:36px;min-height:36px}
+ .result .outro button:not(.island-send){font-size:15px;padding-inline:3px}
+}
+@media(max-width:320px){
+ .home header.cb-top a[data-hub-switch] img{display:none}
+}
+@media(max-height:580px){
+ .cb-end:has(.island-send)>img{height:18cqh}
+}
+.find-fallback{position:fixed;inset:0;z-index:999;background:#005267;color:#fff;padding:22px;overflow:auto}
+.find-fallback a{color:#fff3ae}

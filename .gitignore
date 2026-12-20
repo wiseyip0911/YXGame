@@ -20,6 +20,7 @@ node_modules/
 *.log
 
 # Generated copies and QA media. Keep source and fixtures under dist/ and history/.
+/分享邀请卡/
 /english-harbor/next/audio/*.mp3
 /game-harbor/site/
 /game-harbor/redirect/

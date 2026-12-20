@@ -51,4 +51,22 @@
     emit(kind,topic,rank);
   }
   window.PlayActivity = Object.freeze({context, menu, start, signal});
+
+  // Invitations specify only a game. The recipient can choose a level on
+  // the card. With neither option set, prefer THEIR own unfinished round.
+  window.GameInvitation = (saved, grade, difficulty) => {
+    const match = /^#join\/([a-z]+)(?:\/([0-6]|-)\/([0-4]|-))?$/.exec(location.hash);
+    if (!match || window.PlayTime?.locked) return null;
+    const subject = location.pathname.split('/')[1];
+    const [,key,year,tier] = match;
+    if (!Object.hasOwn(window.HarborTime?.labels?.[subject] || {}, key)) return null;
+    const previous = saved(key);
+    const selected = year != null && year !== '-';
+    const g = selected ? +year : previous?.g ?? grade;
+    const d = tier != null && tier !== '-' ? +tier :
+      (previous?.g === g ? previous.d : difficulty(g));
+    if (!Number.isInteger(g) || g < (subject === 'science' ? 0 : 1) || g > 6 ||
+        !Number.isInteger(d) || d < 0 || d > (code ? 4 : 2)) return null;
+    return {key,g,d};
+  };
 })();

@@ -1,10 +1,9 @@
 #about-toggle,#about-panel button{font:inherit;font-weight:850;cursor:pointer;touch-action:manipulation;color:inherit;padding:0;border:0;background:none}
-#about-toggle{display:flex;align-items:center;justify-content:center;gap:.3em;margin-top:clamp(0px,2.5cqh - 4cqw,.75cqh);max-width:60cqw;min-height:clamp(32px,4.2cqh,42px);border-radius:28px;font-size:clamp(12px,3.8cqw,18px);letter-spacing:.04em;line-height:1;white-space:nowrap;color:#fffeeb;text-shadow:0 1.5px 1px #004982,0 1px 5px #005c97}
-#about-toggle:before,#about-toggle:after{content:"";width:1.2em;height:2px;border-radius:80%;background:linear-gradient(90deg,transparent,#e9ffff)}
-#about-toggle:before{margin-right:.28em}
-#about-toggle:after{margin-left:.28em;scale:-1 1}
-#about-toggle svg{filter:drop-shadow(0 1px 1px #00538d)}
-#about-toggle svg:first-child{color:#ffe17b}
+.home-links{display:flex;align-items:center;gap:.7em;margin-top:clamp(0px,2.5cqh - 4cqw,.75cqh);font-size:clamp(12px,3.8cqw,18px);line-height:1;white-space:nowrap;color:#fffeeb}
+.home-links:before{content:"";order:1;width:1px;height:1em;background:#c8f1ffb5}
+#about-toggle,#find-games{display:flex;align-items:center;justify-content:center;gap:.24em;min-height:clamp(32px,4.2cqh,42px);border-radius:20px;text-shadow:0 1.5px 1px #004982,0 1px 5px #005c97}
+#find-games{order:2;color:inherit;text-decoration:none;font-weight:850}
+.home-links svg{width:1.08em;height:1.1em;filter:drop-shadow(0 1px 1px #00538d);color:#ffe17b}
 #about-toggle span{color:#b8ebf8}
 #about-toggle:active,#about-panel button:active{translate:0 2px}
 #about-toggle:focus-visible,#about-panel button:focus-visible{outline:3px solid #ffcc46;outline-offset:2px}
@@ -28,4 +27,4 @@
 @media(max-height:720px){.about-mast img{height:75px}.about-mast{padding:7px 0 2px}.about-letter{font-size:15px;line-height:1.55;padding-top:5px;padding-bottom:16px}.about-letter blockquote{margin:.5em 0}.about-author{margin:.68em 0;padding:6px 3px 2px}}
 @media(max-height:620px){.about-mast img{display:none}.about-mast{padding:14px 0 8px}.about-letter{font-size:14px;line-height:1.5}}
 @media(max-height:510px){.about-letter{line-height:1.42;padding:5px 14px 11px}.about-letter p{margin-top:.42em}.about-letter blockquote{margin:.5em 0}.about-author{margin:.5em 0;padding:4px 2px 1px}.about-mast{padding:12px 0 5px}#about-panel .about-close{top:6px;right:8px}#about-panel .about-play{padding:7px 0;font-size:16px}}
-@container(max-width:340px){#about-toggle{gap:.18em}}
+@container(max-width:340px){.home-links{gap:.5em}#about-toggle,#find-games{gap:.15em}}

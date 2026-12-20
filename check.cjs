@@ -12,6 +12,7 @@ function run(folder,cmd,args){
 }
 const node=(folder,...args)=>run(folder,process.execPath,args);
 node('game-harbor','build.cjs');
+node('game-harbor','qa/search.cjs');
 node('game-harbor','qa/voice-index.cjs');
 node('game-harbor','qa/time-model.cjs');
 node('game-harbor','qa/session-read.cjs');

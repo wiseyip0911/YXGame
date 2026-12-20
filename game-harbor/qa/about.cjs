@@ -98,11 +98,11 @@ async function run(width,height){
  assert((await p.title()).includes(brand));
  assert((await p.locator('meta[name=description]').getAttribute('content')).includes(brand));
  assert((await p.locator('link[rel=icon]').getAttribute('href')).endsWith('explorer.png'));
- if(live)assert.equal(await p.locator('meta[property="og:image"]').getAttribute('content'),new URL('/shared/explorer.png',process.env.ISLAND_SHARE_ORIGIN||baseURL).href);
+ if(live)assert.equal(await p.locator('meta[property="og:image"]').getAttribute('content'),new URL('/covers/home.jpg',process.env.ISLAND_SHARE_ORIGIN||baseURL).href);
  await p.evaluate(async()=>{const bg=new Image();bg.src='welcome.webp';await bg.decode()});
  await shot('home');
  const dims=await p.evaluate(()=>{
-   const el=[...document.querySelectorAll('main button,main nav a,main h1')];
+   const el=[...document.querySelectorAll('main button,main a,main h1')];
    const boxes=el.map(x=>x.getBoundingClientRect());
    const fail=[];
    boxes.forEach((r,i)=>{
@@ -121,8 +121,9 @@ async function run(width,height){
    });
    return [el.length,fail];
  });
- assert.equal(dims[0],9);assert.deepEqual(dims[1],[]);
- assert.deepEqual(await p.locator('main > button').evaluateAll(buttons=>buttons.map(b=>b.id).sort()),['account-toggle','sound-toggle','usage-toggle']);
+ assert.equal(dims[0],11);assert.deepEqual(dims[1],[]);
+ assert.equal(await p.locator('#find-games').getAttribute('href'),'/games/');
+ assert.deepEqual(await p.locator('main > button').evaluateAll(buttons=>buttons.map(b=>b.id).sort()),['account-toggle','share-toggle','sound-toggle','usage-toggle']);
  assert.equal(await p.locator('#privacy,#privacy-toggle,#privacy-action').count(),0);
  assert.deepEqual(await p.evaluate(()=>Object.keys(IslandMetrics).sort()),['game','point','profile']);
  await tap('#about-toggle');

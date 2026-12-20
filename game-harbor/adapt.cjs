@@ -61,15 +61,51 @@ module.exports = function adapt(subject, filename, source) {
     if (!guest()) return cloudWrite(k,obj);`);
     }
   } else if (math && filename === 'fish-game.js') {
+    replace("document.title = '潮汐游乐港 · 研象科学园';",
+      "document.title = initialTitle;");
+    replace('function enterGame() {', "const initialTitle = document.title;\n  function enterGame() {");
+    replace('HarborAudio.settings(pref);\n    stateURL();', `HarborAudio.settings(pref);
+    const invite = window.GameInvitation?.(key => {
+      if (key === 'fish') {
+        const old = S.active();
+        return old && old.hits.length < old.deck.length ? old : null;
+      }
+      const old = BaySave.read(key);
+      return old?.phase !== 'end' ? old : null;
+    }, pref.g || 3, year => pref.d[year-1]);
+    if (invite) {
+      const {key,g,d} = invite;
+      catalog(g,d,true);
+      const old = S.active();
+      if (key === 'fish' && old && old.g === g && old.d === d && old.hits.length < old.deck.length) focus = old.f;
+      playMode(key);
+    } else stateURL();`);
     // The first profile read happens before the math game's own load handler.
     source = 'window.HarborSaveReady.then(() => {\n' + source + '\n});\n';
   } else if (subject === 'english' && filename === 'play.js') {
     replace("window.addEventListener('load',()=>{", "window.HarborSaveReady.then(()=>{");
     replace('},{once:true});','});');
+    replace('A.settings(prefs);route();', `A.settings(prefs);
+  const invite=window.GameInvitation?.(key=>S.read('r'+key),prefs.grade||3,year=>prefs.level[year]??(year<3?0:1));
+  if(invite)history.replaceState(null,'','#play/'+[invite.g,invite.d,invite.key].join('/'));
+  route();`);
   } else if (subject === 'science' && filename === 'play.js') {
     replace("window.addEventListener('hashchange',route);",'');
     replace("window.addEventListener('load',()=>{",
       "window.HarborSaveReady.then(()=>{window.addEventListener('hashchange',route);");
+    replace('A.settings(prefs);route()', `A.settings(prefs);
+    const invite=window.GameInvitation?.(key=>L.read('r'+key),L.read('year',L.read('last')?.g||0),
+      year=>L.read('tier'+year,year>0&&year<3?0:year===6?2:1));
+    if(invite)history.replaceState(null,'','#play/'+[invite.g,invite.d,invite.key].join('/'));
+    route()`);
+  } else if (subject === 'code' && filename === 'app.js') {
+    replace('A.settings(meta);route();', `A.settings(meta);
+  const invite=window.GameInvitation?.(key=>book[key].run,g,year=>year===g?d:recommend[year-1]);
+  if(invite){
+    g=invite.g;d=invite.d;zone=games[invite.key].zone;
+    history.replaceState(null,'','#zone/'+zone);
+    start(invite.key);
+  }else route();`);
   }
   return source;
 };

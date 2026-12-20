@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=1200">
+<title>研象科学园 · 分享封面排版</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;isolation:isolate;position:relative;width:1200px;height:630px;overflow:hidden;color:#fff;font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
+body:before,body:after{content:"";position:absolute;inset:0;z-index:-2}
+body:before{background:radial-gradient(ellipse at 45% 0,#0fc9cf,transparent 56%),linear-gradient(#108fd2 0,#006b9c 43%,#004476 100%)}
+body:after{background:radial-gradient(ellipse at center,#9cebf538,transparent 64%),repeating-conic-gradient(from 1deg at 47% -120px,#e6f8ff21,transparent 7deg 15deg);mask-image:linear-gradient(black,transparent)}
+img{display:block}
+.bubbles{position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 88% 76%,#cffeff89 0 5px,transparent 6px),radial-gradient(circle at 18% 21%,transparent 0 16px,#efffff5c 18px,transparent 21px),radial-gradient(circle at 27% 35%,#e7f7ff4d 0 7px,transparent 8px);background-size:399px 302px,585px 488px,225px 189px}
+#mark{position:absolute;width:332px;left:86px;top:74px;filter:drop-shadow(0 5px 4px #0032646b)}
+#scene{position:absolute;right:46px;top:79px;width:622px;height:470px;object-fit:cover;border:10px solid #ffe588;border-radius:54px;box-shadow:inset 0 0 0 6px #fff,0 8px #c87e30,0 18px 32px #002b44a8;transform:rotate(3deg)}
+#icon{position:absolute;width:149px;height:149px;object-fit:contain;bottom:39px;right:552px;transform:rotate(-7deg);filter:drop-shadow(0 10px 6px #001e3e66)}
+#ink{position:absolute;top:223px;left:64px;width:448px;text-align:center;rotate:-2deg;white-space:nowrap}
+b{display:block;letter-spacing:.025em;color:#ffdc6e;text-shadow:0 4px #005080;font-size:35px}
+strong{display:block;color:#fffce9;line-height:1.26;font-size:84px;font-weight:1000;letter-spacing:.015em;margin:16px 0 24px;text-shadow:0 5px #086392,0 8px #003762,0 11px 16px #003b67;-webkit-text-stroke:1.8px}
+small{display:inline-block;font-size:35px;line-height:1;font-weight:850;background:#003b6caa;box-shadow:inset 0 0 0 2px #bcf8ff62;padding:15px 29px 19px;border-radius:40px;color:#efffff}
+#crew,#icons{display:none}
+.code #scene,.subject #scene{width:488px;height:488px;top:65px;right:102px;border-radius:72px}
+.code #icon,.subject #icon{right:470px}
+.code #ink,.subject #ink{width:525px}
+.code #mark,.subject #mark{left:138px}
+.home:before{background:linear-gradient(#208af8 0%,#158cf1 43%,#007db8 65%,#005880 94%)}
+.home #crew{display:block;position:absolute;right:-34px;top:-151px;width:734px;mask-image:linear-gradient(90deg, transparent, black 21%)}
+.home #scene,.home #icon,.home b,.home small{display:none}
+.home #mark{left:44px;width:542px;top:65px}
+.home #ink{top:282px;left:28px;width:568px}
+.home strong{font-size:57px;margin:0;color:#fff6c5}
+.home #icons{position:absolute;left:61px;bottom:63px;display:flex;gap:15px;font-size:26px;font-weight:900;text-shadow:0 3px 3px #00457a;text-align:center}
+.home #icons img{object-fit:contain;width:110px;height:114px;margin-bottom:6px;filter:drop-shadow(0 6px 6px #02427177)}
+</style>
+<body>
+<div class="bubbles"></div>
+<img id="crew" src="../site/welcome.webp" alt="">
+<img id="scene" alt="">
+<img id="icon" alt="">
+<img id="mark" src="../site/wordmark.webp" alt="研象科学园">
+<div id="ink"><b></b><strong></strong><small></small></div>
+<div id="icons">
+<div><img src="../site/math.webp" alt="">数学</div>
+<div><img src="../site/english.webp" alt="">英语</div>
+<div><img src="../site/science.webp" alt="">自然科学</div>
+<div><img src="../site/code.webp" alt="">信息竞赛</div>
+</div>
+</body>
+</html>

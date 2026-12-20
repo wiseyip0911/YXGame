@@ -1,0 +1,20 @@
+/* The invitation is inside a shadow tree, isolated from game dialog styles. */
+#send-card,#send-card *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+#send-card [hidden]{display:none!important}
+#send-card{padding:0;position:fixed;inset:0;margin:auto;width:min(92vw,412px);height:fit-content;max-width:none;max-height:92vh;max-height:92dvh;overscroll-behavior:contain;overflow:auto;z-index:99999;border:3px solid #ffe397;border-radius:26px;color:#064965;background:linear-gradient(#a6f3fa,#fafff3 42%,#fffbed);box-shadow:inset 0 3px white,0 5px #ce8e43,0 18px 62px #001a369c;font:600 16px/1.45 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:0;text-align:center;text-shadow:none}
+#send-card::backdrop{background:#00253abb;backdrop-filter:blur(4px)}
+#send-card .send-main{position:relative;padding:14px}
+#send-card button,#send-card a{display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;border:none;touch-action:manipulation;font:850 clamp(14px,4vw,16px)/1.2 "PingFang SC","Microsoft YaHei",sans-serif;padding:4px 6px;border-radius:26px;min-height:45px;text-decoration:none;text-shadow:0 1px 1px #ffffffa6}
+#send-card button:active,#send-card a:active{transform:translateY(2px)}
+#send-card :focus-visible{outline:3px solid #ea8c26;outline-offset:2px}
+#send-card .close{position:absolute;right:10px;top:10px;font-size:26px;font-weight:600;width:36px;min-height:36px;height:36px;color:white;background:#066481;box-shadow:0 2px #03495d;text-shadow:none}
+#send-card h2{margin:0 0 15px;font-size:clamp(19px,5.5vw,24px);font-weight:950;color:#064c68;text-shadow:0 2px white}
+#send-card .paper{width:100%;max-width:49dvh;margin:auto;aspect-ratio:1200/1060;background:#ffffffa8;display:grid;place-items:center;border-radius:17px;overflow:hidden;box-shadow:0 1px 6px #09465b52}
+#send-card #poster{display:block;width:100%;height:auto;user-select:auto;-webkit-user-select:auto;-webkit-touch-callout:default;touch-action:auto}
+#send-card .actions{display:flex;gap:7px;justify-content:center;margin:16px 0 13px}
+#send-card .actions>*{flex:1;white-space:nowrap;min-width:0;background:#dbf5f3;color:#076471;border:1.5px solid #77cbc8;box-shadow:0 3px #319492}
+#send-card .actions .native,#send-card .native[hidden]+.copy{background:linear-gradient(#ffe88d,#ffb83e);color:#76370b;box-shadow:inset 0 2px #fff4bd,0 3px #bc721d;border:1.5px solid #ffc955}
+#send-card .notice{margin:4px 0 0;font-size:14px;line-height:1.45;color:#23616b}
+#send-card input{font:500 16px/2 sans-serif;width:100%;border:1px solid #41a9ad;border-radius:10px;color:#02465c;padding:4px 8px;user-select:text;-webkit-user-select:text}
+@media(max-height:540px){#send-card h2{margin-bottom:10px}#send-card .send-main{padding:11px}#send-card .actions{margin:10px 0}#send-card .paper{max-width:46dvh}}
+@media(prefers-reduced-motion:no-preference){#send-card[open]{animation:card-pop .2s ease-out}@keyframes card-pop{from{opacity:0;transform:scale(.93) translateY(12px)}}}

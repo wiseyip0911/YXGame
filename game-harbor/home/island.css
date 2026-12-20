@@ -18,9 +18,10 @@ main>button{
  font:inherit;font-size:clamp(10.5px,3.15cqw,15px);line-height:1.11;font-weight:850;color:white;
  text-shadow:0 1.25px #005086,0 1.5px 3px #004583
 }
-#sound-toggle{left:.42cqw}
+main>button[hidden]{display:none}
+#sound-toggle,#share-toggle{left:.42cqw}
 #account-toggle,#usage-toggle{right:.42cqw}
-#usage-toggle{top:calc(2.3cqh + var(--tool-height))}
+#usage-toggle,#share-toggle{top:calc(2.3cqh + var(--tool-height))}
 .tool-icon{
  position:relative;display:grid;place-items:center;flex:none;width:clamp(24px,min(9.35cqw,5.4cqh),44px);aspect-ratio:1;
  color:#fffef0;border:1.4px solid #b4ebff;border-radius:50%;background:linear-gradient(171deg,#168cdc 6%,#0067ac 56%,#045693);
