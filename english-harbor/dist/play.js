@@ -116,6 +116,7 @@ window.addEventListener('load',()=>{
   }
   const bank=()=>modes[r.m].bank+'-'+g+'-'+d;
   const wordLabel=x=>`${x.pic?`<i>${x.pic}</i>`:''}<span>${x.zh}</span>`;
+  const voiceLabel=()=>({gesture:'点我听',loading:'准备中',playing:'播放中',unavailable:'重试'})[promptState]||'再听';
   function narration(text,rate=1){
     if(!prefs.voice||!text||paused)return;
     A.say(bank(),text,rate,status=>{
@@ -125,7 +126,7 @@ window.addEventListener('load',()=>{
       }
       root.classList.toggle('speaking',status==='playing');
       const el=$('#speak-label');
-      if(el)el.textContent=status==='loading'?'准备中':status==='playing'?'播放中':status==='unavailable'?'重试':'再听';
+      if(el){el.textContent=voiceLabel();el.parentElement.classList.toggle('tap-listen',status==='gesture')}
     });
   }
   function hear(answer=false){
@@ -173,8 +174,7 @@ window.addEventListener('load',()=>{
     $('#task').textContent=objective();
     $('#meter').innerHTML=`${r.chain>1?'★ '+r.chain+' 连中　':''}${r.step+1} / ${r.qs.length}`;
     const message=explain(x);
-    const speakerText=promptState==='playing'?'播放中':promptState==='loading'?'准备中':'再听';
-    const replay=btn('listen',icons.speak+`<span id="speak-label">${m==='line'&&d>0&&!r.done&&!r.help?'听提示':m==='radio'&&r.done?'听回话':speakerText}</span>`,'replay');
+    const replay=btn('listen',icons.speak+`<span id="speak-label">${m==='line'&&d>0&&!r.done&&!r.help?'听提示':m==='radio'&&r.done?'听回话':voiceLabel()}</span>`,promptState==='gesture'?'replay tap-listen':'replay');
     const clue=(index,cls='')=>cls+(r.help===2&&!r.done&&H.correct(r,index)?' demo':'');
     const pick=(html,cls,i,extra='')=>btn('pick',html,clue(i,cls),i,extra);
     let html='',note=message;

@@ -85,6 +85,7 @@ footer option{background:#054758}
 #actions button{height:clamp(40px,5.6dvh,52px);font-size:clamp(14px,3.75vw,18px);flex:none;border-radius:26px}
 .replay,.tip{padding:0 11px;border:1px solid #3d9088;background:#fffbea}
 #actions .replay{background:#007878;color:white;min-width:97px;box-shadow:0 3px #004858}
+#actions .replay.tap-listen{color:#6a3105;background:linear-gradient(#ffed94,#ffb335);border-color:#efaa3c;box-shadow:inset 0 2px #fff8c7,0 3px #b86522}
 .speaking .replay svg{animation:listen .53s ease-in-out infinite alternate}
 @keyframes listen{to{scale:1.2;color:#ffe165}}
 .next{width:50%}

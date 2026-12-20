@@ -87,7 +87,12 @@ module.exports = function adapt(subject, filename, source) {
     replace('},{once:true});','});');
     replace('A.settings(prefs);route();', `A.settings(prefs);
   const invite=window.GameInvitation?.(key=>S.read('r'+key),prefs.grade||3,year=>prefs.level[year]??(year<3?0:1));
-  if(invite)history.replaceState(null,'','#play/'+[invite.g,invite.d,invite.key].join('/'));
+  if(invite){
+    history.replaceState(null,'','#play/'+[invite.g,invite.d,invite.key].join('/'));
+    // The invitation's Play tap is on the preceding document. Some browsers
+    // carry activation on same-origin navigation, others need a new gesture.
+    if(prefs.voice && document.referrer.startsWith(location.origin+'/english/'))A.unlock();
+  }
   route();`);
   } else if (subject === 'science' && filename === 'play.js') {
     replace("window.addEventListener('hashchange',route);",'');

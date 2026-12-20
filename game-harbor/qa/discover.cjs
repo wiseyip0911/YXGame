@@ -159,6 +159,54 @@ async function launches(subject){
   await p.close();console.log('Opened',n,subject,'games and checked resume');
 }
 
+async function englishEntry(direct){
+  const p=await mobile(320,480);
+  try{
+    // Verify that the actual word's decoded sample starts on the Web Audio
+    // clock, independently of the UI label or a background music request.
+    await p.addInitScript(()=>{
+      const start=AudioBufferSourceNode.prototype.start;
+      AudioBufferSourceNode.prototype.start=function(...args){
+        const result=start.apply(this,args);
+        const round=window.Logbook?.read('rfish');
+        if(round&&window.Harbor&&this.buffer&&!this.loop){
+          const word=Harbor.utter(Harbor.current(round));
+          const [offset,duration]=VOICES['words-'+round.g+'-'+round.d][word];
+          if(args[1]===offset&&args[2]===duration){
+            const samples=this.buffer.getChannelData(0),rate=this.buffer.sampleRate;
+            const end=Math.min(samples.length,Math.floor((offset+duration)*rate));
+            let peak=0;
+            for(let i=Math.floor(offset*rate);i<end;i++)peak=Math.max(peak,Math.abs(samples[i]));
+            window.firstVoice={peak,duration,state:this.context.state};
+          }
+        }
+        return result;
+      };
+    });
+    if(direct)await p.goto('/english/#join/fish/3/1');
+    else{
+      await p.goto('/english/fish.html?utm_source=qr');
+      await p.locator('.launch').tap();
+    }
+    await p.waitForSelector('#speak-label');
+    const label=await p.locator('#speak-label').innerText();
+    assert.notEqual(label,'重试');
+    assert.match(await p.locator('#task').innerText(),/听单词/);
+    if(direct){
+      assert.equal(label,'点我听');
+      await snap(p,'tap-listen');
+    }
+    if(label==='点我听'){
+      if(!direct)await wait(650);
+      if(await p.locator('.tap-listen').count())await p.locator('[data-act=listen]').tap();
+    }
+    await p.waitForFunction(()=>!!window.firstVoice);
+    const voice=await p.evaluate(()=>firstVoice);
+    assert(voice.duration>0&&voice.peak>.001&&voice.state==='running');
+    console.log(direct?'Tap-to-listen':'First word after invitation',label,'decoded and playing');
+  }finally{await p.close()}
+}
+
 async function complete(subject,key){
   const p=await mobile(320,480);
   const route='/'+subject+'/'+key+'.html';
@@ -226,11 +274,13 @@ async function complete(subject,key){
     }
   }
   browser=await require('./browser.cjs')(chromium,live?[new URL(baseURL).hostname]:[]);
-  if(!process.argv.includes('--finish-only')){
+  const listenOnly=process.argv.includes('--listen-only');
+  if(!process.argv.includes('--finish-only')&&!listenOnly){
     if(!process.argv.includes('--games-only'))await tour();
     for(const subject of Object.keys(subjects))await launches(subject);
   }
-  if(!live)for(const [s,key] of Object.entries({math:'dock',english:'spell',science:'garden',code:'pilot'}))await complete(s,key);
+  if(!live&&!listenOnly)for(const [s,key] of Object.entries({math:'dock',english:'spell',science:'garden',code:'pilot'}))await complete(s,key);
+  await englishEntry(true);await englishEntry(false);
   assert.deepEqual(errors.slice(0,5),[]);
   console.log('Public entry checks passed');
 })().catch(e=>{console.error(e,errors.slice(0,5));process.exitCode=1}).finally(async()=>{

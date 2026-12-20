@@ -398,16 +398,20 @@ window.HarborAudio = (() => {
   async function say(bank,text,rate,onStatus){
     hush();
     if(!speech||!visible())return;
-    if(!context||!VOICES[bank]?.[text]){onStatus('unavailable');return}
+    if(unavailable||!VOICES[bank]?.[text]){onStatus('unavailable');return}
+    // A direct visit may precede the first permitted audio gesture. A waiting
+    // context is not a missing recording and must not give away the word.
+    if(!context){onStatus('gesture');return}
     const key=ticket;
-    onStatus('loading');
-    const wait=setTimeout(()=>{if(key===ticket&&!speaker)onStatus('unavailable')},3200);
+    const waiting=()=>context.state==='suspended'||context.state==='interrupted';
+    onStatus(waiting()?'gesture':'loading');
+    const wait=setTimeout(()=>{if(key===ticket&&!speaker)onStatus(waiting()?'gesture':'unavailable')},3200);
     // With a cached bank, decoding may finish before the phone resumes Web Audio.
     const running=context.state==='running'?null:context.resume().catch(()=>{});
     const [buf]=await Promise.all([warm(bank,text),running]);
     clearTimeout(wait);
     if(key!==ticket||!visible())return;
-    if(!buf||context.state!=='running'){onStatus('unavailable');return}
+    if(!buf||context.state!=='running'){onStatus(buf&&waiting()?'gesture':'unavailable');return}
     const source=context.createBufferSource(),gain=context.createGain();
     const [start,duration]=VOICES[bank][text];
     source.buffer=buf;
